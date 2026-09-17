@@ -1,0 +1,23 @@
+{
+  "name": "dorya-dizayn",
+  "version": "1.0.0",
+  "description": "Dorya Dizayn - Lüks İç Mimari, Tasarım, Anahtar Teslim Konut & Mutfak Yaşam Tasarımı",
+  "main": "src/portfolioData.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.js'",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "dorya-dizayn",
+    "dorya",
+    "dizayn",
+    "mimarlik",
+    "interior-design",
+    "luxury-kitchens",
+    "architecture",
+    "11hopem"
+  ],
+  "author": "11hopem <umutocgdr@gmail.com>",
+  "license": "Proprietary"
+}

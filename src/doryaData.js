@@ -1,0 +1,539 @@
+/**
+ * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Copyright (c) 2026 11hopem. All rights reserved.
+ * Licensed under 11 Hopem Software Proprietary License.
+ */
+
+export const STUDIO_PROFILE = {
+  projectName: "Dorya Dizayn",
+  brandName: "Dorya Dizayn",
+  originalBrandName: "Dorya Mimarlık",
+  officialTitle: "DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ.",
+  founder: "Mimar Aysun Özçelik",
+  founderTitle: "Kurucu & Baş Mimar",
+  experienceYears: 16,
+  city: "Konya",
+  district: "Meram",
+  address: "Şeyh Sadrettin Mah. Ferit Paşa Cad. 42040 Meram / KONYA",
+  phone: "0332 320 00 07",
+  phoneFormatted: "(0332) 320 00 07",
+  whatsapp: "905354031363",
+  email: "info@doryamimarlik.com.tr",
+  googleMapsUrl: "https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya",
+  dealership: "Nolte Küchen & Nolte Möbel Yetkili Bayi",
+  philosophy: "Yaşam alanlarında estetiği ön plana çıkartıp, projelerimize sanatımızı yansıtıyoruz. Altına imzamızı attığımız her proje ticari boyutun ötesinde mekan ruhu ve yeni bir heyecan taşır.",
+  history: "Bugünkü başarılı ve öncü mimari vizyonun temeli Dorya Mimarlık – Eurodecor işbirliği ile atıldı. Yaklaşık 12 yıl süren başarılı birlikteliğin ardından, Dorya Mimarlık ve Dorya Dizayn kendi özgün mimari tasarımları ve Alman Nolte Küchen & Nolte Möbel ortaklığıyla Konya ve Türkiye genelinde seçkin mekanlara imza atmaya devam etmektedir."
+};
+
+export const STUDIO_METRICS = [
+  { value: "16+", label: "Yıllık Tecrübe", note: "Eurodecor'dan Nolte'ye uzanan köklü birikim" },
+  { value: "21+", label: "İkonik Proje", note: "Villa, rezidans, ticari ve konsept yapılar" },
+  { value: "28+", label: "Kurumsal Referans", note: "Konya'nın lider inşaat ve gayrimenkul markaları" },
+  { value: "%100", label: "Alman Standartları", note: "Nolte Küchen & Möbel mühendislik güvencesi" }
+];
+
+export const PROJECT_CATEGORIES = [
+  { id: "all", label: "Tüm Projeler" },
+  { id: "residential", label: "Villa & Konut" },
+  { id: "before-after", label: "Öncesi / Sonrası" },
+  { id: "commercial", label: "Ticari & Mağaza" },
+  { id: "concept", label: "Tasarım & Konsept" }
+];
+
+export const PROJECTS = [
+  {
+    id: "yakapark-konutlari",
+    title: "Yakapark Konutları Dekorasyonu",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Meram / Konya",
+    year: "2021",
+    summary: "Konfor, fonksiyonellik ve çağdaş estetiğin harmanlandığı lüks rezidans iç mimari uygulaması.",
+    coverImage: "assets/images/projeler/yakapark-konutlari-dekorasyonu.jpg",
+    images: [
+      "assets/images/projeler/yakapark-konutlari/1.jpg",
+      "assets/images/projeler/yakapark-konutlari/2.jpg",
+      "assets/images/projeler/yakapark-konutlari/3.jpg",
+      "assets/images/projeler/yakapark-konutlari/4.jpg",
+      "assets/images/projeler/yakapark-konutlari/5.jpg",
+      "assets/images/projeler/yakapark-konutlari/6.jpg",
+      "assets/images/projeler/yakapark-konutlari/7.jpg",
+      "assets/images/projeler/yakapark-konutlari/8.jpg"
+    ]
+  },
+  {
+    id: "villa-dekorasyonu-1",
+    title: "Meram Villa Dekorasyonu I",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2020",
+    summary: "Geniş salon, galeri boşluğu ve özel üretim ahşap lambri detaylarıyla zenginleştirilmiş villa yaşam alanı.",
+    coverImage: "assets/images/projeler/villa-dekorasyonu.jpg",
+    images: [
+      "assets/images/projeler/villa-dekorasyonu-1/1.jpg",
+      "assets/images/projeler/villa-dekorasyonu-1/2.jpg",
+      "assets/images/projeler/villa-dekorasyonu-1/3.jpg",
+      "assets/images/projeler/villa-dekorasyonu-1/4.jpg",
+      "assets/images/projeler/villa-dekorasyonu-1/5.jpg",
+      "assets/images/projeler/villa-dekorasyonu-1/6.jpg"
+    ]
+  },
+  {
+    id: "villa-dekorasyonu-2",
+    title: "Özel Konut Villa Dekorasyonu II",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2021",
+    summary: "Açık plan mutfak, ada tezgah entegrasyonu ve doğal taş yüzeylerin hakim olduğu modern villa dönüşümü.",
+    coverImage: "assets/images/projeler/villa-dekorasyonu-3.jpg",
+    images: [
+      "assets/images/projeler/villa-dekorasyonu-2/1.jpg",
+      "assets/images/projeler/villa-dekorasyonu-2/2.jpg",
+      "assets/images/projeler/villa-dekorasyonu-2/3.jpg",
+      "assets/images/projeler/villa-dekorasyonu-2/4.jpg",
+      "assets/images/projeler/villa-dekorasyonu-2/5.jpg",
+      "assets/images/projeler/villa-dekorasyonu-2/6.jpg"
+    ]
+  },
+  {
+    id: "villa-dekorasyonu-3",
+    title: "Prestij Villa Dekorasyonu III",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2021",
+    summary: "Gizli aydınlatma bantları, monolitik şömine tasarımı ve akustik ahşap kaplamalarla donatılmış elit yaşam alanı.",
+    coverImage: "assets/images/projeler/villa-dekorasyonu-2.jpg",
+    images: [
+      "assets/images/projeler/villa-dekorasyonu-3/1.jpg",
+      "assets/images/projeler/villa-dekorasyonu-3/2.jpg",
+      "assets/images/projeler/villa-dekorasyonu-3/3.jpg",
+      "assets/images/projeler/villa-dekorasyonu-3/4.jpg",
+      "assets/images/projeler/villa-dekorasyonu-3/5.jpg",
+      "assets/images/projeler/villa-dekorasyonu-3/6.jpg"
+    ]
+  },
+  {
+    id: "ikiz-villa-dekorasyonu",
+    title: "İkiz Villa İç Mimari Projesi",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Meram / Konya",
+    year: "2020",
+    summary: "Simetrik mimari kurguyu kişiye özel zevklerle ayrıştıran çift konut iç tasarım ve anahtar teslim uygulaması.",
+    coverImage: "assets/images/projeler/ikiz-villa-dekorasyonu.jpg",
+    images: [
+      "assets/images/projeler/ikiz-villa-dekorasyonu/1.jpg",
+      "assets/images/projeler/ikiz-villa-dekorasyonu/2.jpg",
+      "assets/images/projeler/ikiz-villa-dekorasyonu/3.jpg",
+      "assets/images/projeler/ikiz-villa-dekorasyonu/4.jpg"
+    ]
+  },
+  {
+    id: "mutfak-dekorasyonu",
+    title: "Nolte Konsept Mutfak Yaşam Alanı",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2021",
+    summary: "Alman Nolte Küchen mekanizmaları, mat lake kapaklar ve ergonomik depolama adasıyla donatılmış mutfak projesi.",
+    coverImage: "assets/images/projeler/mutfak-dekorasyonu.jpg",
+    images: [
+      "assets/images/projeler/mutfak-dekorasyonu/1.jpg",
+      "assets/images/projeler/mutfak-dekorasyonu/2.jpg"
+    ]
+  },
+  {
+    id: "numune-daire-1",
+    title: "Lüks Numune Daire Dekorasyonu I",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Selçuklu / Konya",
+    year: "2020",
+    summary: "Konut satış ofisleri ve gayrimenkul projeleri için tasarlanan yüksek standartlı örnek daire projesi.",
+    coverImage: "assets/images/projeler/numune-daire-dekorasyon.jpg",
+    images: [
+      "assets/images/projeler/numune-daire/1.jpg",
+      "assets/images/projeler/numune-daire/2.jpg",
+      "assets/images/projeler/numune-daire/3.jpg"
+    ]
+  },
+  {
+    id: "numune-daire-2",
+    title: "Rezidans Numune Daire II",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2021",
+    summary: "Ferah renk paleti, fonksiyonel giyinme odası ve özel banyo mobilyaları içeren mimari model daire.",
+    coverImage: "assets/images/projeler/numune-daire-dekorasyon-3.jpg",
+    images: [
+      "assets/images/projeler/numune-daire-2/1.jpg",
+      "assets/images/projeler/numune-daire-2/2.jpg",
+      "assets/images/projeler/numune-daire-2/3.jpg"
+    ]
+  },
+  {
+    id: "numune-daire-3",
+    title: "Panorama Numune Daire III",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2021",
+    summary: "Yalın çizgiler, gizli raylı kapak sistemleri ve estetik tavan aydınlatma kombinasyonu.",
+    coverImage: "assets/images/projeler/numune-daire-dekorasyon-2.jpg",
+    images: [
+      "assets/images/projeler/numune-daire-3/1.jpg",
+      "assets/images/projeler/numune-daire-3/2.jpg",
+      "assets/images/projeler/numune-daire-3/3.jpg"
+    ]
+  },
+  {
+    id: "daire-dekorasyonu-1",
+    title: "Şehir Dairesi İç Mimari Uygulaması I",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2020",
+    summary: "Modern kent yaşamına uygun akılcı mekan bölüntüleri ve sıcak malzeme seçkisi.",
+    coverImage: "assets/images/projeler/daire-dekorasyonu.jpg",
+    images: [
+      "assets/images/projeler/daire-dekorasyonu/1.jpg",
+      "assets/images/projeler/daire-dekorasyonu/2.jpg",
+      "assets/images/projeler/daire-dekorasyonu/3.jpg"
+    ]
+  },
+  {
+    id: "daire-dekorasyonu-2",
+    title: "Rezidans Daire Dekorasyonu II",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2021",
+    summary: "Açık ton parkeler, brüt beton dokulu duvarlar ve minimalist mobilya uyumu.",
+    coverImage: "assets/images/projeler/daire-dekorasyonu-3.jpg",
+    images: [
+      "assets/images/projeler/daire-dekorasyonu-2/1.jpg",
+      "assets/images/projeler/daire-dekorasyonu-2/2.jpg",
+      "assets/images/projeler/daire-dekorasyonu-2/3.jpg"
+    ]
+  },
+  {
+    id: "daire-dekorasyonu-3",
+    title: "Özel Konut Daire Tasarımı III",
+    category: "residential",
+    categoryLabel: "Villa & Konut",
+    location: "Konya",
+    year: "2021",
+    summary: "Ferah salon, özel çalışma köşesi ve tasarım kitaplık ünitesiyle tamamlanan konut.",
+    coverImage: "assets/images/projeler/daire-dekorasyonu-2.jpg",
+    images: [
+      "assets/images/projeler/daire-dekorasyonu-3/1.jpg",
+      "assets/images/projeler/daire-dekorasyonu-3/2.jpg"
+    ]
+  },
+  {
+    id: "magaza-dekorasyonu",
+    title: "Premium Mağaza & Showroom Tasarımı",
+    category: "commercial",
+    categoryLabel: "Ticari & Mağaza",
+    location: "Konya",
+    year: "2021",
+    summary: "Müşteri akışını yönlendiren vitrin kurgusu, özel aydınlatma senaryoları ve prestijli teşhir üniteleri.",
+    coverImage: "assets/images/projeler/magaza-dekorasyonu.jpg",
+    images: [
+      "assets/images/projeler/magaza-dekorasyonu/1.jpg",
+      "assets/images/projeler/magaza-dekorasyonu/2.jpg",
+      "assets/images/projeler/magaza-dekorasyonu/3.jpg",
+      "assets/images/projeler/magaza-dekorasyonu/4.jpg"
+    ]
+  },
+  {
+    id: "eczane-dekorasyonu",
+    title: "Modern Sağlık & Eczane Mekan Tasarımı",
+    category: "commercial",
+    categoryLabel: "Ticari & Mağaza",
+    location: "Konya",
+    year: "2021",
+    summary: "Hijyenik yüzeyler, hızlı erişimli ilaç çekmece modülleri ve danışma bankosu entegrasyonu.",
+    coverImage: "assets/images/projeler/eczane-dekorasyonu.jpg",
+    images: [
+      "assets/images/projeler/eczane-dekorasyonu/1.jpg",
+      "assets/images/projeler/eczane-dekorasyonu/2.jpg",
+      "assets/images/projeler/eczane-dekorasyonu/3.jpg"
+    ]
+  },
+  {
+    id: "kafe-dekorasyonu",
+    title: "Kafe & Gastronomi Konsepti (Karakalem)",
+    category: "commercial",
+    categoryLabel: "Ticari & Mağaza",
+    location: "Konya",
+    year: "2020",
+    summary: "Karakalem eskizlerden 3D modellemeye ve uygulamaya aktarılan samimi kafe ve bistro deneyimi.",
+    coverImage: "assets/images/projeler/cafe-dekorasyonu.jpg",
+    images: [
+      "assets/images/projeler/kafe-dekorasyonu/kafe-1.jpg",
+      "assets/images/projeler/kafe-dekorasyonu/kafe-2.jpg",
+      "assets/images/projeler/kafe-dekorasyonu/kafe-3.jpg",
+      "assets/images/projeler/kafe-dekorasyonu/kafe-4.jpg"
+    ]
+  },
+  {
+    id: "antalya-villa",
+    title: "Antalya Akdeniz Villa Renovasyonu",
+    category: "before-after",
+    categoryLabel: "Öncesi / Sonrası",
+    location: "Antalya",
+    year: "2021",
+    isBeforeAfter: true,
+    summary: "Eski tip yazlık villanın açık plan Akdeniz stili ferah bir rezidansa tam dönüşümü.",
+    coverImage: "assets/images/projeler/antalya-oncesi-sonrasi.jpg",
+    images: [
+      "assets/images/projeler/antalya-villa/1.jpg",
+      "assets/images/projeler/antalya-villa/2.jpg",
+      "assets/images/projeler/antalya-villa/3.jpg",
+      "assets/images/projeler/antalya-villa/4.jpg"
+    ]
+  },
+  {
+    id: "garden-villa",
+    title: "Garden Villaları Yenileme Projesi",
+    category: "before-after",
+    categoryLabel: "Öncesi / Sonrası",
+    location: "Konya",
+    year: "2020",
+    isBeforeAfter: true,
+    summary: "Bahçe ile iç mekan sınırlarını kaldıran boydan cam cephe ve peyzaj entegrasyonu.",
+    coverImage: "assets/images/projeler/garden-villalari-oncesi-sonrasi.jpg",
+    images: [
+      "assets/images/projeler/garden-villa/1.jpg",
+      "assets/images/projeler/garden-villa/2.jpg",
+      "assets/images/projeler/garden-villa/3.jpg"
+    ]
+  },
+  {
+    id: "seminer-salonu",
+    title: "Kurumsal Seminer & Konferans Salonu",
+    category: "before-after",
+    categoryLabel: "Öncesi / Sonrası",
+    location: "Konya",
+    year: "2020",
+    isBeforeAfter: true,
+    summary: "Akustik duvar panelleri, kademeli oturma düzeni ve görsel sunum altyapısıyla salon dönüşümü.",
+    coverImage: "assets/images/projeler/seminer-salonu-oncesi-sonrasi.jpg",
+    images: [
+      "assets/images/projeler/seminer-salonu/1.jpg",
+      "assets/images/projeler/seminer-salonu/2.jpg",
+      "assets/images/projeler/seminer-salonu/3.jpg"
+    ]
+  },
+  {
+    id: "cephe-uygulamasi",
+    title: "Modern Dış Cephe Mimari Giydirme",
+    category: "before-after",
+    categoryLabel: "Öncesi / Sonrası",
+    location: "Konya",
+    year: "2020",
+    isBeforeAfter: true,
+    summary: "Geleneksel yapı kabuğunun kompozit, kompakt laminant ve taş kaplamalarla modernize edilmesi.",
+    coverImage: "assets/images/projeler/cephe-uygulamasi-oncesi-sonrasi.jpg",
+    images: [
+      "assets/images/projeler/cephe-uygulamasi/1.jpg",
+      "assets/images/projeler/cephe-uygulamasi/2.jpg"
+    ]
+  },
+  {
+    id: "ankara-cankaya",
+    title: "Ankara Çankaya Lüks Salon Tasarımı",
+    category: "concept",
+    categoryLabel: "Tasarım & Konsept",
+    location: "Çankaya / Ankara",
+    year: "2021",
+    summary: "3D fotogerçekçi görselleştirmelerle modellenen mermer şömine, pirinç detaylı aydınlatma ve salon kurgusu.",
+    coverImage: "assets/images/projeler/ankara-cankaya-salon-tasarimi.jpg",
+    images: [
+      "assets/images/projeler/ankara-cankaya/1.jpg",
+      "assets/images/projeler/ankara-cankaya/2.jpg"
+    ]
+  },
+  {
+    id: "fransa-salon-tasarimi",
+    title: "Fransa Haute-Couture Salon & Gelinlik Butiği",
+    category: "concept",
+    categoryLabel: "Tasarım & Konsept",
+    location: "Fransa",
+    year: "2021",
+    summary: "Uluslararası standartlarda neoklasik tavan alçıları, pirinç askılıklar ve özel podyum aydınlatması.",
+    coverImage: "assets/images/projeler/fransa-salon-tasarimi.jpg",
+    images: [
+      "assets/images/projeler/fransa-salon-tasarimi/1.jpg",
+      "assets/images/projeler/fransa-salon-tasarimi/2.jpg",
+      "assets/images/projeler/fransa-salon-tasarimi/3.jpg"
+    ]
+  }
+];
+
+export const PRODUCT_COLLECTIONS = [
+  {
+    id: "nolte-kuchen",
+    brand: "Nolte Küchen",
+    origin: "Almanya",
+    tagline: "Alman Mutfak Mühendisliği & Kusursuz Detaylar",
+    description: "Nolte Küchen, Almanya'nın en prestijli mutfak üreticisi olarak sessiz çekmece mekanizmaları, parmak izi bırakmayan mat lake yüzeyler ve özel depolama çözümleri sunar.",
+    image: "assets/images/urunler/nolte-windsor.jpg",
+    subcategories: [
+      {
+        name: "Klasik Çerçeveli Kapaklar",
+        models: ["Venta", "Windsor Lack", "Carisma Lack", "Frame Lack", "Elegance"]
+      },
+      {
+        name: "Modern Düz Kapaklar",
+        models: ["Trend Lack", "Nova Lack", "Portland", "Manhattan", "Artwood", "Stone", "Feel", "Tavola", "Legno", "Glas Tec Plus", "Glas Tec Satin"]
+      }
+    ]
+  },
+  {
+    id: "nolte-mobel",
+    brand: "Nolte Möbel",
+    origin: "Almanya",
+    tagline: "Gardırop, Giyinme Odası ve Yatak Odası Sistemleri",
+    description: "Alman modüler gardırop mühendisliği. Akıllı iç aydınlatmalar, yavaşlatıcılı sürgü kapaklar ve kişiselleştirilebilir lüks giyinme odaları.",
+    image: "assets/images/urunler/mobel-horizont.jpg",
+    subcategories: [
+      {
+        name: "Premium Dolap Serileri",
+        models: ["Horizont (Sürgülü & Menteşeli)", "Collection (Özel Modüler)", "Premium Line"]
+      }
+    ]
+  },
+  {
+    id: "trend-kuchen",
+    brand: "Trend Küchen",
+    origin: "Almanya",
+    tagline: "Genç, Dinamik ve Yenilikçi Yaşam Alanları",
+    description: "Şehir hayatının hızına uyum sağlayan, dayanıklı ve şık yüzey alternatifleriyle modern mutfak tasarımları.",
+    image: "assets/images/urunler/trend-atlanta.jpg",
+    subcategories: [
+      {
+        name: "Tasarım Modelleri",
+        models: ["Atlanta", "Madeira", "Milano", "Turin", "Florenz", "Lyon", "Modena", "Valencia", "Seattle", "Savona"]
+      }
+    ]
+  },
+  {
+    id: "masa-sandalye",
+    brand: "Tasarım Masa & Sandalye Grubu",
+    origin: "İtalya & Almanya Tasarım",
+    tagline: "İkonik Yemek Odası, Sandalye ve Sehpa Seçkisi",
+    description: "Ödüllü tasarımcıların elinden çıkan deri ve nubuk sandalyeler, açılabilir mekanizmalı seramik tablalı masalar ve heykelsi sehpalar.",
+    image: "assets/images/urunler/sandalye-apelle.jpg",
+    subcategories: [
+      {
+        name: "Masa Koleksiyonu",
+        models: ["Suite Table", "BADÚ L/XL", "Blade", "Forest All", "Pechino", "Marcopolo", "Zeus Mt"]
+      },
+      {
+        name: "Sandalye & Koltuk",
+        models: ["Apelle S/P/AT", "Guapa S/P", "Marilyn MT", "Danny S/P", "Elettra", "Arva Light", "Gaia"]
+      },
+      {
+        name: "Sehpa & Tamamlayıcı",
+        models: ["Mekanizmalı Sehpalar", "Orta & Yan Sehpalar", "Lounge Koltuk", "Bar Tabureleri", "Bistro"]
+      }
+    ]
+  }
+];
+
+export const CERTIFICATES = [
+  { id: 1, title: "Nolte Küchen Yetkili Bayilik Sertifikası", image: "assets/images/sertifikalar/1.jpg" },
+  { id: 2, title: "TSE ve Kalite Standartları Tescili", image: "assets/images/sertifikalar/2.jpg" },
+  { id: 3, title: "İç Mimari Mesleki Yeterlilik Belgesi", image: "assets/images/sertifikalar/3.jpg" },
+  { id: 4, title: "Uluslararası Tasarım ve Ürün Sertifikası", image: "assets/images/sertifikalar/4.jpg" },
+  { id: 5, title: "Eurodecor Bayilik ve Başarı Belgesi", image: "assets/images/sertifikalar/5.jpg" },
+  { id: 6, title: "Mimari Proje Uygulama Başarı Ödülü", image: "assets/images/sertifikalar/6.jpg" },
+  { id: 7, title: "Yetkili Servis ve Montaj Güvence Belgesi", image: "assets/images/sertifikalar/7.jpg" }
+];
+
+export const PRESS_FEATURES = [
+  { id: 1, title: "Dorya Mimarlık ile Mekanlara Sanatsal Dokunuş", source: "Yerel & Ulusal Basın", image: "assets/images/basinda-biz/1.jpg" },
+  { id: 2, title: "Mimar Aysun Özçelik: Başarı ve Cesaret Dolu Bir Kariyer", source: "İş Dünyası Dergisi", image: "assets/images/basinda-biz/2.jpg" },
+  { id: 3, title: "Konya'da Alman Nolte Küchen İmzası", source: "Mimarlık & Tasarım", image: "assets/images/basinda-biz/3.jpg" },
+  { id: 4, title: "Lüks Konutlarda Fonksiyonel Mutfak Çözümleri", source: "Yaşam Dergisi", image: "assets/images/basinda-biz/4.jpg" },
+  { id: 5, title: "Dorya Mimarlık Meram Showroom Açılışı", source: "Haber Bülteni", image: "assets/images/basinda-biz/5.jpg" },
+  { id: 6, title: "Yenilikçi İç Mimari Akımlar ve Villa Uygulamaları", source: "Tasarım Vizyonu", image: "assets/images/basinda-biz/6.jpg" },
+  { id: 7, title: "Geleceğin Yaşam Alanları ve Estetik Yaklaşımlar", source: "Basın Yansımaları", image: "assets/images/basinda-biz/7.jpg" },
+  { id: 8, title: "Konutlarda Malzeme Seçimi ve Akıllı Depolama", source: "Mimari Dergi", image: "assets/images/basinda-biz/8.jpg" },
+  { id: 9, title: "Dorya Mimarlık Sektörde 15. Yılını Kutluyor", source: "Ekonomi & Sektör", image: "assets/images/basinda-biz/9.jpg" }
+];
+
+export const REFERENCES = [
+  "Tepekent Mimarlık",
+  "Dekor İnşaat",
+  "Taleb İnşaat",
+  "Özboyacı İnşaat",
+  "Şimşek İnşaat",
+  "Çakır İnşaat",
+  "Helya İnşaat",
+  "Tat Yapı",
+  "Buga İnşaat",
+  "Altunsur İnşaat",
+  "Koç İnşaat",
+  "Olgar Yapı",
+  "Ali Bulut İnşaat",
+  "Esbey Mimarlık",
+  "Tolgay Yapı",
+  "Tamurova İnşaat",
+  "Özboyacı - Mercan İnşaat",
+  "Salih Ünal İnşaat",
+  "Artrom İnşaat",
+  "Palabıyık İnşaat",
+  "Mercan Yapı",
+  "Fatih Konut Yapı",
+  "Arçim İnşaat",
+  "Gökyıldız İnşaat",
+  "Ali Yeşilyurt İnşaat",
+  "Remel İnşaat",
+  "Medeni Yapı",
+  "Mehmet Ufuk Doğan",
+  "Yalıkonak İnşaat",
+  "Komçim İnşaat"
+];
+
+export const BEFORE_AFTER_SHOWCASE = [
+  {
+    id: "antalya-villa",
+    title: "Antalya Akdeniz Villa Renovasyonu",
+    subtitle: "Geleneksel Yazlıktan Modern Akdeniz Rezidansına",
+    location: "Antalya",
+    beforeImage: "assets/images/projeler/antalya-villa/1.jpg",
+    afterImage: "assets/images/projeler/antalya-oncesi-sonrasi.jpg"
+  },
+  {
+    id: "garden-villa",
+    title: "Garden Villaları Yenileme Projesi",
+    subtitle: "Açık Plan Peyzaj & İç Mekan Bütünlüğü",
+    location: "Meram / Konya",
+    beforeImage: "assets/images/projeler/garden-villa/1.jpg",
+    afterImage: "assets/images/projeler/garden-villalari-oncesi-sonrasi.jpg"
+  },
+  {
+    id: "seminer-salonu",
+    title: "Kurumsal Seminer & Konferans Salonu",
+    subtitle: "Akustik ve Aydınlatma Odaklı Mekan Dönüşümü",
+    location: "Konya",
+    beforeImage: "assets/images/projeler/seminer-salonu/1.jpg",
+    afterImage: "assets/images/projeler/seminer-salonu-oncesi-sonrasi.jpg"
+  },
+  {
+    id: "cephe-uygulamasi",
+    title: "Modern Dış Cephe Mimari Giydirme",
+    subtitle: "Kompozit & Doğal Taş Kabuk Modernizasyonu",
+    location: "Konya",
+    beforeImage: "assets/images/projeler/cephe-uygulamasi/1.jpg",
+    afterImage: "assets/images/projeler/cephe-uygulamasi-oncesi-sonrasi.jpg"
+  }
+];
+

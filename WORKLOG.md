@@ -1,0 +1,51 @@
+# Dorya Dizayn Worklog & AI Context Handoff
+
+### [2026-09-17 09:40] Dorya Dizayn Projesi Başlatıldı ve Dorya Mimarlık ile İçerik Eşitlendi
+- **Görev ve Amaç**: Kullanıcının talebiyle ("dorya dizayn olacak bu projenin adı şimdilik içeriği dorya mimarlığın sitesiyle aynı olacak") proje adı Dorya Dizayn olarak yapılandırıldı ve mevcut tüm zengin Dorya Mimarlık içerikleri (`~/mycodespaces/nolte-mimarlik`) bu projeye aktarıldı.
+- **Teknik Kararlar ve Mimari**:
+  1. **Proje Yapılandırması**: `package.json` (`dorya-dizayn`), `AGENTS.md`, `CLAUDE.md`, `README.md` Dorya Dizayn olarak uyarlandı.
+  2. **İçerik Bütünlüğü**: 21 tamamlanmış iç mimarlık projesi, Alman Nolte Küchen & Möbel modelleri, Öncesi/Sonrası split slider, 28+ kurumsal referans, basın kupürleri ve Meram showroom iletişim kanalları eksiksiz korundu.
+  3. **Arayüz & Marka Kimliği**: `index.html` sayfa başlığı, meta etiketleri ve marka başlıkları "Dorya Dizayn" olarak güncellendi.
+  4. **Otomatik Birim Testleri**: 23/23 birim testi Native Node.js test runner ile %100 başarıyla çalıştırıldı.
+- **Etkilenen Dosyalar**: `package.json`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `WORKLOG.md`, `index.html`, `src/doryaData.js`, `tests/doryaData.test.js`.
+
+### [2026-09-08 18:47] Proje Başlatıldı ve Mimari Temel Kuruldu
+- **Görev ve Amaç**: Lüks iç mimarlık, anahtar teslim konut/villa tasarımı ve Alman Nolte mutfak entegrasyonu sunan platform iskeletinin oluşturulması.
+- **Etkilenen Dosyalar**: `AGENTS.md`, `CLAUDE.md`, `package.json`, `vercel.json`
+
+### [2026-09-08 18:50] Canlı Dağıtım Kuruldu
+- **Görev ve Amaç**: İlk prototip dağıtımı `https://nolte-mimarlik.vercel.app` üzerine alındı.
+
+### [2026-09-08 18:57] Dorya Mimarlık (doryamimarlik.com.tr) Birebir Gerçek Veriler ve Editoryal Mimari Yenileme
+- **Görev ve Amaç**: Orijinal `https://doryamimarlik.com.tr` sitesinin taranarak tüm içeriklerinin (21 gerçek proje, Nolte Küchen & Möbel koleksiyonları, 7 resmi sertifika, 9 basın röportajı, 28+ kurumsal inşaat referansı, Mimar Aysun Özçelik biyografisi ve Meram showroom bilgileri) aktarılması; uluslararası mimarlık ofisi standartlarında editoryal lüks mimari tasarımla baştan kodlanması.
+- **Teknik Kararlar ve Mimari**:
+  1. **Tam Bağımsızlık & SSL Güvencesi**: Eski sunucudaki süresi geçmiş SSL riskine karşı tüm görseller (21 projenin tüm kapak ve galeri fotoğrafları, sertifikalar, basın küpürleri, logolar) `assets/images/` altına yerel ve optimize olarak indirildi.
+  2. **Merkezi Veri Mimarisi**: `src/doryaData.js` oluşturularak tüm projeler, kategoriler, Nolte ürün modelleri, referanslar ve firma kimliği yapılandırıldı.
+  3. **İnteraktif Proje Modalı & Lightbox**: `src/portfolioModal.js` ile klavye/dokunmatik destekli tam ekran galeri, küçük resim şeridi ve fotoğraf sayacı geliştirildi.
+  4. **Öncesi / Sonrası İnteraktif Slider**: Antalya Villa renovasyonu için sol/sağ sürüklenebilir split görsel karşılaştırıcı eklendi.
+  5. **Nolte Küchen & Möbel Sekmeleri**: Alman mutfak kapakları (klasik çerçeveli, modern düz) ve gardırop modelleri vitrini eklendi.
+  6. **Mimari Keşif Sihirbazı & WhatsApp Entegrasyonu**: Danışanın mekan tipi, m² ve mimari stil seçimlerine göre şantiye aşamalarını hesaplayıp doğrudan stüdyo WhatsApp hattına ileten motor optimize edildi.
+  7. **Otomatik Testler (18/18 Başarılı)**: `tests/doryaData.test.js`, `tests/portfolio.test.js`, `tests/estimator.test.js`, `tests/whatsapp.test.js`.
+  8. **Hukuki Belgeler**: `legal/kvkk.html`, `legal/gizlilik.html`, `legal/yasal-bilgilendirme.html` resmi unvanla güncellendi.
+- **Etkilenen Dosyalar**:
+  - `src/doryaData.js`, `src/portfolioData.js`, `src/portfolioModal.js`, `src/whatsappConsultant.js`
+  - `tests/doryaData.test.js`, `tests/portfolio.test.js`, `tests/estimator.test.js`, `tests/whatsapp.test.js`
+  - `index.html`, `assets/style.css`, `assets/app.js`, `assets/images/**`
+  - `legal/kvkk.html`, `legal/gizlilik.html`, `legal/yasal-bilgilendirme.html`
+  - `README.md`, `WORKLOG.md`
+- **Mevcut Durum**: 18/18 test başarılı, Vercel CI/CD hazır.
+
+### [2026-09-09 11:00] Ultra Lüks Mimari Tasarım ve Mobil Deneyim Revizyonu
+- **Görev ve Amaç**: Kullanıcının talebiyle sitenin çok daha şık, editoryal bir mimarlık ofisi kimliğine kavuşturulması ve kusursuz bir mobil kullanıcı deneyimi (UX) sağlanması.
+- **Teknik Kararlar ve Tasarım Yenilikleri**:
+  1. **Tam Ekran Animasyonlu Mobil Navigasyon Menüsü**: Cam efekti ve blurlu zemin (`backdrop-filter: blur(28px)`), numaralı editoryal menü linkleri (`01 / HAKKIMIZDA`, vb.), 3 çizgili animasyonlu hamburger butonu ve sabit iletişim altlığı.
+  2. **Mobilde Sabit Hızlı Eylem Çubuğu (Bottom Quick Bar)**: 768px altındaki ekranlarda sayfanın altında sabit duran, iOS güvenli alan uyumlu (safe-area-inset) `[ 📞 Ara ]`, `[ 💬 WhatsApp ]`, `[ 📐 Keşif İste ]` hap butonu.
+  3. **Dokunmatik Kaydırma Destekli Galeri Modalı**: Cep telefonlarında fotoğraflar arasında parmakla sağa/sola kaydırma (swipe gestures) ve geniş dokunma alanları.
+  4. **Öncesi / Sonrası 4 Projeli Dönüşüm Seçicisi**: Sadece tek proje yerine 4 farklı projenin (Antalya Villa, Garden Villaları, Seminer Salonu, Dış Cephe) dönüşümünü etkileşimli split slider ile seçebilme imkanı.
+  5. **Mimari Izgara Arka Plan & Tipografi Detayları**: Arka planda 72px'lik mimari çizim paftası hissi veren ince ızgara çizgileri, altın oranlı serif başlıklar ve coğrafi koordinat etiketleri (`37°52'N 32°29'E • KONYA MERAM`).
+  6. **Otomatik Testler (19/19 Başarılı)**: `tests/doryaData.test.js` altında `BEFORE_AFTER_SHOWCASE` test süiti eklenerek doğrulandı.
+- **Etkilenen Dosyalar**:
+  - `src/doryaData.js`, `src/portfolioData.js`, `src/portfolioModal.js`, `tests/doryaData.test.js`
+  - `index.html`, `assets/style.css`, `assets/app.js`, `WORKLOG.md`
+- **Mevcut Durum**: 19/19 test başarılı, Vercel canlı dağıtıma hazır.
+
