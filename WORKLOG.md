@@ -1,5 +1,15 @@
 # Dorya Dizayn Worklog & AI Context Handoff
 
+### [2026-09-21 10:25] Dorya Dizayn Kimliği Tamamlandı ve Vercel Üretim Ortamına Dağıtıldı
+- **Görev ve Amaç**: Kullanıcının talebiyle ("burayı mimarlık değil dizayn yap ve ayrıca vercelde bunu da yayınla") sitedeki tüm "mimarlık" ibareleri "dizayn / tasarım" olarak güncellendi. GitHub reposu (`umutocguder/dorya-dizayn`) kuruldu, Vercel projesi `dorya-dizayn` adıyla oluşturuldu ve canlıya alındı.
+- **Teknik Kararlar ve Mimari**:
+  1. **Arayüz ve Metin Temizliği**: `index.html` sayfa başlığı, meta etiketleri, kurumsal hikaye, bölüm başlıkları ve altlıklar "Dorya Dizayn" ve "İç Tasarım & Dizayn" olarak yenilendi.
+  2. **Veri ve Şablon Senkronizasyonu**: `src/doryaData.js`, `src/whatsappConsultant.js` ve `assets/app.js` modüllerinde Dorya Dizayn marka adı uygulandı.
+  3. **Otomatik Birim Testleri**: 23/23 birim testi Native Node.js test runner ile %100 başarıyla doğrulandı.
+  4. **GitHub & Vercel Otomatik CI/CD**: Private GitHub reposu (`https://github.com/umutocguder/dorya-dizayn`) oluşturuldu, `vercel git connect` ile bağlandı ve temiz `https://dorya-dizayn.vercel.app` alan adına üretim dağıtımı yapıldı.
+- **Etkilenen Dosyalar**: `index.html`, `src/doryaData.js`, `src/whatsappConsultant.js`, `assets/app.js`, `tests/whatsapp.test.js`, `vercel.json`, `README.md`, `AGENTS.md`, `WORKLOG.md`.
+- **Mevcut Durum**: 23/23 test başarılı. Canlı URL: `https://dorya-dizayn.vercel.app`.
+
 ### [2026-09-17 09:40] Dorya Dizayn Projesi Başlatıldı ve Dorya Mimarlık ile İçerik Eşitlendi
 - **Görev ve Amaç**: Kullanıcının talebiyle ("dorya dizayn olacak bu projenin adı şimdilik içeriği dorya mimarlığın sitesiyle aynı olacak") proje adı Dorya Dizayn olarak yapılandırıldı ve mevcut tüm zengin Dorya Mimarlık içerikleri (`~/mycodespaces/nolte-mimarlik`) bu projeye aktarıldı.
 - **Teknik Kararlar ve Mimari**:

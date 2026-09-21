@@ -7,9 +7,10 @@ Bu doküman **Dorya Dizayn** (Lüks İç Mimari Tasarım, Konut/Villa Uygulamala
 
 ## 1. Proje Özeti ve Vizyonu
 - **Proje Adı:** Dorya Dizayn
-- **Faaliyet Alanı:** Lüks iç mimari tasarım, anahtar teslim konut/villa uygulamaları, Nolte Küchen mutfak & yaşam alanı entegrasyonu, 3D fotogerçekçi mimari görselleştirme ve mimari danışmanlık.
-- **İçerik Durumu:** Şimdilik Dorya Mimarlık (`https://doryamimarlik.com.tr`, `~/mycodespaces/nolte-mimarlik`) sitesinin içeriği ile birebir aynı tutulmaktadır.
+- **Faaliyet Alanı:** Lüks iç mekan tasarımı, villa dizaynı ve anahtar teslim uygulamaları, Nolte Küchen mutfak & yaşam alanı entegrasyonu, 3D fotogerçekçi görselleştirme.
 - **Konum:** `/Users/umut/Documents/antigravity/jolly-salk`
+- **Uzak Depo:** `https://github.com/umutocguder/dorya-dizayn` (Private)
+- **Canlı Dağıtım:** `https://dorya-dizayn.vercel.app` (Vercel CI/CD)
 - **Antigravity ID:** `ca336e55-f4c4-4e47-a589-6f1f7935734e`
 
 ---

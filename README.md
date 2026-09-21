@@ -21,7 +21,8 @@ npm start
 ```
 
 ## 🌐 Canlı Dağıtım & Depo
-- **Proje Adı:** Dorya Dizayn
+- **Canlı Web:** [https://dorya-dizayn.vercel.app](https://dorya-dizayn.vercel.app) (Vercel CI/CD)
+- **GitHub Deposu:** [https://github.com/umutocguder/dorya-dizayn](https://github.com/umutocguder/dorya-dizayn) (Private)
 - **Referans İçerik Kaynağı:** [https://doryamimarlik.com.tr](https://doryamimarlik.com.tr) & [https://nolte-mimarlik.vercel.app](https://nolte-mimarlik.vercel.app)
 - **Yerel Çalışma Alanı:** `/Users/umut/Documents/antigravity/jolly-salk`
 - **Geliştirici:** 11hopem (11 Hopem Software Ltd. Şti.)
