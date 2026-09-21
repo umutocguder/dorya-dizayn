@@ -9,16 +9,16 @@ import assert from 'node:assert/strict';
 import { TelemetryLogger } from '../src/telemetry/logger.js';
 import { FIREBASE_ECOSYSTEM_CONFIG } from '../src/telemetry/firebaseConfig.js';
 
-test('FIREBASE_ECOSYSTEM_CONFIG targets umutocguder@gmail.com and hopem-software-cloud', () => {
-  assert.equal(FIREBASE_ECOSYSTEM_CONFIG.account, 'umutocguder@gmail.com');
+test('FIREBASE_ECOSYSTEM_CONFIG targets umutocgdr@gmail.com and hopem-software-cloud', () => {
+  assert.equal(FIREBASE_ECOSYSTEM_CONFIG.account, 'umutocgdr@gmail.com');
   assert.equal(FIREBASE_ECOSYSTEM_CONFIG.projectId, 'hopem-software-cloud');
 });
 
 test('TelemetryLogger logs info, error and handles local storage safely', () => {
-  const logger = new TelemetryLogger({ appName: 'nolte-test' });
+  const logger = new TelemetryLogger({ appName: 'dorya-test' });
   const entry = logger.info('Project loaded', { route: '/' });
   assert.equal(entry.level, 'INFO');
-  assert.equal(entry.appName, 'nolte-test');
+  assert.equal(entry.appName, 'dorya-test');
 
   const crash = logger.crash('Render fail');
   assert.equal(crash.level, 'CRASH');
