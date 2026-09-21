@@ -20,12 +20,12 @@ export function buildWhatsAppConsultationUrl(inquiry = {}) {
   const estimatedWeeks = inquiry.timeline?.estimatedWeeks || '4-8';
 
   const lines = [
-    `🏛️ *DORYA MİMARLIK — PROJE & KEŞİF TALEBİ*`,
+    `🏛️ *DORYA DİZAYN — PROJE & KEŞİF TALEBİ*`,
     `━━━━━━━━━━━━━━━━━━━━━━`,
     `👤 *Danışan:* ${clientName}`,
     `📍 *Konum / Şehir:* ${city}`,
     `📐 *Mekan Tipi & Alan:* ${projectType} (~${areaM2} m²)`,
-    `🎨 *Tercih Edilen Mimari Stil:* ${styleObj.name}`,
+    `🎨 *Tercih Edilen Tasarım Stili:* ${styleObj.name}`,
     `🛠️ *Talep Edilen Hizmet Kapsamı:* ${scopeObj.name}`,
     `⏱️ *Öngörülen Süre:* Yaklaşık ${estimatedWeeks} Hafta`,
     `━━━━━━━━━━━━━━━━━━━━━━`
@@ -37,7 +37,7 @@ export function buildWhatsAppConsultationUrl(inquiry = {}) {
     lines.push(`━━━━━━━━━━━━━━━━━━━━━━`);
   }
 
-  lines.push(`Alman Nolte mutfak & yaşam alanı entegrasyonu, mimari projelendirme ve Meram showroomumuzda keşif randevusu için görüşmek istiyorum.`);
+  lines.push(`Alman Nolte mutfak & yaşam alanı entegrasyonu, iç mekan dizaynı ve Meram showroomumuzda keşif randevusu için görüşmek istiyorum.`);
 
   const messageText = lines.join('\n');
   return `https://wa.me/${targetPhone}?text=${encodeURIComponent(messageText)}`;

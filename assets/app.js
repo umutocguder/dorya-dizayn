@@ -262,7 +262,7 @@ function initMediaTabs() {
 
   if (certsGrid) {
     certsGrid.innerHTML = CERTIFICATES.map(item => `
-      <div class="media-card" data-img="${item.image}" data-title="${item.title}" data-desc="Dorya Mimarlık Yetkili Tescil Belgesi">
+      <div class="media-card" data-img="${item.image}" data-title="${item.title}" data-desc="Dorya Dizayn Yetkili Tescil Belgesi">
         <div class="media-thumb">
           <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='assets/images/logo.png'">
         </div>

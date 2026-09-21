@@ -22,7 +22,7 @@ export const STUDIO_PROFILE = {
   googleMapsUrl: "https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya",
   dealership: "Nolte Küchen & Nolte Möbel Yetkili Bayi",
   philosophy: "Yaşam alanlarında estetiği ön plana çıkartıp, projelerimize sanatımızı yansıtıyoruz. Altına imzamızı attığımız her proje ticari boyutun ötesinde mekan ruhu ve yeni bir heyecan taşır.",
-  history: "Bugünkü başarılı ve öncü mimari vizyonun temeli Dorya Mimarlık – Eurodecor işbirliği ile atıldı. Yaklaşık 12 yıl süren başarılı birlikteliğin ardından, Dorya Mimarlık ve Dorya Dizayn kendi özgün mimari tasarımları ve Alman Nolte Küchen & Nolte Möbel ortaklığıyla Konya ve Türkiye genelinde seçkin mekanlara imza atmaya devam etmektedir."
+  history: "Bugünkü başarılı ve öncü tasarım vizyonunun temeli Dorya Dizayn – Eurodecor işbirliği ile atıldı. Yaklaşık 12 yıl süren başarılı birlikteliğin ardından, Dorya Dizayn kendi özgün tasarımları ve Alman Nolte Küchen & Nolte Möbel ortaklığıyla Konya ve Türkiye genelinde seçkin mekanlara imza atmaya devam etmektedir."
 };
 
 export const STUDIO_METRICS = [
@@ -458,15 +458,15 @@ export const CERTIFICATES = [
 ];
 
 export const PRESS_FEATURES = [
-  { id: 1, title: "Dorya Mimarlık ile Mekanlara Sanatsal Dokunuş", source: "Yerel & Ulusal Basın", image: "assets/images/basinda-biz/1.jpg" },
+  { id: 1, title: "Dorya Dizayn ile Mekanlara Sanatsal Dokunuş", source: "Yerel & Ulusal Basın", image: "assets/images/basinda-biz/1.jpg" },
   { id: 2, title: "Mimar Aysun Özçelik: Başarı ve Cesaret Dolu Bir Kariyer", source: "İş Dünyası Dergisi", image: "assets/images/basinda-biz/2.jpg" },
-  { id: 3, title: "Konya'da Alman Nolte Küchen İmzası", source: "Mimarlık & Tasarım", image: "assets/images/basinda-biz/3.jpg" },
+  { id: 3, title: "Konya'da Alman Nolte Küchen İmzası", source: "Tasarım & Dizayn", image: "assets/images/basinda-biz/3.jpg" },
   { id: 4, title: "Lüks Konutlarda Fonksiyonel Mutfak Çözümleri", source: "Yaşam Dergisi", image: "assets/images/basinda-biz/4.jpg" },
-  { id: 5, title: "Dorya Mimarlık Meram Showroom Açılışı", source: "Haber Bülteni", image: "assets/images/basinda-biz/5.jpg" },
+  { id: 5, title: "Dorya Dizayn Meram Showroom Açılışı", source: "Haber Bülteni", image: "assets/images/basinda-biz/5.jpg" },
   { id: 6, title: "Yenilikçi İç Mimari Akımlar ve Villa Uygulamaları", source: "Tasarım Vizyonu", image: "assets/images/basinda-biz/6.jpg" },
   { id: 7, title: "Geleceğin Yaşam Alanları ve Estetik Yaklaşımlar", source: "Basın Yansımaları", image: "assets/images/basinda-biz/7.jpg" },
-  { id: 8, title: "Konutlarda Malzeme Seçimi ve Akıllı Depolama", source: "Mimari Dergi", image: "assets/images/basinda-biz/8.jpg" },
-  { id: 9, title: "Dorya Mimarlık Sektörde 15. Yılını Kutluyor", source: "Ekonomi & Sektör", image: "assets/images/basinda-biz/9.jpg" }
+  { id: 8, title: "Konutlarda Malzeme Seçimi ve Akıllı Depolama", source: "Tasarım Dergisi", image: "assets/images/basinda-biz/8.jpg" },
+  { id: 9, title: "Dorya Dizayn Sektörde 15. Yılını Kutluyor", source: "Ekonomi & Sektör", image: "assets/images/basinda-biz/9.jpg" }
 ];
 
 export const REFERENCES = [

@@ -27,7 +27,7 @@ test('Builds formatted WhatsApp consultation deep link with inquiry specs', () =
   assert.ok(url.startsWith('https://wa.me/905354031363?text='));
   
   const decoded = decodeURIComponent(url);
-  assert.ok(decoded.includes('DORYA MİMARLIK — PROJE & KEŞİF TALEBİ'));
+  assert.ok(decoded.includes('DORYA DİZAYN — PROJE & KEŞİF TALEBİ'));
   assert.ok(decoded.includes('Selin Yılmaz'));
   assert.ok(decoded.includes('Müstakil Villa'));
   assert.ok(decoded.includes('280 m²'));
