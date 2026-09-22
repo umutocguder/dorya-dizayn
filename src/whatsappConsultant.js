@@ -9,17 +9,28 @@ import { normalizePhone } from './projectEstimator.js';
 
 export function buildWhatsAppConsultationUrl(inquiry = {}) {
   const targetPhone = normalizePhone(STUDIO_METRICS.studioMobile || '05354031363');
+  const isEn = inquiry.lang === 'en';
   
-  const clientName = inquiry.clientName || 'Değerli Danışan';
-  const projectType = inquiry.projectType || 'Konut / Villa';
+  const clientName = inquiry.clientName || (isEn ? 'Valued Client' : 'Değerli Danışan');
+  const projectType = inquiry.projectType || (isEn ? 'Residence / Villa' : 'Konut / Villa');
   const areaM2 = inquiry.areaM2 || '150';
-  const city = inquiry.city || 'Konya';
+  const city = inquiry.city || (isEn ? 'Konya / International' : 'Konya');
   
   const scopeObj = SERVICE_PACKAGES.find(s => s.id === inquiry.scopeId) || SERVICE_PACKAGES[0];
   const styleObj = DESIGN_STYLES.find(s => s.id === inquiry.styleId) || DESIGN_STYLES[0];
   const estimatedWeeks = inquiry.timeline?.estimatedWeeks || '4-8';
 
-  const lines = [
+  const lines = isEn ? [
+    `🏛️ *DORYA DESIGN — PROJECT & CONSULTATION REQUEST*`,
+    `━━━━━━━━━━━━━━━━━━━━━━`,
+    `👤 *Client:* ${clientName}`,
+    `📍 *Location / City:* ${city}`,
+    `📐 *Space Type & Area:* ${projectType} (~${areaM2} m²)`,
+    `🎨 *Preferred Design Style:* ${(isEn && styleObj.nameEn) ? styleObj.nameEn : styleObj.name}`,
+    `🛠️ *Requested Service Scope:* ${(isEn && scopeObj.nameEn) ? scopeObj.nameEn : scopeObj.name}`,
+    `⏱️ *Projected Timeline:* Approx. ${estimatedWeeks} Weeks`,
+    `━━━━━━━━━━━━━━━━━━━━━━`
+  ] : [
     `🏛️ *DORYA DİZAYN — PROJE & KEŞİF TALEBİ*`,
     `━━━━━━━━━━━━━━━━━━━━━━`,
     `👤 *Danışan:* ${clientName}`,
@@ -32,12 +43,15 @@ export function buildWhatsAppConsultationUrl(inquiry = {}) {
   ];
 
   if (inquiry.notes && inquiry.notes.trim().length > 0) {
-    lines.push(`📝 *Özel İstekler / Notlar:*`);
+    lines.push(isEn ? `📝 *Specific Requests / Notes:*` : `📝 *Özel İstekler / Notlar:*`);
     lines.push(`"${inquiry.notes.trim()}"`);
     lines.push(`━━━━━━━━━━━━━━━━━━━━━━`);
   }
 
-  lines.push(`Alman Nolte mutfak & yaşam alanı entegrasyonu, iç mekan dizaynı ve Meram showroomumuzda keşif randevusu için görüşmek istiyorum.`);
+  lines.push(isEn ?
+    `I would like to discuss German Nolte kitchen & living space integration, interior design solutions, and schedule a consultation at your Meram showroom.` :
+    `Alman Nolte mutfak & yaşam alanı entegrasyonu, iç mekan dizaynı ve Meram showroomumuzda keşif randevusu için görüşmek istiyorum.`
+  );
 
   const messageText = lines.join('\n');
   return `https://wa.me/${targetPhone}?text=${encodeURIComponent(messageText)}`;

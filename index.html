@@ -17,26 +17,30 @@
       <a href="#" class="brand-wrap">
         <img src="assets/images/logo.png" alt="Dorya Dizayn" class="brand-logo" onerror="this.src='assets/images/logo-dark.png'">
         <div class="brand-text">
-          <span class="brand-title">Dorya Dizayn</span>
-          <span class="brand-subtitle">İç Tasarım & Dizayn • Meram</span>
+          <span class="brand-title" data-i18n="brandTitle">Dorya Dizayn</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">İç Tasarım & Dizayn • Meram</span>
         </div>
       </a>
 
       <nav class="main-nav" id="mainNav">
-        <a href="#hakkimizda" class="nav-link">Hakkımızda</a>
-        <a href="#projeler" class="nav-link">Projelerimiz</a>
-        <a href="#oncesi-sonrasi" class="nav-link">Öncesi / Sonrası</a>
-        <a href="#koleksiyonlar" class="nav-link">Koleksiyonlar</a>
-        <a href="#basin-sertifika" class="nav-link">Basın & Sertifikalar</a>
-        <a href="#referanslar" class="nav-link">Referanslar</a>
-        <a href="#iletisim" class="nav-link">İletişim</a>
+        <a href="#hakkimizda" class="nav-link" data-i18n="navAbout">Hakkımızda</a>
+        <a href="#projeler" class="nav-link" data-i18n="navProjects">Projelerimiz</a>
+        <a href="#oncesi-sonrasi" class="nav-link" data-i18n="navBeforeAfter">Öncesi / Sonrası</a>
+        <a href="#koleksiyonlar" class="nav-link" data-i18n="navCollections">Koleksiyonlar</a>
+        <a href="#basin-sertifika" class="nav-link" data-i18n="navPress">Basın & Sertifikalar</a>
+        <a href="#referanslar" class="nav-link" data-i18n="navReferences">Referanslar</a>
+        <a href="#iletisim" class="nav-link" data-i18n="navContact">İletişim</a>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switcher" id="langSwitcherDesktop" aria-label="Language Selector">
+          <button type="button" class="lang-toggle-btn active" data-lang="tr">TR</button>
+          <button type="button" class="lang-toggle-btn" data-lang="en">EN</button>
+        </div>
         <a href="tel:03323200007" class="phone-quick-btn js-phone-link">
-          <span>📞 (0332) 320 00 07</span>
+          <span data-i18n="phoneText">📞 (0332) 320 00 07</span>
         </a>
-        <a href="#kesif-sihirbazi" class="btn btn-primary">Keşif İste</a>
+        <a href="#kesif-sihirbazi" class="btn btn-primary" data-i18n="btnInquiry">Keşif İste</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç" aria-expanded="false">
           <span></span>
           <span></span>
@@ -56,25 +60,33 @@
       </button>
     </div>
 
+    <div class="mobile-lang-wrap">
+      <span class="mobile-lang-label">Dil / Language:</span>
+      <div class="lang-switcher" id="langSwitcherMobile" aria-label="Language Selector">
+        <button type="button" class="lang-toggle-btn active" data-lang="tr">TR</button>
+        <button type="button" class="lang-toggle-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
     <div class="mobile-nav-links">
-      <a href="#hakkimizda" class="mobile-nav-link"><span>01</span> Hakkımızda</a>
-      <a href="#projeler" class="mobile-nav-link"><span>02</span> Projelerimiz</a>
-      <a href="#oncesi-sonrasi" class="mobile-nav-link"><span>03</span> Öncesi & Sonrası</a>
-      <a href="#koleksiyonlar" class="mobile-nav-link"><span>04</span> Koleksiyonlar & Temsilcilikler</a>
-      <a href="#basin-sertifika" class="mobile-nav-link"><span>05</span> Basın & Sertifikalar</a>
-      <a href="#referanslar" class="mobile-nav-link"><span>06</span> Kurumsal Referanslar</a>
-      <a href="#kesif-sihirbazi" class="mobile-nav-link"><span>07</span> Mimari Keşif Sihirbazı</a>
-      <a href="#iletisim" class="mobile-nav-link"><span>08</span> Showroom & İletişim</a>
+      <a href="#hakkimizda" class="mobile-nav-link"><span data-i18n="navAbout">Hakkımızda</span></a>
+      <a href="#projeler" class="mobile-nav-link"><span data-i18n="navProjects">Projelerimiz</span></a>
+      <a href="#oncesi-sonrasi" class="mobile-nav-link"><span data-i18n="navBeforeAfter">Öncesi & Sonrası</span></a>
+      <a href="#koleksiyonlar" class="mobile-nav-link"><span data-i18n="navCollections">Koleksiyonlar</span></a>
+      <a href="#basin-sertifika" class="mobile-nav-link"><span data-i18n="navPress">Basın & Sertifikalar</span></a>
+      <a href="#referanslar" class="mobile-nav-link"><span data-i18n="navReferences">Kurumsal Referanslar</span></a>
+      <a href="#kesif-sihirbazi" class="mobile-nav-link"><span data-i18n="wizTitle">Tasarım Keşif Sihirbazı</span></a>
+      <a href="#iletisim" class="mobile-nav-link"><span data-i18n="navContact">Showroom & İletişim</span></a>
     </div>
 
     <div class="mobile-nav-footer">
       <div class="mobile-nav-footer-text">
-        <strong style="color: var(--gold-primary); display: block; margin-bottom: 2px;">DORYA DİZAYN SHOWROOM & STÜDYO</strong>
-        Şeyh Sadrettin Mah. Ferit Paşa Cad. Meram / KONYA
+        <strong style="color: var(--gold-primary); display: block; margin-bottom: 2px;" data-i18n="drawerShowroom">DORYA DİZAYN SHOWROOM & STÜDYO</strong>
+        <span data-i18n="drawerAddress">Şeyh Sadrettin Mah. Ferit Paşa Cad. Meram / KONYA</span>
       </div>
       <div style="display: flex; gap: 10px;">
         <a href="tel:03323200007" class="btn btn-outline js-phone-link" style="flex: 1; padding: 12px 14px; font-size: 0.72rem;">
-          📞 (0332) 320 00 07
+          <span data-i18n="phoneText">📞 (0332) 320 00 07</span>
         </a>
         <a href="https://wa.me/905354031363" class="btn btn-primary" target="_blank" rel="noopener" style="flex: 1; padding: 12px 14px; font-size: 0.72rem;">
           💬 WhatsApp
@@ -86,13 +98,13 @@
   <div class="mobile-quick-bar" id="mobileQuickBar">
     <div class="mobile-quick-actions">
       <a href="tel:03323200007" class="quick-action-btn call js-phone-link">
-        <span>📞 Ara</span>
+        <span data-i18n="barCall">📞 Ara</span>
       </a>
       <a href="https://wa.me/905354031363" class="quick-action-btn whatsapp" target="_blank" rel="noopener">
-        <span>💬 WhatsApp</span>
+        <span data-i18n="barWhatsapp">💬 WhatsApp</span>
       </a>
       <a href="#kesif-sihirbazi" class="quick-action-btn cta">
-        <span>📐 Keşif İste</span>
+        <span data-i18n="barCta">📐 Keşif İste</span>
       </a>
     </div>
   </div>
@@ -102,31 +114,31 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-meta-eyebrow">
-            <span class="hero-badge">Dorya Dizayn • Mimar Aysun Özçelik</span>
-            <span class="hero-geo-tag">37°52'N 32°29'E • KONYA MERAM</span>
+            <span class="hero-badge" data-i18n="heroBadge">Dorya Dizayn • Mimar Aysun Özçelik</span>
+            <span class="hero-geo-tag" data-i18n="heroGeoTag">37°52'N 32°29'E • KONYA MERAM</span>
           </div>
-          <h1 class="hero-title">Mekanlara Ruh, Yaşama <em>Sanat</em> Katıyoruz.</h1>
-          <p class="hero-description">
+          <h1 class="hero-title" data-i18n="heroTitle">Mekanlara Ruh, Yaşama <em>Sanat</em> Katıyoruz.</h1>
+          <p class="hero-description" data-i18n="heroDescription">
             Dorya Dizayn; Mimar Aysun Özçelik liderliğinde 16 yılı aşkın köklü mimari birikimiyle Konya ve Türkiye genelinde lüks konut, müstakil villa ve seçkin ticari mekanlara özgün iç mimari kimlik kazandırıyor. Konsept tasarımdan anahtar teslim uygulamaya, özel üretim mobilyadan yetkili satışını üstlendiğimiz Alman Nolte sistemlerine kadar mekanları sanatsal bir titizlikle dönüştürüyoruz.
           </p>
 
           <div class="hero-cta-group">
-            <a href="#projeler" class="btn btn-primary">Projelerimizi İnceleyin</a>
-            <a href="#kesif-sihirbazi" class="btn btn-outline">Mimari Keşif Planla</a>
+            <a href="#projeler" class="btn btn-primary" data-i18n="btnExploreProjects">Projelerimizi İnceleyin</a>
+            <a href="#kesif-sihirbazi" class="btn btn-outline" data-i18n="btnPlanDiscovery">Mimari Keşif Planla</a>
           </div>
 
           <div class="hero-stats">
             <div class="hero-stat-item">
               <h4>16+</h4>
-              <p>Yıllık Deneyim</p>
+              <p data-i18n="statExpLabel">Yıllık Deneyim</p>
             </div>
             <div class="hero-stat-item">
               <h4>21+</h4>
-              <p>İmzalı Proje</p>
+              <p data-i18n="statProjLabel">İmzalı Proje</p>
             </div>
             <div class="hero-stat-item">
               <h4>28+</h4>
-              <p>Kurumsal Referans</p>
+              <p data-i18n="statRefLabel">Kurumsal Referans</p>
             </div>
           </div>
         </div>
@@ -136,8 +148,8 @@
             <img src="assets/images/projeler/yakapark-konutlari-dekorasyonu.jpg" alt="Yakapark Konutları İç Tasarım ve Dizayn" onerror="this.src='assets/images/hakkimizda.jpg'">
           </div>
           <div class="hero-floating-card">
-            <span>Showroom & Stüdyo</span>
-            <strong>Dorya Dizayn • Meram / KONYA</strong>
+            <span data-i18n="heroShowroomBadge">Showroom & Stüdyo</span>
+            <strong data-i18n="heroShowroomLoc">Dorya Dizayn • Meram / KONYA</strong>
           </div>
         </div>
       </div>
@@ -147,38 +159,38 @@
       <div class="container about-grid">
         <div class="about-image-wrap">
           <img src="assets/images/hakkimizda.jpg" alt="Dorya Dizayn Meram Showroom & Stüdyo" onerror="this.src='assets/images/projeler/villa-dekorasyonu.jpg'">
-          <div class="about-badge">Meram / Konya Showroom</div>
+          <div class="about-badge" data-i18n="aboutBadge">Meram / Konya Showroom</div>
         </div>
 
         <div class="about-body">
-          <span class="section-eyebrow">Kurumsal Kimlik & Tasarım Vizyonu</span>
-          <h2 class="section-title">Aysun Özçelik ile 16 Yıllık Tasarım & Dizayn Yolculuğu</h2>
-          <blockquote class="about-quote">
+          <span class="section-eyebrow" data-i18n="aboutEyebrow">Kurumsal Kimlik & Tasarım Vizyonu</span>
+          <h2 class="section-title" data-i18n="aboutTitle">Aysun Özçelik ile 16 Yıllık Tasarım & Dizayn Yolculuğu</h2>
+          <blockquote class="about-quote" data-i18n="aboutQuote">
             "Yaşam alanlarında estetiği ön plana çıkartıp, projelerimize sanatımızı yansıtıyoruz. Altına imzamızı attığımız işler ticari boyutun yanı sıra bize yeni heyecanlar ve tecrübeler katmaktadır."
           </blockquote>
-          <p>
+          <p data-i18n="aboutP1">
             Dorya Dizayn'ın temelleri Aysun Özçelik'in tasarım vizyonu ve Eurodecor işbirliğiyle atıldı. Yaklaşık 12 yıl süren başarılı birlikteliğin ardından, Dorya Dizayn Konya'da ve Türkiye'nin prestijli noktalarında zevk sahibi müşterilerine özgün, zamansız ve kişiye özel iç dizayn çözümleri sunarak bağımsız ve güçlü tasarım kimliğini perçinledi.
           </p>
-          <p>
+          <p data-i18n="aboutP2">
             Stüdyomuz iç mekan dizaynı, tasarım, 3D görselleştirme ve anahtar teslim şantiye yönetiminin yanı sıra; mutfak ve giyinme odalarında dünya standartlarında mühendislik kalitesi sunmak adına Alman <strong>Nolte Küchen</strong> ve <strong>Nolte Möbel</strong> yetkili satış noktası olarak hizmet vermektedir. Böylece müşterilerimiz hem Dorya Dizayn'ın tasarım zarafetinden hem de Nolte'nin Alman fonksiyonelliğinden tek elden faydalanır.
           </p>
 
           <div class="about-features">
             <div class="feature-box">
-              <h5>Özgün Mekan ve İç Dizayn</h5>
-              <p>Mekana ve kullanıcıya özel rölöve, konsept geliştirme, 3D fotogerçekçi modelleme ve detaylı uygulama projeleri.</p>
+              <h5 data-i18n="feat1Title">Özgün Mekan ve İç Dizayn</h5>
+              <p data-i18n="feat1Desc">Mekana ve kullanıcıya özel rölöve, konsept geliştirme, 3D fotogerçekçi modelleme ve detaylı uygulama projeleri.</p>
             </div>
             <div class="feature-box">
-              <h5>Anahtar Teslim Şantiye</h5>
-              <p>Kırımdan ince işçiliğe, tesisattan aydınlatmaya kadar tek elden garantili şantiye denetimi ve uygulama.</p>
+              <h5 data-i18n="feat2Title">Anahtar Teslim Şantiye</h5>
+              <p data-i18n="feat2Desc">Kırımdan ince işçiliğe, tesisattan aydınlatmaya kadar tek elden garantili şantiye denetimi ve uygulama.</p>
             </div>
             <div class="feature-box">
-              <h5>Özel İmalat & Mobilya</h5>
-              <p>Projeye özel sabit ve hareketli mobilya üretimi, doğal ahşap kaplama ve mermer detay işçiliği.</p>
+              <h5 data-i18n="feat3Title">Özel İmalat & Mobilya</h5>
+              <p data-i18n="feat3Desc">Projeye özel sabit ve hareketli mobilya üretimi, doğal ahşap kaplama ve mermer detay işçiliği.</p>
             </div>
             <div class="feature-box">
-              <h5>Nolte Küchen Yetkili Bayi</h5>
-              <p>Mutfak ve giyinme odası projelerimizde dünya devi Alman Nolte mühendisliği, sessiz mekanizma ve gövde garantisi.</p>
+              <h5 data-i18n="feat4Title">Nolte Küchen Yetkili Bayi</h5>
+              <p data-i18n="feat4Desc">Mutfak ve giyinme odası projelerimizde dünya devi Alman Nolte mühendisliği, sessiz mekanizma ve gövde garantisi.</p>
             </div>
           </div>
         </div>
@@ -188,9 +200,9 @@
     <section class="section-block" id="projeler">
       <div class="container">
         <div class="section-header center">
-          <span class="section-eyebrow">Dorya Dizayn Portföyü</span>
-          <h2 class="section-title">İmzalı Tasarım ve Dizayn Projelerimiz</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="projEyebrow">Dorya Dizayn Portföyü</span>
+          <h2 class="section-title" data-i18n="projTitle">İmzalı Tasarım ve Dizayn Projelerimiz</h2>
+          <p class="section-subtitle" data-i18n="projSubtitle">
             Aysun Özçelik ve ekibimizin Konya Meram, Ankara Çankaya, Antalya ve Fransa'da hayata geçirdiği lüks konut, müstakil villa, rezidans ve seçkin ticari mekan dizayn uygulamalarımız.
           </p>
         </div>
@@ -205,9 +217,9 @@
     <section class="section-block ba-section" id="oncesi-sonrasi">
       <div class="container">
         <div class="section-header center">
-          <span class="section-eyebrow">Dorya Dizayn ile Dönüşüm</span>
-          <h2 class="section-title">Öncesi & Sonrası Karşılaştırması</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="baEyebrow">Dorya Dizayn ile Dönüşüm</span>
+          <h2 class="section-title" data-i18n="baTitle">Öncesi & Sonrası Karşılaştırması</h2>
+          <p class="section-subtitle" data-i18n="baSubtitle">
             Eski ve standart mekanların Dorya Dizayn dokunuşlarıyla nasıl prestijli yaşam alanlarına dönüştüğünü projeyi seçerek kaydırıcı ile keşfedin.
           </p>
         </div>
@@ -219,9 +231,9 @@
             <img src="assets/images/projeler/antalya-oncesi-sonrasi.jpg" alt="Sonrası: Dönüşüm" class="ba-image" id="baAfterImg">
             <div class="ba-overlay" id="baOverlay">
               <img src="assets/images/projeler/antalya-villa/1.jpg" alt="Öncesi: Orijinal Durum" class="ba-image" id="baBeforeImg">
-              <span class="ba-label before">Öncesi</span>
+              <span class="ba-label before" data-i18n="baBeforeLabel">Öncesi</span>
             </div>
-            <span class="ba-label after">Sonrası (Uygulama)</span>
+            <span class="ba-label after" data-i18n="baAfterLabel">Sonrası (Uygulama)</span>
             <div class="ba-handle" id="baHandle">
               <div class="ba-handle-btn">⇄</div>
             </div>
@@ -233,9 +245,9 @@
     <section class="section-block" id="koleksiyonlar" style="background: var(--bg-surface);">
       <div class="container">
         <div class="section-header center">
-          <span class="section-eyebrow">Yetkili Satış & Temsilciliklerimiz</span>
-          <h2 class="section-title">Mutfak & Yaşam Alanı Koleksiyonları</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="collEyebrow">Yetkili Satış & Temsilciliklerimiz</span>
+          <h2 class="section-title" data-i18n="collTitle">Mutfak & Yaşam Alanı Koleksiyonları</h2>
+          <p class="section-subtitle" data-i18n="collSubtitle">
             Dorya Dizayn projelerinde kullandığımız ve Meram showroomumuzda yetkili satışını sunduğumuz Alman Nolte Küchen, Nolte Möbel ve seçkin tasarım mobilya serileri.
           </p>
         </div>
@@ -248,14 +260,14 @@
     <section class="section-block" id="basin-sertifika">
       <div class="container">
         <div class="section-header center">
-          <span class="section-eyebrow">Basında Dorya Dizayn & Tescil</span>
-          <h2 class="section-title">Basında Biz & Sertifikalarımız</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="mediaEyebrow">Basında Dorya Dizayn & Tescil</span>
+          <h2 class="section-title" data-i18n="mediaTitle">Basında Biz & Sertifikalarımız</h2>
+          <p class="section-subtitle" data-i18n="mediaSubtitle">
             Dorya Dizayn'ın 16 yıllık tasarım başarılarını belgeleyen tescil sertifikalarımız ve ulusal/yerel basında yer alan röportajlarımız.
           </p>
           <div style="margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            <button class="filter-btn active media-toggle-btn" data-tab="press">Basında Biz (9 Haber)</button>
-            <button class="filter-btn media-toggle-btn" data-tab="certs">Sertifikalarımız (7 Belge)</button>
+            <button class="filter-btn active media-toggle-btn" data-tab="press" data-i18n="tabPress">Basında Biz (9 Haber)</button>
+            <button class="filter-btn media-toggle-btn" data-tab="certs" data-i18n="tabCerts">Sertifikalarımız (7 Belge)</button>
           </div>
         </div>
 
@@ -267,9 +279,9 @@
     <section class="section-block" id="referanslar" style="background: var(--bg-surface);">
       <div class="container">
         <div class="section-header center">
-          <span class="section-eyebrow">İş Ortaklarımız</span>
-          <h2 class="section-title">Kurumsal Referanslarımız</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="refEyebrow">İş Ortaklarımız</span>
+          <h2 class="section-title" data-i18n="refTitle">Kurumsal Referanslarımız</h2>
+          <p class="section-subtitle" data-i18n="refSubtitle">
             Konya'nın lider inşaat ve gayrimenkul geliştiricileri, prestij villa ve konut projelerinin iç tasarım ve dizayn uygulamalarında Dorya Dizayn kalitesini tercih ediyor.
           </p>
         </div>
@@ -281,9 +293,9 @@
     <section class="section-block" id="kesif-sihirbazi">
       <div class="container">
         <div class="section-header center">
-          <span class="section-eyebrow">İnteraktif Proje Planlayıcı</span>
-          <h2 class="section-title">Tasarım Keşif & Proje Sihirbazı</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="wizEyebrow">İnteraktif Proje Planlayıcı</span>
+          <h2 class="section-title" data-i18n="wizTitle">Tasarım Keşif & Proje Sihirbazı</h2>
+          <p class="section-subtitle" data-i18n="wizSubtitle">
             Mekanınızın detaylarını ve stil tercihinizi belirleyin; şantiye takvimini önizleyin ve doğrudan stüdyomuza iletin.
           </p>
         </div>
@@ -292,18 +304,18 @@
           <form id="wizardForm">
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="clientNameInput">Adınız & Soyadınız</label>
-                <input type="text" id="clientNameInput" class="form-control" placeholder="Örn: Selin Yılmaz" required>
+                <label class="form-label" for="clientNameInput" data-i18n="wizNameLabel">Adınız & Soyadınız</label>
+                <input type="text" id="clientNameInput" class="form-control" placeholder="Örn: Selin Yılmaz" data-i18n-placeholder="wizNamePlaceholder" required>
               </div>
               <div class="form-group">
-                <label class="form-label" for="phoneInput">Telefon Numaranız</label>
-                <input type="tel" id="phoneInput" class="form-control" placeholder="05XX XXX XX XX" required>
+                <label class="form-label" for="phoneInput" data-i18n="wizPhoneLabel">Telefon Numaranız</label>
+                <input type="tel" id="phoneInput" class="form-control" placeholder="05XX XXX XX XX" data-i18n-placeholder="wizPhonePlaceholder" required>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="projectTypeSelect">Mekan Türü</label>
+                <label class="form-label" for="projectTypeSelect" data-i18n="wizTypeLabel">Mekan Türü</label>
                 <select id="projectTypeSelect" class="form-control">
                   <option value="Müstakil Villa">Müstakil Villa</option>
                   <option value="Rezidans Daire">Rezidans Daire</option>
@@ -313,18 +325,18 @@
                 </select>
               </div>
               <div class="form-group">
-                <label class="form-label" for="cityInput">Proje Şehri / Bölgesi</label>
+                <label class="form-label" for="cityInput" data-i18n="wizCityLabel">Proje Şehri / Bölgesi</label>
                 <input type="text" id="cityInput" class="form-control" value="Konya, Meram" required>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="areaInput">Mekan Büyüklüğü (m²)</label>
+                <label class="form-label" for="areaInput" data-i18n="wizAreaLabel">Mekan Büyüklüğü (m²)</label>
                 <input type="number" id="areaInput" class="form-control" value="180" min="20" max="2500">
               </div>
               <div class="form-group">
-                <label class="form-label" for="scopeSelect">Hizmet Kapsamı</label>
+                <label class="form-label" for="scopeSelect" data-i18n="wizScopeLabel">Hizmet Kapsamı</label>
                 <select id="scopeSelect" class="form-control">
                   <option value="turnkey">Anahtar Teslim İnşaat, İmalat & Nolte Montajı</option>
                   <option value="concept-3d">Konsept Tasarım & 3D Modelleme</option>
@@ -335,16 +347,16 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Tercih Edilen Mimari Çizgi</label>
+              <label class="form-label" data-i18n="wizStyleLabel">Tercih Edilen Mimari Çizgi</label>
               <div class="style-grid" id="styleSelector"></div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="notesInput">Özel İstekleriniz / Notlar</label>
-              <textarea id="notesInput" class="form-control" rows="3" placeholder="Örn: Ada mutfakta Nolte lake kapak ve doğal mermer tezgah istiyoruz..."></textarea>
+              <label class="form-label" for="notesInput" data-i18n="wizNotesLabel">Özel İstekleriniz / Notlar</label>
+              <textarea id="notesInput" class="form-control" rows="3" placeholder="Örn: Ada mutfakta Nolte lake kapak ve doğal mermer tezgah istiyoruz..." data-i18n-placeholder="wizNotesPlaceholder"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;" data-i18n="wizBtnSubmit">
               WhatsApp ile Mimara İlet & Keşif Randevusu Al
             </button>
           </form>
@@ -352,7 +364,7 @@
           <div class="wizard-summary-box">
             <div class="summary-header">
               <span class="section-eyebrow">Öngörülen Süreç</span>
-              <h4>Uygulama Takvimi</h4>
+              <h4 data-i18n="wizTimelineHeading">Uygulama Takvimi</h4>
               <div class="summary-weeks-badge" id="summaryWeeks">Yaklaşık 12 Hafta</div>
             </div>
             <div id="summaryPhases"></div>
@@ -364,9 +376,9 @@
     <section class="section-block" id="iletisim">
       <div class="container">
         <div class="section-header center">
-          <span class="section-eyebrow">Bize Ulaşın</span>
-          <h2 class="section-title">Meram Showroom & İletişim</h2>
-          <p class="section-subtitle">
+          <span class="section-eyebrow" data-i18n="contactEyebrow">Bize Ulaşın</span>
+          <h2 class="section-title" data-i18n="contactTitle">Meram Showroom & İletişim</h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">
             Mimar Aysun Özçelik ve tasarım ekibimizle projelerinizi yüz yüze görüşmek için showroomumuza bekliyoruz.
           </p>
         </div>
@@ -376,8 +388,8 @@
             <div class="contact-item">
               <div class="contact-icon">📍</div>
               <div class="contact-detail">
-                <h5>Showroom & Merkez Ofis</h5>
-                <p>Şeyh Sadrettin Mah. Ferit Paşa Cad. 42040 Meram / KONYA</p>
+                <h5 data-i18n="contactShowroomTitle">Showroom & Merkez Ofis</h5>
+                <p data-i18n="contactShowroomAddress">Şeyh Sadrettin Mah. Ferit Paşa Cad. 42040 Meram / KONYA</p>
                 <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener" style="color: var(--gold-primary); font-size: 0.82rem; font-weight: 600; display: inline-block; margin-top: 6px;">
                   Google Haritalar'da Aç →
                 </a>
@@ -387,16 +399,16 @@
             <div class="contact-item">
               <div class="contact-icon">📞</div>
               <div class="contact-detail">
-                <h5>Telefon & Danışma</h5>
+                <h5 data-i18n="contactPhoneTitle">Telefon & Danışma</h5>
                 <p><a href="tel:03323200007" class="js-phone-link">(0332) 320 00 07</a></p>
-                <span style="font-size: 0.78rem; color: var(--text-muted);">Hafta içi & Cumartesi: 09:00 - 18:30</span>
+                <span style="font-size: 0.78rem; color: var(--text-muted);" data-i18n="contactHours">Hafta içi & Cumartesi: 09:00 - 18:30</span>
               </div>
             </div>
 
             <div class="contact-item">
               <div class="contact-icon">✉️</div>
               <div class="contact-detail">
-                <h5>E-Posta Adresi</h5>
+                <h5 data-i18n="contactEmailTitle">E-Posta Adresi</h5>
                 <p><a href="mailto:info@doryamimarlik.com.tr">info@doryamimarlik.com.tr</a></p>
               </div>
             </div>
@@ -404,7 +416,7 @@
             <div class="contact-item">
               <div class="contact-icon">🏛️</div>
               <div class="contact-detail">
-                <h5>Resmi Şirket Unvanı</h5>
+                <h5 data-i18n="contactCompanyTitle">Resmi Şirket Unvanı</h5>
                 <p style="font-size: 0.85rem; color: var(--text-muted);">
                   DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ.
                 </p>
@@ -413,21 +425,21 @@
           </div>
 
           <div class="contact-info-card">
-            <h4 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 20px;">Hızlı Mesaj Bırakın</h4>
+            <h4 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 20px;" data-i18n="contactFormTitle">Hızlı Mesaj Bırakın</h4>
             <form id="directContactForm">
               <div class="form-group">
-                <label class="form-label" for="directName">Adınız Soyadınız</label>
-                <input type="text" id="directName" class="form-control" required placeholder="Adınız Soyadınız">
+                <label class="form-label" for="directName" data-i18n="contactFormNameLabel">Adınız Soyadınız</label>
+                <input type="text" id="directName" class="form-control" required placeholder="Adınız Soyadınız" data-i18n-placeholder="contactFormNamePlaceholder">
               </div>
               <div class="form-group">
-                <label class="form-label" for="directPhone">Telefon Numaranız</label>
-                <input type="tel" id="directPhone" class="form-control" required placeholder="05XX XXX XX XX">
+                <label class="form-label" for="directPhone" data-i18n="contactFormPhoneLabel">Telefon Numaranız</label>
+                <input type="tel" id="directPhone" class="form-control" required placeholder="05XX XXX XX XX" data-i18n-placeholder="contactFormPhonePlaceholder">
               </div>
               <div class="form-group">
-                <label class="form-label" for="directMessage">Mesajınız</label>
-                <textarea id="directMessage" class="form-control" rows="4" required placeholder="Projeniz hakkında kısa bilgi verin..."></textarea>
+                <label class="form-label" for="directMessage" data-i18n="contactFormMsgLabel">Mesajınız</label>
+                <textarea id="directMessage" class="form-control" rows="4" required placeholder="Projeniz hakkında kısa bilgi verin..." data-i18n-placeholder="contactFormMsgPlaceholder"></textarea>
               </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Mesajı Gönder</button>
+              <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contactBtnSend">Mesajı Gönder</button>
             </form>
           </div>
         </div>
@@ -440,22 +452,22 @@
       <div class="footer-top">
         <div class="footer-col">
           <img src="assets/images/logo.png" alt="Dorya Dizayn" style="height: 48px; margin-bottom: 16px;" onerror="this.src='assets/images/logo-dark.png'">
-          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+          <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;" data-i18n="footerDesc">
             Dorya Dizayn; Konya Meram'da lüks iç mimari proje, anahtar teslim villa inşaatı ve Alman Nolte Küchen / Nolte Möbel yetkili bayiliği sunar.
           </p>
         </div>
         <div class="footer-col">
-          <h5>Hızlı Bağlantılar</h5>
+          <h5 data-i18n="footerQuickLinks">Hızlı Bağlantılar</h5>
           <ul class="footer-links">
-            <li><a href="#hakkimizda">Hakkımızda</a></li>
-            <li><a href="#projeler">Projelerimiz</a></li>
-            <li><a href="#koleksiyonlar">Nolte Mutfak</a></li>
-            <li><a href="#basin-sertifika">Basında Biz</a></li>
-            <li><a href="#referanslar">Referanslar</a></li>
+            <li><a href="#hakkimizda" data-i18n="navAbout">Hakkımızda</a></li>
+            <li><a href="#projeler" data-i18n="navProjects">Projelerimiz</a></li>
+            <li><a href="#koleksiyonlar" data-i18n="navCollections">Nolte Mutfak</a></li>
+            <li><a href="#basin-sertifika" data-i18n="navPress">Basında Biz</a></li>
+            <li><a href="#referanslar" data-i18n="navReferences">Referanslar</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h5>Yasal Bilgiler</h5>
+          <h5 data-i18n="footerLegalLinks">Yasal Bilgiler</h5>
           <ul class="footer-links">
             <li><a href="legal/kvkk.html">KVKK Aydınlatma Metni</a></li>
             <li><a href="legal/gizlilik.html">Gizlilik Politikası</a></li>
@@ -463,8 +475,8 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h5>İletişim</h5>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">
+          <h5 data-i18n="footerContact">İletişim</h5>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;" data-i18n="drawerAddress">
             Şeyh Sadrettin Mah. Ferit Paşa Cad. Meram / KONYA
           </p>
           <p style="font-size: 0.85rem; color: var(--gold-primary); font-weight: 600;">
@@ -474,8 +486,8 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.</p>
-        <p>Created by 11hopem</p>
+        <p data-i18n="footerCopyright">© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.</p>
+        <p data-i18n="footerDevBy">Created by 11hopem</p>
       </div>
     </div>
   </footer>

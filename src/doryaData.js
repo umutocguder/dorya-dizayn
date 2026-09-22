@@ -33,11 +33,11 @@ export const STUDIO_METRICS = [
 ];
 
 export const PROJECT_CATEGORIES = [
-  { id: "all", label: "Tüm Projeler" },
-  { id: "residential", label: "Villa & Konut" },
-  { id: "before-after", label: "Öncesi / Sonrası" },
-  { id: "commercial", label: "Ticari & Mağaza" },
-  { id: "concept", label: "Tasarım & Konsept" }
+  { id: "all", label: "Tüm Projeler", labelEn: "All Projects" },
+  { id: "residential", label: "Villa & Konut", labelEn: "Villa & Residence" },
+  { id: "before-after", label: "Öncesi / Sonrası", labelEn: "Before & After" },
+  { id: "commercial", label: "Ticari & Mağaza", labelEn: "Commercial & Retail" },
+  { id: "concept", label: "Tasarım & Konsept", labelEn: "Design & Concept" }
 ];
 
 export const PROJECTS = [

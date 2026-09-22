@@ -1944,3 +1944,59 @@ button, input, select, textarea {
   .modal-prev { left: 10px; }
   .modal-next { right: 10px; }
 }
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  padding: 2px 3px;
+  gap: 2px;
+  transition: all 0.3s ease;
+}
+
+.lang-switcher:hover {
+  border-color: var(--gold-primary);
+}
+
+.lang-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  padding: 5px 9px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  line-height: 1;
+}
+
+.lang-toggle-btn:hover {
+  color: #ffffff;
+}
+
+.lang-toggle-btn.active {
+  background: var(--gold-primary);
+  color: #090a0d;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+}
+
+.mobile-lang-wrap {
+  padding: 0 24px;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-lang-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+

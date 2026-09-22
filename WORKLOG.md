@@ -59,3 +59,13 @@
   - `index.html`, `assets/style.css`, `assets/app.js`, `WORKLOG.md`
 - **Mevcut Durum**: 19/19 test başarılı, Vercel canlı dağıtıma hazır.
 
+### [2026-09-22 10:20] Akıllı Çok Dilli (TR / EN) Dil Motoru ve Konum Algılama
+- **Görev ve Amaç**: Kullanıcının talebiyle ("tr eng desteği getir sayfaya girdiği yere göre") Dorya Dizayn stüdyo web sitesine ziyaretçinin giriş konumuna göre (IP coğrafi konumu, tarayıcı dili, Türkiye saat dilimi ve URL parametresi `?lang=en|tr`) otomatik TR veya EN seçen çok dilli mimari entegre edildi.
+- **Teknik Kararlar ve Uygulama**:
+  1. **Konum ve Dil Tespit Şelalesi (`src/i18n.js`)**: URL parametresi `?lang=` -> Kaydedilmiş tercih (`localStorage`) -> Saat dilimi (`Europe/Istanbul`) ve tarayıcı dili (`navigator.languages`) -> Asenkron Geo-IP kontrolü (`get.geojs.io`).
+  2. **Eksiksiz Çeviri Sözlüğü**: 21 proje, Nolte mutfak ve mobilya koleksiyonları, öncesi/sonrası dönüşümleri, mimari keşif sihirbazı ve WhatsApp mesaj formatlayıcısı İngilizce ve Türkçe olarak tam simetriyle tanımlandı.
+  3. **Arayüz ve Eylemler**: Masaüstü navigasyon ve mobil çekmecede şık TR/EN dil değiştirici butonları eklendi.
+  4. **Otomatik Birim Testleri**: `tests/i18n.test.js` eklenerek test süiti 31/31'e yükseltildi (%100 başarı).
+- **Etkilenen Dosyalar**: `src/i18n.js`, `tests/i18n.test.js`, `index.html`, `assets/app.js`, `assets/style.css`, `src/doryaData.js`, `src/portfolioData.js`, `src/projectEstimator.js`, `src/whatsappConsultant.js`, `WORKLOG.md`.
+- **Mevcut Durum**: 31/31 test başarılı, Vercel otomatik dağıtıma hazır.
+

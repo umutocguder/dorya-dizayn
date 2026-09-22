@@ -45,34 +45,62 @@ export function normalizePhone(phone) {
  * @param {string} scopeId
  * @returns {object}
  */
-export function calculateProjectTimeline(areaM2, scopeId = 'concept-3d') {
+export function calculateProjectTimeline(areaM2, scopeId = 'concept-3d', lang = 'tr') {
   const area = Math.max(20, Number(areaM2) || 100);
+  const isEn = lang === 'en';
   
   let baseWeeks = 3;
-  let phaseName = 'Konsept & 3D';
+  let phaseName = isEn ? 'Concept & 3D' : 'Konsept & 3D';
   
   switch (scopeId) {
     case 'concept-3d':
       baseWeeks = area > 300 ? 4 : (area > 150 ? 3 : 2);
-      phaseName = 'Konsept Tasarım & 3D Render';
+      phaseName = isEn ? 'Concept Design & 3D Render' : 'Konsept Tasarım & 3D Render';
       break;
     case 'implementation':
       baseWeeks = area > 300 ? 6 : (area > 150 ? 4 : 3);
-      phaseName = 'Uygulama & İmalat Detay Projesi';
+      phaseName = isEn ? 'Execution & Millwork Drawings' : 'Uygulama & İmalat Detay Projesi';
       break;
     case 'turnkey':
       baseWeeks = area > 300 ? 16 : (area > 150 ? 12 : 8);
-      phaseName = 'Anahtar Teslim İnşaat, İmalat & Montaj';
+      phaseName = isEn ? 'Turnkey Contracting, Execution & Assembly' : 'Anahtar Teslim İnşaat, İmalat & Montaj';
       break;
     case 'consulting':
       baseWeeks = area > 300 ? 12 : 8;
-      phaseName = 'Mimari Danışmanlık & Şantiye Denetimi';
+      phaseName = isEn ? 'Architectural Consulting & Supervision' : 'Mimari Danışmanlık & Şantiye Denetimi';
       break;
     default:
       baseWeeks = 3;
   }
 
-  const phases = [
+  const phases = isEn ? [
+    {
+      step: 1,
+      title: "Laser Survey & Needs Analysis",
+      durationDays: 5,
+      detail: "3D laser scanning of the space, condition analysis, and lifestyle brief."
+    },
+    {
+      step: 2,
+      title: "2D Layout & Material Moodboard",
+      durationDays: 7,
+      detail: "Spatial circulation layout, zoning schemes, and texture/material palette presentation."
+    },
+    {
+      step: 3,
+      title: "3D Photorealistic Visualization",
+      durationDays: area > 200 ? 14 : 10,
+      detail: "Official Nolte kitchen modules, lighting scenarios, and 4K architectural rendering."
+    },
+    {
+      step: 4,
+      title: scopeId === 'turnkey' ? "Construction & Nolte Assembly" : "Detail Working Drawings & Delivery",
+      durationDays: scopeId === 'turnkey' ? baseWeeks * 5 : 7,
+      detail: scopeId === 'turnkey'
+        ? "Demolition, electrical, plaster, stonework, and factory Nolte installation."
+        : "Bill of quantities, millwork drawings, and contractor specifications."
+    }
+  ] : [
     {
       step: 1,
       title: "Rölöve & İhtiyaç Programı",

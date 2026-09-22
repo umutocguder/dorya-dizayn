@@ -29,32 +29,40 @@ export const STUDIO_METRICS = {
 
 export const PROJECT_CATEGORIES = [
   ...DORYA_CATEGORIES,
-  { id: "kitchen-living", label: "Mutfak & Yaşam" }
+  { id: "kitchen-living", label: "Mutfak & Yaşam", labelEn: "Kitchen & Living" }
 ];
 
 export const DESIGN_STYLES = [
   {
     id: "minimalist-modern",
     name: "Minimalist Modern & Monolitik",
+    nameEn: "Minimalist Modern & Monolithic",
     description: "Sade çizgiler, gizli depolama, monolitik ada mutfaklar ve nötr renk dengesi.",
+    descriptionEn: "Clean lines, concealed storage, monolithic kitchen islands, and neutral palette balance.",
     badge: "En Çok Tercih Edilen"
   },
   {
     id: "timeless-classic",
     name: "Zamansız Klasik & Nolte Çerçeveli",
+    nameEn: "Timeless Classic & Nolte Framed",
     description: "Windsor ve Carisma serisi çerçeveli lake kapaklar, pirinç kulplar ve mermer detaylar.",
+    descriptionEn: "Windsor and Carisma framed lacquer fronts, brass accents, and marble detailing.",
     badge: "Zarif & Prestijli"
   },
   {
     id: "japandi-warm",
     name: "Doğal Ahşap & Sıcak Doku",
+    nameEn: "Natural Wood & Warm Texture",
     description: "Doğal ceviz/meşe kaplamalar, dokulu kireç sıvalar ve huzur veren organik formlar.",
+    descriptionEn: "Natural walnut/oak veneers, textured lime plaster, and serene organic forms.",
     badge: "Doğal & Dingin"
   },
   {
     id: "contemporary-luxury",
     name: "Çağdaş Rezidans Lüksü",
+    nameEn: "Contemporary Residence Luxury",
     description: "Füme cam vitrinler, bronz detaylar, gizli aydınlatmalar ve heykelsi mobilyalar.",
+    descriptionEn: "Smoked glass vitrines, bronze accents, architectural illumination, and sculptural furniture.",
     badge: "Özel Tasarım"
   }
 ];
@@ -63,22 +71,30 @@ export const SERVICE_PACKAGES = [
   {
     id: "concept-3d",
     name: "Konsept Tasarım & 3D Fotogerçekçi Görselleştirme",
-    description: "Mekan rölövesi, yerleşim planı, malzeme seçimleri ve 4K mimari modelleme."
+    nameEn: "Concept Design & 3D Photorealistic Rendering",
+    description: "Mekan rölövesi, yerleşim planı, malzeme seçimleri ve 4K mimari modelleme.",
+    descriptionEn: "Laser surveying, space layout, material curation, and 4K architectural rendering."
   },
   {
     id: "implementation",
     name: "Mimari Uygulama & İmalat Detay Projesi",
-    description: "Elektrik, aydınlatma, sıhhi tesisat ve özel mobilya imalat paftaları."
+    nameEn: "Architectural Execution & Millwork Details",
+    description: "Elektrik, aydınlatma, sıhhi tesisat ve özel mobilya imalat paftaları.",
+    descriptionEn: "Electrical, lighting, plumbing, and bespoke millwork production drawings."
   },
   {
     id: "turnkey",
     name: "Anahtar Teslim İnşaat, Uygulama & Nolte Montajı",
-    description: "Kırım ve yapı işlerinden Alman Nolte mutfak montajına kadar eksiksiz teslim."
+    nameEn: "Turnkey Contracting, Execution & Nolte Assembly",
+    description: "Kırım ve yapı işlerinden Alman Nolte mutfak montajına kadar eksiksiz teslim.",
+    descriptionEn: "Complete delivery from structural contracting to official German Nolte kitchen assembly."
   },
   {
     id: "consulting",
     name: "Mimari Danışmanlık & Şantiye Denetimi",
-    description: "Şantiye süreç denetimi, müteahhit koordinasyonu ve malzeme danışmanlığı."
+    nameEn: "Architectural Consulting & Site Supervision",
+    description: "Şantiye süreç denetimi, müteahhit koordinasyonu ve malzeme danışmanlığı.",
+    descriptionEn: "Project supervision, contractor coordination, and premium material consultancy."
   }
 ];
 
