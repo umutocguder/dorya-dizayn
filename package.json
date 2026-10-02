@@ -5,6 +5,8 @@
   "main": "src/portfolioData.js",
   "type": "module",
   "scripts": {
+    "backup": "node scripts/backupDoryaData.js",
+    "pretest": "node scripts/backupDoryaData.js",
     "test": "node --test 'tests/**/*.test.js'",
     "start": "npx serve ."
   },

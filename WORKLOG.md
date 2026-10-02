@@ -1,5 +1,32 @@
 # Dorya Dizayn Worklog & AI Context Handoff
 
+### [2026-10-03 00:38] Zorunlu Otonom Backend ve Veri Yedekleme Standardı Uygulaması
+- **Görev ve Amaç**:
+  - Global kural standardı (Madde 17) uyarınca stüdyo mimari projeleri, ürün koleksiyonları ve portfolyo verilerinin otonom yedekleme altyapısının kurulması.
+  - Sistemin kullanıcı müdahalesi olmadan test öncesi (`pretest`), derleme öncesi ve betik tetikleyicisiyle otomatik snapshot oluşturması.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Yedekleme Servisi (`src/backupService.js`)**:
+     - `createDoryaBackup()`, `verifyDoryaBackupIntegrity()`, `restoreDoryaFromBackup()` fonksiyonları eklendi.
+     - SHA-256 bütünlük kontrolü ve `dorya_checksums.json` denetim kaydı oluşturuldu (maks. 30 kayıt döngüsü).
+     - Zaman damgalı anlık görüntüler (`dorya_backup_*.json`) ve `dorya_latest_backup.json` üretimi sağlandı.
+  2. **Otomasyon Betiği ve Kanca (`scripts/backupDoryaData.js`)**:
+     - `npm run backup` ve `pretest` hook'ları ile otomatik veri yedekleme sağlandı.
+  3. **Git ve Dizin Hijyeni (`.gitignore`)**:
+     - Zaman damgalı yedekler `.gitignore`'a eklendi; en güncel yedek ve denetim logu repoda güvenceye alındı.
+  4. **Otomatik Testler (`tests/backup.test.js`)**:
+     - Snapshot üretimi, SHA-256 doğrulama, bütünlük kontrolü ve yedekten geri yükleme testleri yazıldı.
+- **Etkilenen Dosyalar**:
+  - [src/backupService.js](file:///Users/umut/mycodespaces/dorya-dizayn/src/backupService.js)
+  - [scripts/backupDoryaData.js](file:///Users/umut/mycodespaces/dorya-dizayn/scripts/backupDoryaData.js)
+  - [tests/backup.test.js](file:///Users/umut/mycodespaces/dorya-dizayn/tests/backup.test.js)
+  - [package.json](file:///Users/umut/mycodespaces/dorya-dizayn/package.json)
+  - [.gitignore](file:///Users/umut/mycodespaces/dorya-dizayn/.gitignore)
+- **Mevcut Durum ve Doğrulama**:
+  - `npm test`: 34/34 birim testi %100 BAŞARILI.
+  - Yedekleme bütünlüğü ve SHA-256 hash doğrulaması teyit edildi.
+
+---
+
 ### [2026-09-21 10:25] Dorya Dizayn Kimliği Tamamlandı ve Vercel Üretim Ortamına Dağıtıldı
 - **Görev ve Amaç**: Kullanıcının talebiyle ("burayı mimarlık değil dizayn yap ve ayrıca vercelde bunu da yayınla") sitedeki tüm "mimarlık" ibareleri "dizayn / tasarım" olarak güncellendi. GitHub reposu (`umutocguder/dorya-dizayn`) kuruldu, Vercel projesi `dorya-dizayn` adıyla oluşturuldu ve canlıya alındı.
 - **Teknik Kararlar ve Mimari**:
