@@ -1,4 +1,4 @@
-<!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+<!-- Created by 11Hopem -->
 # Dorya Dizayn — Lüks İç Mimarlık, Tasarım & Nolte Küchen Yetkili Bayi
 
 Dorya Dizayn, Mimar Aysun Özçelik liderliğinde 16 yılı aşkın tecrübesiyle Konya Meram merkezli lüks iç mimarlık, anahtar teslim konut/villa tasarımı ve Alman **Nolte Küchen & Nolte Möbel** resmi yetkili bayiliğini sunan mimari tasarım stüdyosudur. Bu projenin içeriği şimdilik Dorya Mimarlık (`https://doryamimarlik.com.tr`) sitesinin zengin mimari portföyü ve kurumsal verileriyle birebir aynı tutulmaktadır.
@@ -25,4 +25,4 @@ npm start
 - **GitHub Deposu:** [https://github.com/umutocguder/dorya-dizayn](https://github.com/umutocguder/dorya-dizayn) (Private)
 - **Referans İçerik Kaynağı:** [https://doryamimarlik.com.tr](https://doryamimarlik.com.tr) & [https://nolte-mimarlik.vercel.app](https://nolte-mimarlik.vercel.app)
 - **Yerel Çalışma Alanı:** `/Users/umut/Documents/antigravity/jolly-salk`
-- **Geliştirici:** 11hopem (11 Hopem Software Ltd. Şti.)
+- **Geliştirici:** 11Hopem
