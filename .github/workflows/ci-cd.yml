@@ -1,7 +1,7 @@
 name: Autonomous CI/CD Pipeline & Release
 
 # Created by 11Hopem
-# Copyright (c) 2026 11hopem. All rights reserved.
+# Copyright (c) 2026 11Hopem. All rights reserved.
 
 on:
   push:
@@ -23,10 +23,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Node.js (v20)
+      - name: Setup Node.js (v22)
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install Dependencies
         run: npm install || true
@@ -49,7 +49,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Configure Git Author (Rule 2)
         run: |
@@ -80,7 +80,7 @@ jobs:
       - name: Commit & Push Version Bump
         run: |
           git add package.json
-          git commit -m "chore(release): bump version to ${{ steps.versioning.outputs.tag_name }} [skip ci]" || echo "No changes to commit"
+          git commit -m "chore(release): bump version to ${{ steps.versioning.outputs.tag_name }}" || echo "No changes to commit"
           git tag ${{ steps.versioning.outputs.tag_name }}
           git push origin main --tags
         env:

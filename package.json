@@ -1,13 +1,13 @@
 {
   "name": "dorya-dizayn",
   "version": "1.0.0",
-  "description": "Dorya Dizayn - L\u00fcks \u0130\u00e7 Mimari, Tasar\u0131m, Anahtar Teslim Konut & Mutfak Ya\u015fam Tasar\u0131m\u0131",
+  "description": "Dorya Dizayn - Lüks İç Mimari, Tasarım, Anahtar Teslim Konut & Mutfak Yaşam Tasarımı",
   "main": "src/portfolioData.js",
   "type": "module",
   "scripts": {
     "backup": "node scripts/backupDoryaData.js",
     "pretest": "node scripts/backupDoryaData.js",
-    "test": "node --test node --test tests/*.test.js",
+    "test": "node --test tests/*.test.js",
     "start": "npx serve ."
   },
   "keywords": [
