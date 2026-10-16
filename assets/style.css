@@ -109,14 +109,14 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
-  gap: 16px;
+  height: 76px;
+  gap: 24px;
 }
 
 .brand-wrap {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-shrink: 0;
   text-decoration: none;
   min-width: 0;
@@ -124,61 +124,42 @@ button, input, select, textarea {
 }
 
 .brand-logo {
-  height: 38px;
-  max-height: 38px;
-  width: auto;
-  max-width: 170px;
-  object-fit: contain;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   flex-shrink: 0;
   display: block;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-left: 1px solid var(--border-gold);
-  padding-left: 12px;
-  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 .brand-title {
   font-family: var(--font-serif);
-  font-size: 1.12rem;
-  letter-spacing: 1.4px;
+  font-size: 1.15rem;
+  letter-spacing: 2.2px;
   font-weight: 600;
   text-transform: uppercase;
   color: var(--text-pure);
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.brand-subtitle {
-  font-size: 0.6rem;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--gold-primary);
-  font-weight: 600;
-  margin-top: 2px;
+  line-height: 1;
   white-space: nowrap;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 36px;
   flex-shrink: 1;
 }
 
 .nav-link {
   font-size: 0.74rem;
   text-transform: uppercase;
-  letter-spacing: 1.1px;
+  letter-spacing: 1.6px;
   color: var(--text-muted);
   font-weight: 500;
   padding: 8px 0;
   position: relative;
   white-space: nowrap;
+  transition: color 0.3s ease;
 }
 
 .nav-link:hover, .nav-link.active {
@@ -196,7 +177,7 @@ button, input, select, textarea {
   transition: width 0.3s var(--ease-cinematic);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after, .nav-link.active::after {
   width: 100%;
 }
 
@@ -207,24 +188,11 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
-.phone-quick-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.76rem;
+.nav-cta-btn {
+  padding: 10px 22px;
+  font-size: 0.74rem;
+  letter-spacing: 1.2px;
   font-weight: 600;
-  color: var(--text-pure);
-  padding: 9px 14px;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.02);
-  white-space: nowrap;
-}
-
-.phone-quick-btn:hover {
-  border-color: var(--gold-primary);
-  color: var(--gold-primary);
-  background: var(--gold-glow);
 }
 
 .btn {
@@ -269,12 +237,12 @@ button, input, select, textarea {
 }
 
 .mobile-menu-btn {
-  display: none;
-  background: transparent;
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-hairline);
   color: var(--text-pure);
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-xs);
   cursor: pointer;
   position: relative;
@@ -282,35 +250,44 @@ button, input, select, textarea {
   justify-content: center;
   flex-shrink: 0;
   z-index: 220;
+  transition: all 0.25s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu-btn:hover {
+  border-color: var(--gold-primary);
+  background: var(--gold-glow);
 }
 
 .mobile-menu-btn span {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 2px;
   background: var(--text-pure);
   position: absolute;
-  left: 11px;
+  left: 10px;
   transition: all 0.3s var(--ease-cinematic);
 }
 
-.mobile-menu-btn span:nth-child(1) { top: 14px; }
-.mobile-menu-btn span:nth-child(2) { top: 21px; }
-.mobile-menu-btn span:nth-child(3) { top: 28px; }
+.mobile-menu-btn span:nth-child(1) { top: 13px; }
+.mobile-menu-btn span:nth-child(2) { top: 19px; }
+.mobile-menu-btn span:nth-child(3) { top: 25px; }
 
 .mobile-menu-btn.active span:nth-child(1) {
-  top: 21px;
+  top: 19px;
   transform: rotate(45deg);
+  background: var(--gold-primary);
 }
 
 .mobile-menu-btn.active span:nth-child(2) {
   opacity: 0;
+  transform: translateX(6px);
 }
 
 .mobile-menu-btn.active span:nth-child(3) {
-  top: 21px;
+  top: 19px;
   transform: rotate(-45deg);
+  background: var(--gold-primary);
 }
 
 .mobile-nav-drawer {
@@ -1770,22 +1747,6 @@ button, input, select, textarea {
     display: none;
   }
 
-  .brand-text {
-    display: none;
-  }
-
-  .phone-quick-btn {
-    display: none;
-  }
-
-  .header-actions .btn-primary {
-    display: none;
-  }
-
-  .mobile-menu-btn {
-    display: flex;
-  }
-
   .hero-image-frame img {
     height: 440px;
   }
@@ -1796,32 +1757,22 @@ button, input, select, textarea {
     padding: 0 16px;
   }
 
-  .site-header {
-    height: 68px;
-  }
-
+  .site-header,
   .header-inner {
     height: 68px;
   }
 
-  .brand-wrap {
-    gap: 0;
-  }
-
   .brand-logo {
+    width: 32px;
     height: 32px;
-    max-width: 130px;
   }
 
-  .brand-text {
-    display: none;
+  .brand-title {
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
   }
 
-  .phone-quick-btn {
-    display: none;
-  }
-
-  .header-actions .btn-primary {
+  .nav-cta-btn {
     display: none;
   }
 

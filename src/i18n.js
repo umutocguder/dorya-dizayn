@@ -17,7 +17,7 @@ export const TRANSLATIONS = {
     brandTitle: "Dorya Dizayn",
     brandSubtitle: "İç Tasarım & Dizayn • Meram",
     navAbout: "Hakkımızda",
-    navProjects: "Projelerimiz",
+    navProjects: "Projeler",
     navBeforeAfter: "Öncesi / Sonrası",
     navCollections: "Koleksiyonlar",
     navPress: "Basın & Sertifikalar",

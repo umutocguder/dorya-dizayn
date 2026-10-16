@@ -1,5 +1,34 @@
 # Dorya Dizayn Worklog & AI Context Handoff
 
+### [2026-10-16 09:50] Üst Gezinme Çubuğu (Navbar) Yoğunluğunun Sadeleştirilmesi ve Editoryal Lüks Standartlarına Uyarlanması
+- **Görev ve Amaç**:
+  - Kullanıcının talebiyle ("navbar yine çok yoğun lütfen diğer sitelere bakıp örnek al burdaki bu yoğunluğu azalt lütfen") dünya standartlarındaki lüks iç mimarlık ve tasarım stüdyolarının (Studio KO, Minotti, Vincent Van Duysen vb.) minimalist yaklaşımları örnek alınarak üst gezinme çubuğundaki yoğunluk ve görsel kalabalık tamamen giderildi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **7 Linkten 4 Ana Mimari Odak Noktasına Sadeleştirme**:
+     - Masaüstü menüsündeki 7 linklik (`Hakkımızda`, `Projelerimiz`, `Öncesi / Sonrası`, `Koleksiyonlar`, `Basın & Sertifikalar`, `Referanslar`, `İletişim`) kalabalık yerine 4 temel sütun yerleştirildi: `Projeler`, `Koleksiyonlar`, `Hakkımızda`, `İletişim`.
+     - "Öncesi / Sonrası", "Basın & Sertifikalar", "Referanslar" ve "Mimari Keşif Sihirbazı" gibi alt sayfalar/bölümler hem sayfa içi pürüzsüz akışta korundu hem de tam ekran mimari çekmece menüsünde (Drawer Menu) 8 maddelik tam katalog olarak sunuldu.
+  2. **Görsel Gürültü ve Telefon Butonu Temizliği**:
+     - Masaüstü üst barda yer alan emoji ikonlu ve geniş çerçeveli telefon numarası butonu (`📞 (0332) 320 00 07`) üst çubuktan kaldırıldı (lüks stüdyo estetiği gereği telefon numarası çekmece menüsünde, mobil alt çubukta ve iletişim bölümünde zaten yer almaktadır).
+     - Logo yanındaki alt başlık ("İç Tasarım & Dizayn • Meram") ve dikey ayırıcı çizgi kaldırılarak marka alanı altın D mimari amblem + "DORYA DİZAYN" şeklinde ferahlatıldı.
+  3. **Logo & Favicon 1:1 Birebir Uyumu (Kural 13)**:
+     - Üst çubukta, mobil çekmecede ve altlıkta (footer) kullanılan eski kırmızı logolu PNG görseli yerine, `favicon.svg` ile birebir %100 özdeş vektörel altın mimari kemer/sütun amblemi entegre edildi.
+  4. **Dengeli ve Nefes Alan Yerleşim**:
+     - Sol: Vektörel Altın Amblem + Tipografik Marka Başlığı
+     - Orta: 36px ferah aralıklı 4 ana link (`Projeler`, `Koleksiyonlar`, `Hakkımızda`, `İletişim`)
+     - Sağ: Kompakt `TR | EN` dil hapı + Rafine `Keşif İste` CTA butonu + Minimalist 3 çizgili tam katalog menü butonu
+  5. **Birim Testleri**:
+     - 34/34 birim testi (%100) başarıyla doğrulandı.
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/dorya-dizayn/index.html)
+  - [assets/style.css](file:///Users/umut/mycodespaces/dorya-dizayn/assets/style.css)
+  - [src/i18n.js](file:///Users/umut/mycodespaces/dorya-dizayn/src/i18n.js)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/dorya-dizayn/WORKLOG.md)
+- **Mevcut Durum ve Doğrulama**:
+  - `npm test`: 34/34 birim testi %100 BAŞARILI.
+  - Puppeteer ve yerel önizleme ile 1280px çözünürlükte ekran görüntüsü alınarak tasarımın ferahlığı ve kusursuz dengesi görsel olarak doğrulandı.
+- **Sıradaki Adımlar**:
+  - Değişikliklerin `dev` dalına commitlenmesi ve canlı dağıtım için `master` dalına merge edilip pushlanması.
+
 ### [2026-10-03 00:38] Zorunlu Otonom Backend ve Veri Yedekleme Standardı Uygulaması
 - **Görev ve Amaç**:
   - Global kural standardı (Madde 17) uyarınca stüdyo mimari projeleri, ürün koleksiyonları ve portfolyo verilerinin otonom yedekleme altyapısının kurulması.
