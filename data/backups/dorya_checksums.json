@@ -1,5 +1,23 @@
 [
   {
+    "timestamp": "2026-10-16T10:35:48.654Z",
+    "studioName": "Dorya Dizayn",
+    "projectsCount": 21,
+    "sha256": "1706297c528c683295320b84a97f152ac6606e43e2e678381e7fb09c4daa2631",
+    "fileSize": 37323,
+    "backupFile": "dorya_backup_2026-10-16T10-35-48-654Z.json",
+    "latestBackupFile": "dorya_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-16T10:35:48.446Z",
+    "studioName": "Dorya Dizayn",
+    "projectsCount": 21,
+    "sha256": "166808b41f8cd1bb365abd45b9bd529b423cdd42cb9929cf1b360fb83beccd56",
+    "fileSize": 37323,
+    "backupFile": "dorya_backup_2026-10-16T10-35-48-445Z.json",
+    "latestBackupFile": "dorya_latest_backup.json"
+  },
+  {
     "timestamp": "2026-10-16T07:12:06.286Z",
     "studioName": "Dorya Dizayn",
     "projectsCount": 21,
