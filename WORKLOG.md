@@ -1,5 +1,28 @@
 # Dorya Dizayn Worklog & AI Context Handoff
 
+### [2026-10-24 18:16] 11Hopem İmzasının Tıklanabilir Bağlantı Olarak Yapılandırılması (Kural 9)
+- **Görev ve Amaç**:
+  - Kullanıcının "11hopem tılklanabilir olsun" talebi ve Genel Kural 9 uyarınca alt bilgi (footer) alanındaki "Created by 11Hopem" imzasının doğrudan `https://11hopem.com` adresine açılan güvenli ve lüks tasarıma uyumlu bir hiperbağlantı haline getirilmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **i18n Sözlükleri & HTML Desteği (`src/i18n.js`)**:
+     - `TRANSLATIONS.tr` ve `TRANSLATIONS.en` içerisindeki `footerDevBy` metni `'Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">11Hopem</a>'` olarak güncellendi.
+     - i18n motorunun `innerHTML` atama mantığı sayesinde dil değiştirildiğinde (TR ↔ EN) bağlantının metin olarak ezilmesi önlendi, daima tıklanabilir kalması sağlandı.
+  2. **Alt Bilgi Bağlantı Stili (`assets/style.css`)**:
+     - `.footer-bottom a` için stüdyo renk paletine uygun altın rengi (`var(--gold-primary)`), 3px kaydırılmış zarif alt çizgi ve hover durumunda altın parıltı (`var(--gold-light)`) efekti eklendi.
+  3. **Otomatik Kural Doğrulama Testi (`tests/i18n.test.js`)**:
+     - Kural 9 doğrulaması için `footerDevBy complies with Rule 9 linking directly to https://11hopem.com` birim testi eklendi.
+  4. **DOM & Etkileşim Doğrulaması**:
+     - Puppeteer headless tarayıcı oturumunda canlı DOM değerlendirmesi yapılarak hem varsayılan TR hem de EN modunda bağlantının `https://11hopem.com/`, `_blank` ve `noopener noreferrer` özellikleriyle tıklandığı doğrulandı.
+- **Etkilenen Dosyalar**:
+  - [src/i18n.js](file:///Users/umut/mycodespaces/dorya-dizayn/src/i18n.js)
+  - [assets/style.css](file:///Users/umut/mycodespaces/dorya-dizayn/assets/style.css)
+  - [tests/i18n.test.js](file:///Users/umut/mycodespaces/dorya-dizayn/tests/i18n.test.js)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/dorya-dizayn/WORKLOG.md)
+- **Mevcut Durum ve Doğrulama**:
+  - `npm test`: 38/38 birim testi %100 BAŞARILI.
+- **Sıradaki Adımlar**:
+  - `dev` üzerinde commit, `master` ile senkronizasyon ve canlı dağıtım.
+
 ### [2026-10-16 09:50] Üst Gezinme Çubuğu (Navbar) Yoğunluğunun Sadeleştirilmesi ve Editoryal Lüks Standartlarına Uyarlanması
 - **Görev ve Amaç**:
   - Kullanıcının talebiyle ("navbar yine çok yoğun lütfen diğer sitelere bakıp örnek al burdaki bu yoğunluğu azalt lütfen") dünya standartlarındaki lüks iç mimarlık ve tasarım stüdyolarının (Studio KO, Minotti, Vincent Van Duysen vb.) minimalist yaklaşımları örnek alınarak üst gezinme çubuğundaki yoğunluk ve görsel kalabalık tamamen giderildi.

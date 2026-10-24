@@ -140,7 +140,7 @@ export const TRANSLATIONS = {
     footerLegalLinks: "Yasal Bilgiler",
     footerContact: "İletişim",
     footerCopyright: "© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.",
-    footerDevBy: "Created by 11hopem",
+    footerDevBy: 'Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">11Hopem</a>',
 
     barCall: "📞 Ara",
     barWhatsapp: "💬 WhatsApp",
@@ -288,7 +288,7 @@ export const TRANSLATIONS = {
     footerLegalLinks: "Legal & Compliance",
     footerContact: "Contact",
     footerCopyright: "© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — All Rights Reserved.",
-    footerDevBy: "Created by 11hopem",
+    footerDevBy: 'Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">11Hopem</a>',
 
     barCall: "📞 Call",
     barWhatsapp: "💬 WhatsApp",

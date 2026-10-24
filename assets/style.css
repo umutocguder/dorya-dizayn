@@ -1520,6 +1520,18 @@ button, input, select, textarea {
   gap: 18px;
 }
 
+.footer-bottom a {
+  color: var(--gold-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.footer-bottom a:hover {
+  color: var(--gold-light);
+  opacity: 0.9;
+}
+
 .modal-container {
   display: none;
   position: fixed;
