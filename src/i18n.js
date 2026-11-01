@@ -24,7 +24,7 @@ export const TRANSLATIONS = {
     navReferences: "Referanslar",
     navContact: "İletişim",
     btnInquiry: "Keşif İste",
-    phoneText: "📞 (0332) 320 00 07",
+    phoneText: "(0332) 320 00 07",
     drawerShowroom: "DORYA DİZAYN SHOWROOM & STÜDYO",
     drawerAddress: "Şeyh Sadrettin Mah. Ferit Paşa Cad. Meram / KONYA",
 
@@ -142,9 +142,9 @@ export const TRANSLATIONS = {
     footerCopyright: "© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.",
     footerDevBy: 'Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">11Hopem</a>',
 
-    barCall: "📞 Ara",
-    barWhatsapp: "💬 WhatsApp",
-    barCta: "📐 Keşif İste",
+    barCall: "Ara",
+    barWhatsapp: "WhatsApp",
+    barCta: "Keşif İste",
 
     modalClose: "Kapat (ESC)",
     modalLocation: "Konum",
@@ -172,7 +172,7 @@ export const TRANSLATIONS = {
     navReferences: "References",
     navContact: "Contact",
     btnInquiry: "Book Consultation",
-    phoneText: "📞 +90 (332) 320 00 07",
+    phoneText: "+90 (332) 320 00 07",
     drawerShowroom: "DORYA DESIGN SHOWROOM & STUDIO",
     drawerAddress: "Seyh Sadrettin Dist. Ferit Pasa Ave. Meram / KONYA",
 
@@ -290,9 +290,9 @@ export const TRANSLATIONS = {
     footerCopyright: "© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — All Rights Reserved.",
     footerDevBy: 'Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">11Hopem</a>',
 
-    barCall: "📞 Call",
-    barWhatsapp: "💬 WhatsApp",
-    barCta: "📐 Inquire",
+    barCall: "Call",
+    barWhatsapp: "WhatsApp",
+    barCta: "Inquire",
 
     modalClose: "Close (ESC)",
     modalLocation: "Location",
