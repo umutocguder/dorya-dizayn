@@ -1,6 +1,8 @@
 # Created by 11Hopem
 node_modules/
 .DS_Store
+.cursorrules
+.clinerules
 .env
 .env*.local
 dist/

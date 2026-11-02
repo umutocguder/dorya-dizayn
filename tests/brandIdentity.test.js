@@ -1,0 +1,56 @@
+/**
+ * Created by 11Hopem
+ * Copyright (c) 2026 11hopem. All rights reserved.
+ * Licensed under 11Hopem Proprietary License.
+ */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT_DIR = process.cwd();
+
+test('Brand Identity: favicon.svg exists, has 512x512 viewBox, and contains valid architectural monogram', () => {
+  const faviconSvgPath = path.join(ROOT_DIR, 'favicon.svg');
+  assert.ok(fs.existsSync(faviconSvgPath), 'favicon.svg must exist in root');
+
+  const content = fs.readFileSync(faviconSvgPath, 'utf8');
+  assert.ok(content.includes('viewBox="0 0 512 512"'), 'favicon.svg must have 512x512 viewBox');
+  assert.ok(content.includes('linearGradient id="doryaGold"'), 'favicon.svg must define doryaGold gradient');
+  assert.ok(content.includes('<svg') && content.includes('</svg>'), 'favicon.svg must be valid SVG');
+  assert.ok(!content.includes('DORYA DİZAYN</text>'), 'Favicon emblem should be a pure iconic mark without micro-text clutter');
+});
+
+test('Brand Identity: All required favicon and social graphic files exist and are populated', () => {
+  const expectedFiles = [
+    'favicon.svg',
+    'favicon.ico',
+    'apple-touch-icon.png',
+    'og-image.png',
+    'assets/icons/logo.svg',
+    'assets/images/favicon.png'
+  ];
+
+  for (const relPath of expectedFiles) {
+    const fullPath = path.join(ROOT_DIR, relPath);
+    assert.ok(fs.existsSync(fullPath), `Asset file "${relPath}" must exist`);
+    const stat = fs.statSync(fullPath);
+    assert.ok(stat.size > 200, `Asset file "${relPath}" must not be empty (got ${stat.size} bytes)`);
+  }
+});
+
+test('Brand Identity: index.html implements Rule 13 strict 1:1 identity between in-site logo and favicon', () => {
+  const indexPath = path.join(ROOT_DIR, 'index.html');
+  const indexHtml = fs.readFileSync(indexPath, 'utf8');
+
+  // Verify browser head favicons
+  assert.ok(indexHtml.includes('<link rel="icon" type="image/svg+xml" href="/favicon.svg">'));
+  assert.ok(indexHtml.includes('<link rel="icon" type="image/x-icon" href="/favicon.ico">'));
+  assert.ok(indexHtml.includes('<link rel="apple-touch-icon" href="/apple-touch-icon.png">'));
+
+  // Verify in-site brand logo in header, mobile drawer and footer
+  assert.ok(indexHtml.includes('<img src="/favicon.svg" alt="Dorya Dizayn" class="brand-logo" width="36" height="36">'));
+  assert.ok(indexHtml.includes('<img src="/favicon.svg" alt="Dorya Dizayn" class="mobile-drawer-logo" width="36" height="36">'));
+  assert.ok(indexHtml.includes('<img src="/favicon.svg" alt="Dorya Dizayn" style="width: 38px; height: 38px; border-radius: 8px;">'));
+});
