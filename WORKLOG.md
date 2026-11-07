@@ -120,9 +120,9 @@
   1. **Arayüz ve Metin Temizliği**: `index.html` sayfa başlığı, meta etiketleri, kurumsal hikaye, bölüm başlıkları ve altlıklar "Dorya Dizayn" ve "İç Tasarım & Dizayn" olarak yenilendi.
   2. **Veri ve Şablon Senkronizasyonu**: `src/doryaData.js`, `src/whatsappConsultant.js` ve `assets/app.js` modüllerinde Dorya Dizayn marka adı uygulandı.
   3. **Otomatik Birim Testleri**: 23/23 birim testi Native Node.js test runner ile %100 başarıyla doğrulandı.
-  4. **GitHub & Vercel Otomatik CI/CD**: Private GitHub reposu (`https://github.com/umutocguder/dorya-dizayn`) oluşturuldu, `vercel git connect` ile bağlandı ve temiz `https://dorya-dizayn.vercel.app` alan adına üretim dağıtımı yapıldı.
+  4. **GitHub & Vercel Otomatik CI/CD**: Private GitHub reposu (`https://github.com/umutocguder/dorya-dizayn`) oluşturuldu, `vercel git connect` ile bağlandı ve temiz `https://dorya.11hopem.com` alan adına üretim dağıtımı yapıldı.
 - **Etkilenen Dosyalar**: `index.html`, `src/doryaData.js`, `src/whatsappConsultant.js`, `assets/app.js`, `tests/whatsapp.test.js`, `vercel.json`, `README.md`, `AGENTS.md`, `WORKLOG.md`.
-- **Mevcut Durum**: 23/23 test başarılı. Canlı URL: `https://dorya-dizayn.vercel.app`.
+- **Mevcut Durum**: 23/23 test başarılı. Canlı URL: `https://dorya.11hopem.com`.
 
 ### [2026-09-17 09:40] Dorya Dizayn Projesi Başlatıldı ve Dorya Mimarlık ile İçerik Eşitlendi
 - **Görev ve Amaç**: Kullanıcının talebiyle ("dorya dizayn olacak bu projenin adı şimdilik içeriği dorya mimarlığın sitesiyle aynı olacak") proje adı Dorya Dizayn olarak yapılandırıldı ve mevcut tüm zengin Dorya Mimarlık içerikleri (`~/mycodespaces/nolte-mimarlik`) bu projeye aktarıldı.
@@ -138,7 +138,7 @@
 - **Etkilenen Dosyalar**: `AGENTS.md`, `CLAUDE.md`, `package.json`, `vercel.json`
 
 ### [2026-09-08 18:50] Canlı Dağıtım Kuruldu
-- **Görev ve Amaç**: İlk prototip dağıtımı `https://nolte-mimarlik.vercel.app` üzerine alındı.
+- **Görev ve Amaç**: İlk prototip dağıtımı `https://nolte.11hopem.com` üzerine alındı.
 
 ### [2026-09-08 18:57] Dorya Mimarlık (doryamimarlik.com.tr) Birebir Gerçek Veriler ve Editoryal Mimari Yenileme
 - **Görev ve Amaç**: Orijinal `https://doryamimarlik.com.tr` sitesinin taranarak tüm içeriklerinin (21 gerçek proje, Nolte Küchen & Möbel koleksiyonları, 7 resmi sertifika, 9 basın röportajı, 28+ kurumsal inşaat referansı, Mimar Aysun Özçelik biyografisi ve Meram showroom bilgileri) aktarılması; uluslararası mimarlık ofisi standartlarında editoryal lüks mimari tasarımla baştan kodlanması.
