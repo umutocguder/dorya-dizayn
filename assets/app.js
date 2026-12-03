@@ -42,12 +42,15 @@ import {
   STORAGE_KEY
 } from '../src/i18n.js';
 
+import { initRoomStudio } from '../src/roomStudioUi.js';
+
 const modalController = new PortfolioModalController();
 
 document.addEventListener('DOMContentLoaded', () => {
   modalController.init();
   initLanguageSupport();
   initNavigation();
+  initRoomStudio();
   initProjectsSection();
   initBeforeAfterShowcase();
   initCollectionsSection();
