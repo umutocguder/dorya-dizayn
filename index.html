@@ -323,6 +323,11 @@
             </div>
 
             <div class="studio-topbar-actions">
+              <div class="studio-view-switcher" role="group" aria-label="View Mode">
+                <button type="button" class="studio-view-btn" data-view="3d" data-i18n="studioView3d">3D Sahne</button>
+                <button type="button" class="studio-view-btn active" data-view="split" data-i18n="studioViewSplit">2D + 3D CAD</button>
+                <button type="button" class="studio-view-btn" data-view="2d" data-i18n="studioView2d">2D Plan</button>
+              </div>
               <button type="button" class="studio-icon-btn" id="studioUndoBtn" disabled title="Ctrl+Z">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
                 <span data-i18n="studioUndoBtn">Geri Al</span>
@@ -339,77 +344,114 @@
             </div>
           </div>
 
-          <div class="studio-controls-bar">
-            <div class="studio-dims-grid">
-              <div class="studio-dim-field">
-                <div class="studio-dim-head">
-                  <label for="studioWidthInput" data-i18n="studioWidthLabel">Genişlik (En)</label>
-                  <span class="studio-dim-val tnum" id="studioWidthVal">11.4 m</span>
-                </div>
-                <input type="range" id="studioWidthInput" min="2.5" max="14.0" step="0.1" value="11.4">
-              </div>
-
-              <div class="studio-dim-field">
-                <div class="studio-dim-head">
-                  <label for="studioDepthInput" data-i18n="studioDepthLabel">Derinlik (Boy)</label>
-                  <span class="studio-dim-val tnum" id="studioDepthVal">7.6 m</span>
-                </div>
-                <input type="range" id="studioDepthInput" min="2.5" max="14.0" step="0.1" value="7.6">
-              </div>
-
-              <div class="studio-dim-field">
-                <div class="studio-dim-head">
-                  <label for="studioHeightInput" data-i18n="studioHeightLabel">Tavan Yüksekliği</label>
-                  <span class="studio-dim-val tnum" id="studioHeightVal">3.1 m</span>
-                </div>
-                <input type="range" id="studioHeightInput" min="2.4" max="4.4" step="0.1" value="3.1">
-              </div>
-
-              <div class="studio-area-pill">
-                <span>m²</span>
-                <strong class="tnum" id="studioAreaBadge">86.6 m²</strong>
-              </div>
-            </div>
-
-            <div class="studio-theme-wrap">
-              <span class="studio-label" data-i18n="studioThemeLabel">Malzeme & Doku Paleti</span>
-              <div class="studio-theme-swatches" id="studioThemeSwatches"></div>
-            </div>
-          </div>
-
-          <div class="studio-pro-finishes-bar">
-            <div class="studio-select-field">
-              <label for="studioFloorSelect" class="studio-label" data-i18n="studioFloorLabel">Zemin Kaplaması</label>
-              <select id="studioFloorSelect" class="studio-select"></select>
-            </div>
-            <div class="studio-select-field">
-              <label for="studioWallSelect" class="studio-label" data-i18n="studioWallLabel">Duvar Dokusu</label>
-              <select id="studioWallSelect" class="studio-select"></select>
-            </div>
-            <div class="studio-mood-field">
-              <span class="studio-label" data-i18n="studioLightingLabel">Aydınlatma Modu</span>
-              <div class="studio-mood-group" id="studioLightingMoods"></div>
-            </div>
-          </div>
-
           <div class="studio-workspace">
             <aside class="studio-catalog-panel">
-              <div class="studio-catalog-header">
-                <h4 data-i18n="studioCatalogHeading">Nolte Mutfak & Dorya Mobilya Kataloğu</h4>
-                <p data-i18n="studioCatalogHint">Eklemek için tıklayın veya 3D sahneye sürükleyip bırakın.</p>
-                <div class="studio-cat-filters" id="studioCatalogFilters"></div>
+              <div class="studio-sidebar-tabs" id="studioSidebarTabs">
+                <button type="button" class="studio-side-tab active" data-tab="catalog" data-i18n="studioTabCatalog">Katalog</button>
+                <button type="button" class="studio-side-tab" data-tab="structure" data-i18n="studioTabStructure">Yapı & Malzeme</button>
+                <button type="button" class="studio-side-tab" data-tab="projects" data-i18n="studioTabProjects">Kayıt & Paylaş</button>
               </div>
-              <div class="studio-catalog-grid" id="studioCatalogGrid"></div>
+
+              <div class="studio-sidebar-pane" data-tab-panel="catalog">
+                <div class="studio-catalog-header">
+                  <h4 data-i18n="studioCatalogHeading">Nolte Mutfak & Dorya Mobilya Kataloğu</h4>
+                  <p data-i18n="studioCatalogHint">Eklemek için tıklayın veya 3D sahneye sürükleyip bırakın.</p>
+                  <div class="studio-cat-filters" id="studioCatalogFilters"></div>
+                </div>
+                <div class="studio-catalog-grid" id="studioCatalogGrid"></div>
+              </div>
+
+              <div class="studio-sidebar-pane studio-structure-pane" data-tab-panel="structure" hidden>
+                <div class="studio-pane-block">
+                  <div class="studio-pane-head-row">
+                    <span class="studio-label" data-i18n="studioWidthLabel">Genişlik (En)</span>
+                    <span class="studio-dim-val tnum" id="studioWidthVal">11.4 m</span>
+                  </div>
+                  <input type="range" id="studioWidthInput" min="2.5" max="14.0" step="0.1" value="11.4">
+
+                  <div class="studio-pane-head-row">
+                    <span class="studio-label" data-i18n="studioDepthLabel">Derinlik (Boy)</span>
+                    <span class="studio-dim-val tnum" id="studioDepthVal">7.6 m</span>
+                  </div>
+                  <input type="range" id="studioDepthInput" min="2.5" max="14.0" step="0.1" value="7.6">
+
+                  <div class="studio-pane-head-row">
+                    <span class="studio-label" data-i18n="studioHeightLabel">Tavan Yüksekliği</span>
+                    <span class="studio-dim-val tnum" id="studioHeightVal">3.1 m</span>
+                  </div>
+                  <input type="range" id="studioHeightInput" min="2.4" max="4.4" step="0.1" value="3.1">
+
+                  <div class="studio-area-pill studio-area-pill--inline">
+                    <span>m²</span>
+                    <strong class="tnum" id="studioAreaBadge">86.6 m²</strong>
+                  </div>
+                </div>
+
+                <div class="studio-pane-block">
+                  <span class="studio-label" data-i18n="studioThemeLabel">Malzeme & Doku Paleti</span>
+                  <div class="studio-theme-swatches" id="studioThemeSwatches"></div>
+                </div>
+
+                <div class="studio-pane-block studio-selects-stack">
+                  <div class="studio-select-field">
+                    <label for="studioFloorSelect" class="studio-label" data-i18n="studioFloorLabel">Zemin Kaplaması</label>
+                    <select id="studioFloorSelect" class="studio-select"></select>
+                  </div>
+                  <div class="studio-select-field">
+                    <label for="studioWallSelect" class="studio-label" data-i18n="studioWallLabel">Duvar Dokusu</label>
+                    <select id="studioWallSelect" class="studio-select"></select>
+                  </div>
+                  <div class="studio-select-field">
+                    <label for="studioCabinetSelect" class="studio-label" data-i18n="studioCabinetLabel">Nolte Dolap Rengi</label>
+                    <select id="studioCabinetSelect" class="studio-select"></select>
+                  </div>
+                  <div class="studio-select-field">
+                    <label for="studioCounterSelect" class="studio-label" data-i18n="studioCounterLabel">Tezgah Mermeri</label>
+                    <select id="studioCounterSelect" class="studio-select"></select>
+                  </div>
+                </div>
+
+                <div class="studio-pane-block">
+                  <span class="studio-label" data-i18n="studioLightingLabel">Aydınlatma Modu</span>
+                  <div class="studio-mood-group" id="studioLightingMoods"></div>
+                </div>
+
+                <div class="studio-pane-block">
+                  <span class="studio-label" data-i18n="studioOpeningsHeading">Kapı, Pencere & Balkon Ekle</span>
+                  <div class="studio-opening-creator">
+                    <select id="studioOpeningWallSelect" class="studio-select">
+                      <option value="north" data-i18n="studioWallNorth">Kuzey Duvar</option>
+                      <option value="south" data-i18n="studioWallSouth">Güney Duvar</option>
+                      <option value="west" selected data-i18n="studioWallWest">Batı Duvar</option>
+                      <option value="east" data-i18n="studioWallEast">Doğu Duvar</option>
+                    </select>
+                    <select id="studioOpeningTypeSelect" class="studio-select">
+                      <option value="window" data-i18n="studioOpeningWindow">Panoramik Pencere</option>
+                      <option value="balcony" data-i18n="studioOpeningBalcony">Balkon Sürme Cam</option>
+                      <option value="door" data-i18n="studioOpeningDoor">Mimari Kapı</option>
+                    </select>
+                    <button type="button" class="studio-insp-btn" id="studioAddOpeningBtn" data-i18n="studioAddOpeningBtn">Duvara Ekle</button>
+                  </div>
+                  <div class="studio-openings-list" id="studioOpeningsList"></div>
+                </div>
+              </div>
+
+              <div class="studio-sidebar-pane studio-projects-pane" data-tab-panel="projects" hidden>
+                <div class="studio-pane-block">
+                  <span class="studio-label" data-i18n="studioSaveHeading">Tasarımlarım & Paylaşım</span>
+                  <div class="studio-save-form">
+                    <input type="text" id="studioSaveNameInput" class="studio-text-input" placeholder="Örn: Meram Villa Mutfağı" data-i18n-placeholder="studioSavePlaceholder">
+                    <button type="button" class="btn btn-primary studio-save-btn" id="studioSaveDesignBtn" data-i18n="studioSaveBtn">Tasarımı Kaydet</button>
+                  </div>
+                  <button type="button" class="btn btn-outline studio-share-btn" id="studioCopyShareBtn" data-i18n="studioCopyShareBtn">Paylaşım Linki Kopyala</button>
+                </div>
+                <div class="studio-saved-list" id="studioSavedList"></div>
+              </div>
             </aside>
 
             <div class="studio-viewport-wrap">
               <div class="studio-viewport-hud-top">
-                <div class="studio-cam-presets">
-                  <button type="button" class="studio-cam-btn active" data-cam="orbit" data-i18n="studioCamOrbit">360° Gezinti</button>
-                  <button type="button" class="studio-cam-btn" data-cam="inside" data-i18n="studioCamInside">Oda İçi Bakış</button>
-                  <button type="button" class="studio-cam-btn" data-cam="top" data-i18n="studioCamTop">Kuşbakışı Plan</button>
-                  <button type="button" class="studio-cam-btn" data-cam="isometric" data-i18n="studioCamIso">İzometrik</button>
-                </div>
+                <div class="studio-cam-presets" id="studioCamPresets"></div>
                 <div class="studio-hud-right">
                   <button type="button" class="studio-snap-btn active" id="studioDimensionsBtn">
                     <span data-i18n="studioDimensionsBtn">Ölçü Çizgileri</span>
@@ -430,7 +472,17 @@
                 </div>
               </div>
 
-              <div class="studio-canvas-host" id="studio3dCanvas" tabindex="0"></div>
+              <div class="studio-stage-grid" id="studioStageGrid" data-view-mode="split">
+                <div class="studio-2d-pane" id="studio2dPane">
+                  <div class="studio-pane-label" data-i18n="studioBlueprintTitle">2D MİMARİ PLAN (Sürükle & Hizala)</div>
+                  <div class="studio-2d-host">
+                    <canvas id="studio2dCanvas"></canvas>
+                  </div>
+                </div>
+                <div class="studio-3d-pane" id="studio3dPane">
+                  <div class="studio-canvas-host" id="studio3dCanvas" tabindex="0"></div>
+                </div>
+              </div>
 
               <div class="studio-drag-tip">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
@@ -457,9 +509,14 @@
 
                 <div class="studio-inspector-row studio-inspector-custom">
                   <div class="studio-insp-scale">
-                    <span class="studio-label" data-i18n="studioScaleLabel">Ölçek</span>
-                    <input type="range" id="studioScaleInput" min="0.75" max="1.3" step="0.05" value="1.0">
-                    <span class="tnum" id="studioScaleVal">100%</span>
+                    <span class="studio-label" data-i18n="studioItemWidthLabel">En (cm)</span>
+                    <input type="range" id="studioItemWidthInput" min="40" max="450" step="5" value="240">
+                    <span class="tnum" id="studioItemWidthVal">240 cm</span>
+                  </div>
+                  <div class="studio-insp-scale">
+                    <span class="studio-label" data-i18n="studioItemDepthLabel">Boy (cm)</span>
+                    <input type="range" id="studioItemDepthInput" min="35" max="350" step="5" value="65">
+                    <span class="tnum" id="studioItemDepthVal">65 cm</span>
                   </div>
                   <div class="studio-insp-finish">
                     <span class="studio-label" data-i18n="studioFinishLabel">Renk / Kaplama</span>
@@ -475,8 +532,9 @@
               <div class="studio-bom-head">
                 <span class="studio-label" data-i18n="studioPlacedTitle">Yerleştirilen Parçalar</span>
                 <div class="studio-bom-badges tnum">
-                  <span id="studioBomNolte">Nolte Modül: 0</span>
+                  <span id="studioBomNolte">Nolte: 0 mtül</span>
                   <span id="studioBomDorya">Dorya Mobilya: 0</span>
+                  <span id="studioBomTimeline">Termin: ~6 Hafta</span>
                 </div>
               </div>
               <div class="studio-placed-summary" id="studioPlacedSummary"></div>

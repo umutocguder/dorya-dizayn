@@ -9,15 +9,24 @@ import {
   ROOM_THEMES,
   FLOOR_MATERIALS,
   WALL_MATERIALS,
+  CABINET_FINISHES,
+  COUNTER_FINISHES,
   ITEM_FINISH_PALETTE,
   LIGHTING_MOODS,
   FURNITURE_CATALOG,
   clampDimensions,
   clampItemToRoom,
+  clampOpeningToWall,
   createPlacedItem,
   createHistoryStack,
+  computeProductionSpecs,
+  decodeDesignFromToken,
+  encodeDesignToToken,
   findOpenSpot,
   getCatalogItemById,
+  getDefaultOpeningsForRoom,
+  getEffectiveItemSize,
+  getRoomCameraZones,
   getRoomPartitions,
   getWallClearancesCm,
   checkCollision,
@@ -28,19 +37,29 @@ import {
   snapToGrid
 } from './roomPlannerEngine.js';
 import { Room3DViewport } from './room3dViewport.js';
+import { Room2DBlueprint } from './room2dBlueprint.js';
 import { getLanguage, t } from './i18n.js';
 import { buildRoomDesignWhatsAppUrl } from './whatsappConsultant.js';
 import { logger } from './telemetry/logger.js';
 
-const STUDIO_STORAGE_KEY = 'dorya_3d_studio_state_v1';
+const STUDIO_STORAGE_KEY = 'dorya_3d_studio_state_v2';
+const STUDIO_SAVED_DESIGNS_KEY = 'dorya_3d_saved_designs_v1';
 
 export function initRoomStudio() {
   const root = document.getElementById('tasarim-studyosu');
   if (!root) return null;
 
   const shellEl = document.getElementById('studioShell');
+  const workspaceStageEl = document.getElementById('studioStageGrid');
   const viewportEl = document.getElementById('studio3dCanvas');
+  const blueprintCanvasEl = document.getElementById('studio2dCanvas');
+  const blueprintPaneEl = document.getElementById('studio2dPane');
+  const viewportPaneEl = document.getElementById('studio3dPane');
+
   const roomTabsEl = document.getElementById('studioRoomTabs');
+  const sidebarTabsEl = document.getElementById('studioSidebarTabs');
+  const sidebarPanels = document.querySelectorAll('.studio-sidebar-pane');
+
   const widthInput = document.getElementById('studioWidthInput');
   const depthInput = document.getElementById('studioDepthInput');
   const heightInput = document.getElementById('studioHeightInput');
@@ -48,22 +67,39 @@ export function initRoomStudio() {
   const depthValEl = document.getElementById('studioDepthVal');
   const heightValEl = document.getElementById('studioHeightVal');
   const areaBadgeEl = document.getElementById('studioAreaBadge');
+
   const themeSwatchesEl = document.getElementById('studioThemeSwatches');
   const floorSelectEl = document.getElementById('studioFloorSelect');
   const wallSelectEl = document.getElementById('studioWallSelect');
+  const cabinetSelectEl = document.getElementById('studioCabinetSelect');
+  const counterSelectEl = document.getElementById('studioCounterSelect');
   const lightingGroupEl = document.getElementById('studioLightingMoods');
+
+  const openingWallSelect = document.getElementById('studioOpeningWallSelect');
+  const openingTypeSelect = document.getElementById('studioOpeningTypeSelect');
+  const addOpeningBtn = document.getElementById('studioAddOpeningBtn');
+  const openingsListEl = document.getElementById('studioOpeningsList');
+
   const catalogFiltersEl = document.getElementById('studioCatalogFilters');
   const catalogGridEl = document.getElementById('studioCatalogGrid');
+
+  const saveNameInput = document.getElementById('studioSaveNameInput');
+  const saveDesignBtn = document.getElementById('studioSaveDesignBtn');
+  const savedListEl = document.getElementById('studioSavedList');
+  const copyShareBtn = document.getElementById('studioCopyShareBtn');
+
   const autoDesignBtn = document.getElementById('studioAutoDesignBtn');
   const clearBtn = document.getElementById('studioClearBtn');
   const undoBtn = document.getElementById('studioUndoBtn');
   const redoBtn = document.getElementById('studioRedoBtn');
+
+  const viewModeBtns = document.querySelectorAll('.studio-view-btn');
+  const camPresetRowEl = document.getElementById('studioCamPresets');
   const gridSnapBtn = document.getElementById('studioGridSnapBtn');
   const dimensionsBtn = document.getElementById('studioDimensionsBtn');
   const autoTourBtn = document.getElementById('studioAutoTourBtn');
   const fullscreenBtn = document.getElementById('studioFullscreenBtn');
   const snapshotBtn = document.getElementById('studioSnapshotBtn');
-  const cameraBtns = document.querySelectorAll('.studio-cam-btn');
 
   const inspectorEl = document.getElementById('studioInspector');
   const inspectorTitleEl = document.getElementById('studioInspectorTitle');
@@ -71,8 +107,10 @@ export function initRoomStudio() {
   const inspectorClearanceEl = document.getElementById('studioInspectorClearance');
   const inspectorCollisionEl = document.getElementById('studioInspectorCollision');
   const inspectorFinishesEl = document.getElementById('studioInspectorFinishes');
-  const inspectorScaleInput = document.getElementById('studioScaleInput');
-  const inspectorScaleVal = document.getElementById('studioScaleVal');
+  const itemWidthInput = document.getElementById('studioItemWidthInput');
+  const itemWidthVal = document.getElementById('studioItemWidthVal');
+  const itemDepthInput = document.getElementById('studioItemDepthInput');
+  const itemDepthVal = document.getElementById('studioItemDepthVal');
   const rotateNegBtn = document.getElementById('studioRotateNeg15Btn');
   const rotatePosBtn = document.getElementById('studioRotatePos15Btn');
   const rotateBtn = document.getElementById('studioRotateItemBtn');
@@ -84,6 +122,7 @@ export function initRoomStudio() {
   const itemCountBadgeEl = document.getElementById('studioItemCountBadge');
   const bomNolteEl = document.getElementById('studioBomNolte');
   const bomDoryaEl = document.getElementById('studioBomDorya');
+  const bomTimelineEl = document.getElementById('studioBomTimeline');
   const sendWhatsAppBtn = document.getElementById('studioSendWhatsAppBtn');
   const sendToWizardBtn = document.getElementById('studioToWizardBtn');
 
@@ -98,37 +137,66 @@ export function initRoomStudio() {
     themeId: defaultTheme.id,
     floorId: defaultTheme.floorId,
     wallId: defaultTheme.wallId,
+    cabinetFinishId: defaultTheme.cabinetFinishId,
+    counterFinishId: defaultTheme.counterFinishId,
     lightingMood: 'daylight',
+    openings: getDefaultOpeningsForRoom(defaultRoom.id),
+    viewMode: 'split',
+    sidebarTab: 'catalog',
     showDimensions: true,
     autoTour: false,
     catalogFilter: 'recommended',
     gridSnap: true,
     selectedInstanceId: null,
     autoVariant: 0,
+    activeCameraId: 'orbit',
     items: autoDesignRoom(defaultRoom.id, defaultRoom.defaultDims, 0)
   };
 
-  // Restore saved state from localStorage if valid
+  // Priority 1: Check URL ?design= or #design= token
+  let loadedFromShare = false;
   try {
-    const raw = window.localStorage?.getItem(STUDIO_STORAGE_KEY);
-    if (raw) {
-      const saved = JSON.parse(raw);
-      if (saved && ROOM_TYPES.some(r => r.id === saved.roomType) && Array.isArray(saved.items)) {
-        state.roomType = saved.roomType;
-        state.dimensions = clampDimensions(saved.dimensions);
-        state.themeId = ROOM_THEMES.some(th => th.id === saved.themeId) ? saved.themeId : defaultTheme.id;
-        state.floorId = FLOOR_MATERIALS.some(f => f.id === saved.floorId) ? saved.floorId : defaultTheme.floorId;
-        state.wallId = WALL_MATERIALS.some(w => w.id === saved.wallId) ? saved.wallId : defaultTheme.wallId;
-        state.lightingMood = LIGHTING_MOODS.some(m => m.id === saved.lightingMood) ? saved.lightingMood : 'daylight';
-        state.items = saved.items
-          .filter(it => getCatalogItemById(it.catalogId))
-          .map(it => clampItemToRoom(it, state.dimensions));
+    const params = new URLSearchParams(window.location.search);
+    const hashMatch = window.location.hash.match(/design=([A-Za-z0-9_-]+)/);
+    const token = params.get('design') || (hashMatch ? hashMatch[1] : null);
+    if (token) {
+      const decoded = decodeDesignFromToken(token);
+      if (decoded) {
+        Object.assign(state, decoded);
+        loadedFromShare = true;
       }
     }
   } catch (_) {}
 
+  // Priority 2: Restore saved draft from localStorage
+  if (!loadedFromShare) {
+    try {
+      const raw = window.localStorage?.getItem(STUDIO_STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved && ROOM_TYPES.some(r => r.id === saved.roomType) && Array.isArray(saved.items)) {
+          state.roomType = saved.roomType;
+          state.dimensions = clampDimensions(saved.dimensions);
+          state.themeId = ROOM_THEMES.some(th => th.id === saved.themeId) ? saved.themeId : defaultTheme.id;
+          state.floorId = FLOOR_MATERIALS.some(f => f.id === saved.floorId) ? saved.floorId : defaultTheme.floorId;
+          state.wallId = WALL_MATERIALS.some(w => w.id === saved.wallId) ? saved.wallId : defaultTheme.wallId;
+          state.cabinetFinishId = CABINET_FINISHES.some(c => c.id === saved.cabinetFinishId) ? saved.cabinetFinishId : defaultTheme.cabinetFinishId;
+          state.counterFinishId = COUNTER_FINISHES.some(c => c.id === saved.counterFinishId) ? saved.counterFinishId : defaultTheme.counterFinishId;
+          state.lightingMood = LIGHTING_MOODS.some(m => m.id === saved.lightingMood) ? saved.lightingMood : 'daylight';
+          state.openings = Array.isArray(saved.openings)
+            ? saved.openings.map(o => clampOpeningToWall(o, state.dimensions))
+            : getDefaultOpeningsForRoom(state.roomType);
+          state.items = saved.items
+            .filter(it => getCatalogItemById(it.catalogId))
+            .map(it => clampItemToRoom(it, state.dimensions));
+        }
+      }
+    } catch (_) {}
+  }
+
   const history = createHistoryStack(30);
   let viewport = null;
+  let blueprint = null;
 
   function getSnapshot() {
     return {
@@ -137,7 +205,10 @@ export function initRoomStudio() {
       themeId: state.themeId,
       floorId: state.floorId,
       wallId: state.wallId,
+      cabinetFinishId: state.cabinetFinishId,
+      counterFinishId: state.counterFinishId,
       lightingMood: state.lightingMood,
+      openings: state.openings.map(o => ({ ...o })),
       items: state.items.map(i => ({ ...i }))
     };
   }
@@ -149,7 +220,10 @@ export function initRoomStudio() {
     state.themeId = snap.themeId;
     state.floorId = snap.floorId;
     state.wallId = snap.wallId;
+    state.cabinetFinishId = snap.cabinetFinishId || defaultTheme.cabinetFinishId;
+    state.counterFinishId = snap.counterFinishId || defaultTheme.counterFinishId;
     state.lightingMood = snap.lightingMood;
+    state.openings = Array.isArray(snap.openings) ? snap.openings.map(o => ({ ...o })) : getDefaultOpeningsForRoom(state.roomType);
     state.items = snap.items.map(i => ({ ...i }));
     state.selectedInstanceId = null;
     persistState();
@@ -172,21 +246,78 @@ export function initRoomStudio() {
     } catch (_) {}
   }
 
-  function syncViewport() {
-    if (!viewport) return;
-    viewport.syncState({
-      roomType: state.roomType,
-      roomDims: state.dimensions,
-      themeId: state.themeId,
-      floorId: state.floorId,
-      wallId: state.wallId,
-      lightingMood: state.lightingMood,
-      showDimensions: state.showDimensions,
-      autoTour: state.autoTour,
-      items: state.items,
-      selectedInstanceId: state.selectedInstanceId,
-      gridSnap: state.gridSnap
-    });
+  function syncViews() {
+    if (viewport) {
+      viewport.syncState({
+        roomType: state.roomType,
+        roomDims: state.dimensions,
+        themeId: state.themeId,
+        floorId: state.floorId,
+        wallId: state.wallId,
+        cabinetFinishId: state.cabinetFinishId,
+        counterFinishId: state.counterFinishId,
+        lightingMood: state.lightingMood,
+        openings: state.openings,
+        showDimensions: state.showDimensions,
+        autoTour: state.autoTour,
+        items: state.items,
+        selectedInstanceId: state.selectedInstanceId,
+        gridSnap: state.gridSnap
+      });
+    }
+    if (blueprint && state.viewMode !== '3d') {
+      blueprint.syncState({
+        roomType: state.roomType,
+        roomDims: state.dimensions,
+        openings: state.openings,
+        items: state.items,
+        selectedInstanceId: state.selectedInstanceId,
+        gridSnap: state.gridSnap,
+        lang: getLanguage()
+      });
+    }
+  }
+
+  function applyViewModeLayout() {
+    if (!workspaceStageEl || !viewportPaneEl || !blueprintPaneEl) return;
+    workspaceStageEl.dataset.viewMode = state.viewMode;
+    viewModeBtns.forEach(b => b.classList.toggle('active', b.dataset.view === state.viewMode));
+
+    if (state.viewMode === '3d') {
+      viewportPaneEl.hidden = false;
+      blueprintPaneEl.hidden = true;
+    } else if (state.viewMode === '2d') {
+      viewportPaneEl.hidden = true;
+      blueprintPaneEl.hidden = false;
+    } else {
+      viewportPaneEl.hidden = false;
+      blueprintPaneEl.hidden = false;
+    }
+
+    // Trigger resize so WebGL and 2D canvas fit cleanly
+    window.dispatchEvent(new Event('resize'));
+    syncViews();
+  }
+
+  function renderCameraPresets() {
+    if (!camPresetRowEl) return;
+    const isEn = getLanguage() === 'en';
+    const zones = getRoomCameraZones(state.roomType, state.dimensions);
+    const presets = [
+      { id: 'orbit', label: t('studioCamOrbit'), kind: 'preset' },
+      ...zones.map(z => ({ id: z.id, label: isEn ? z.labelEn : z.labelTr, kind: 'zone', pos: z.pos, target: z.target })),
+      { id: 'top', label: t('studioCamTop'), kind: 'preset' },
+      { id: 'isometric', label: t('studioCamIso'), kind: 'preset' }
+    ];
+
+    camPresetRowEl.innerHTML = presets.map(p => `
+      <button
+        type="button"
+        class="studio-cam-btn ${state.activeCameraId === p.id ? 'active' : ''}"
+        data-cam-id="${p.id}"
+        data-cam-kind="${p.kind}"
+      >${p.label}</button>
+    `).join('');
   }
 
   function renderDimensionControls() {
@@ -198,8 +329,7 @@ export function initRoomStudio() {
     if (depthValEl) depthValEl.textContent = `${depth.toFixed(1)} m`;
     if (heightValEl) heightValEl.textContent = `${height.toFixed(1)} m`;
     if (areaBadgeEl) {
-      const m2 = roundToPrecision(width * depth, 1).toFixed(1);
-      areaBadgeEl.textContent = `${m2} m²`;
+      areaBadgeEl.textContent = `${roundToPrecision(width * depth, 1).toFixed(1)} m²`;
     }
   }
 
@@ -236,20 +366,24 @@ export function initRoomStudio() {
 
     if (floorSelectEl) {
       floorSelectEl.innerHTML = FLOOR_MATERIALS.map(fm => `
-        <option value="${fm.id}" ${fm.id === state.floorId ? 'selected' : ''}>
-          ${isEn ? fm.nameEn : fm.nameTr}
-        </option>
+        <option value="${fm.id}" ${fm.id === state.floorId ? 'selected' : ''}>${isEn ? fm.nameEn : fm.nameTr}</option>
       `).join('');
     }
-
     if (wallSelectEl) {
       wallSelectEl.innerHTML = WALL_MATERIALS.map(wm => `
-        <option value="${wm.id}" ${wm.id === state.wallId ? 'selected' : ''}>
-          ${isEn ? wm.nameEn : wm.nameTr}
-        </option>
+        <option value="${wm.id}" ${wm.id === state.wallId ? 'selected' : ''}>${isEn ? wm.nameEn : wm.nameTr}</option>
       `).join('');
     }
-
+    if (cabinetSelectEl) {
+      cabinetSelectEl.innerHTML = CABINET_FINISHES.map(cf => `
+        <option value="${cf.id}" ${cf.id === state.cabinetFinishId ? 'selected' : ''}>${isEn ? cf.nameEn : cf.nameTr}</option>
+      `).join('');
+    }
+    if (counterSelectEl) {
+      counterSelectEl.innerHTML = COUNTER_FINISHES.map(ct => `
+        <option value="${ct.id}" ${ct.id === state.counterFinishId ? 'selected' : ''}>${isEn ? ct.nameEn : ct.nameTr}</option>
+      `).join('');
+    }
     if (lightingGroupEl) {
       lightingGroupEl.innerHTML = LIGHTING_MOODS.map(lm => `
         <button type="button" class="studio-mood-btn ${lm.id === state.lightingMood ? 'active' : ''}" data-mood="${lm.id}">
@@ -257,6 +391,63 @@ export function initRoomStudio() {
         </button>
       `).join('');
     }
+  }
+
+  function renderOpeningsList() {
+    if (!openingsListEl) return;
+    const isEn = getLanguage() === 'en';
+    const wallLabels = isEn
+      ? { north: 'North Wall', south: 'South Wall', west: 'West Wall', east: 'East Wall' }
+      : { north: 'Kuzey Duvar', south: 'Güney Duvar', west: 'Batı Duvar', east: 'Doğu Duvar' };
+    const typeLabels = isEn
+      ? { window: 'Window', balcony: 'Balcony Glass', door: 'Door' }
+      : { window: 'Pencere', balcony: 'Balkon Cam', door: 'Kapı' };
+
+    if (state.openings.length === 0) {
+      openingsListEl.innerHTML = `<span class="studio-empty-hint">${t('studioNoOpenings')}</span>`;
+      return;
+    }
+
+    openingsListEl.innerHTML = state.openings.map(op => `
+      <div class="studio-opening-row" data-op-id="${op.id}">
+        <div class="studio-opening-meta">
+          <strong>${typeLabels[op.type] || op.type}</strong>
+          <span>${wallLabels[op.wall] || op.wall} • ${Math.round(op.width * 100)} cm</span>
+        </div>
+        <div class="studio-opening-actions">
+          <button type="button" class="studio-mini-btn" data-op-shift="-0.5" title="←">◀</button>
+          <button type="button" class="studio-mini-btn" data-op-shift="0.5" title="→">▶</button>
+          <button type="button" class="studio-mini-btn studio-mini-btn--danger" data-op-remove="1">×</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderSavedDesigns() {
+    if (!savedListEl) return;
+    const isEn = getLanguage() === 'en';
+    let list = [];
+    try {
+      list = JSON.parse(window.localStorage?.getItem(STUDIO_SAVED_DESIGNS_KEY) || '[]');
+    } catch (_) {}
+
+    if (!Array.isArray(list) || list.length === 0) {
+      savedListEl.innerHTML = `<span class="studio-empty-hint">${t('studioNoSavedDesigns')}</span>`;
+      return;
+    }
+
+    savedListEl.innerHTML = list.map(entry => `
+      <div class="studio-saved-card" data-save-id="${entry.id}">
+        <div class="studio-saved-meta">
+          <strong>${entry.name}</strong>
+          <span>${entry.summary}</span>
+        </div>
+        <div class="studio-saved-actions">
+          <button type="button" class="studio-mini-btn" data-save-load="1">${isEn ? 'Load' : 'Yükle'}</button>
+          <button type="button" class="studio-mini-btn studio-mini-btn--danger" data-save-del="1">×</button>
+        </div>
+      </div>
+    `).join('');
   }
 
   function renderCatalogFilters() {
@@ -320,28 +511,38 @@ export function initRoomStudio() {
     const isEn = getLanguage() === 'en';
     const { partitions } = getRoomPartitions(state.roomType, state.dimensions);
     const colliding = checkCollision(selected, state.items, selected.instanceId, 0.04, partitions);
-    const scale = selected.scale || 1.0;
+    const size = getEffectiveItemSize(cat, selected);
+    const wCm = Math.round(size.baseWidth * 100);
+    const dCm = Math.round(size.baseDepth * 100);
     const clearances = getWallClearancesCm(selected, state.dimensions);
 
     inspectorEl.hidden = false;
     if (inspectorTitleEl) inspectorTitleEl.textContent = isEn ? cat.nameEn : cat.nameTr;
     if (inspectorSpecsEl) {
-      inspectorSpecsEl.textContent = `${Math.round(cat.width * scale * 100)} × ${Math.round(cat.depth * scale * 100)} cm • ${selected.rotationDeg || 0}°`;
+      inspectorSpecsEl.textContent = `${wCm} × ${dCm} cm • ${selected.rotationDeg || 0}°`;
     }
     if (inspectorClearanceEl) {
       inspectorClearanceEl.textContent = isEn
-        ? `Wall Clear: L ${clearances.left}cm · T ${clearances.north}cm`
-        : `Duvar Mesafesi: Sol ${clearances.left}cm · Üst ${clearances.north}cm`;
+        ? `Clear: L ${clearances.left}cm · T ${clearances.north}cm`
+        : `Mesafe: Sol ${clearances.left}cm · Üst ${clearances.north}cm`;
     }
     if (inspectorCollisionEl) {
       inspectorCollisionEl.hidden = !colliding;
     }
-    if (inspectorScaleInput) {
-      inspectorScaleInput.value = String(scale);
+    if (itemWidthInput) {
+      itemWidthInput.min = String(Math.max(40, Math.round(cat.width * 60)));
+      itemWidthInput.max = String(Math.min(500, Math.round(cat.width * 200)));
+      itemWidthInput.value = String(wCm);
     }
-    if (inspectorScaleVal) {
-      inspectorScaleVal.textContent = `${Math.round(scale * 100)}%`;
+    if (itemWidthVal) itemWidthVal.textContent = `${wCm} cm`;
+
+    if (itemDepthInput) {
+      itemDepthInput.min = String(Math.max(35, Math.round(cat.depth * 60)));
+      itemDepthInput.max = String(Math.min(400, Math.round(cat.depth * 200)));
+      itemDepthInput.value = String(dCm);
     }
+    if (itemDepthVal) itemDepthVal.textContent = `${dCm} cm`;
+
     if (lockBtn) {
       lockBtn.classList.toggle('active', Boolean(selected.locked));
       lockBtn.textContent = selected.locked ? t('studioUnlockBtn') : t('studioLockBtn');
@@ -361,19 +562,21 @@ export function initRoomStudio() {
 
   function renderPlacedSummary() {
     const isEn = getLanguage() === 'en';
-    const nolteCount = state.items.filter(i => getCatalogItemById(i.catalogId)?.brandLine === 'nolte').length;
-    const doryaCount = state.items.filter(i => getCatalogItemById(i.catalogId)?.brandLine === 'dorya').length;
+    const specs = computeProductionSpecs(state);
 
     if (itemCountBadgeEl) {
-      itemCountBadgeEl.textContent = isEn
-        ? `${state.items.length} Pieces`
-        : `${state.items.length} Parça`;
+      itemCountBadgeEl.textContent = isEn ? `${specs.totalItems} Pieces` : `${specs.totalItems} Parça`;
     }
     if (bomNolteEl) {
-      bomNolteEl.textContent = isEn ? `Nolte Systems: ${nolteCount}` : `Nolte Modül: ${nolteCount}`;
+      bomNolteEl.textContent = isEn
+        ? `Nolte: ${specs.nolteLinearMeters} lm (${specs.nolteCount})`
+        : `Nolte: ${specs.nolteLinearMeters} mtül (${specs.nolteCount})`;
     }
     if (bomDoryaEl) {
-      bomDoryaEl.textContent = isEn ? `Dorya Bespoke: ${doryaCount}` : `Dorya Mobilya: ${doryaCount}`;
+      bomDoryaEl.textContent = isEn ? `Dorya Bespoke: ${specs.doryaCount}` : `Dorya Mobilya: ${specs.doryaCount}`;
+    }
+    if (bomTimelineEl) {
+      bomTimelineEl.textContent = isEn ? `Est: ~${specs.estimatedWeeks} Wks` : `Termin: ~${specs.estimatedWeeks} Hafta`;
     }
 
     if (!placedListEl) return;
@@ -399,12 +602,15 @@ export function initRoomStudio() {
     renderRoomTabs();
     renderDimensionControls();
     renderThemesAndMaterials();
+    renderOpeningsList();
+    renderSavedDesigns();
     renderCatalogFilters();
     renderCatalogGrid();
+    renderCameraPresets();
     renderInspector();
     renderPlacedSummary();
     updateHistoryButtons();
-    syncViewport();
+    syncViews();
   }
 
   function addCatalogItem(catalogId, x = null, z = null) {
@@ -427,7 +633,7 @@ export function initRoomStudio() {
     persistState();
     renderInspector();
     renderPlacedSummary();
-    syncViewport();
+    syncViews();
 
     logger.telemetry('ROOM_3D_ITEM_ADDED', {
       roomType: state.roomType,
@@ -439,19 +645,21 @@ export function initRoomStudio() {
 
   function updateDimensions(partial) {
     state.dimensions = clampDimensions({ ...state.dimensions, ...partial });
+    state.openings = state.openings.map(o => clampOpeningToWall(o, state.dimensions));
     state.items = state.items.map(item => clampItemToRoom(item, state.dimensions));
     persistState();
     renderDimensionControls();
+    renderOpeningsList();
     renderInspector();
-    syncViewport();
+    syncViews();
   }
 
-  viewport = new Room3DViewport(viewportEl, {
+  const sharedCallbacks = {
     onSelect: (instanceId) => {
       state.selectedInstanceId = instanceId;
       renderInspector();
       renderPlacedSummary();
-      syncViewport();
+      syncViews();
     },
     onDragStart: () => {
       recordHistory();
@@ -462,7 +670,7 @@ export function initRoomStudio() {
         target.x = x;
         target.z = z;
         renderInspector();
-        syncViewport();
+        syncViews();
       }
     },
     onMoveCommit: (instanceId, x, z) => {
@@ -475,14 +683,44 @@ export function initRoomStudio() {
     onError: () => {
       viewportEl.innerHTML = `<div class="studio-webgl-fallback">${t('studioWebglFallback')}</div>`;
     }
-  });
+  };
 
+  viewport = new Room3DViewport(viewportEl, sharedCallbacks);
   const webglReady = viewport.init();
   if (webglReady) {
     viewport.setCameraPreset('orbit');
   }
+
+  if (blueprintCanvasEl) {
+    blueprint = new Room2DBlueprint(blueprintCanvasEl, sharedCallbacks);
+  }
+
+  applyViewModeLayout();
   renderAll();
 
+  // Sidebar Tab switching
+  if (sidebarTabsEl) {
+    sidebarTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.studio-side-tab');
+      if (!btn) return;
+      state.sidebarTab = btn.dataset.tab;
+      sidebarTabsEl.querySelectorAll('.studio-side-tab').forEach(b => b.classList.toggle('active', b === btn));
+      sidebarPanels.forEach(p => {
+        p.hidden = p.dataset.tabPanel !== state.sidebarTab;
+      });
+    });
+  }
+
+  // View Mode Switcher (3D / Split / 2D)
+  viewModeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.viewMode = btn.dataset.view;
+      applyViewModeLayout();
+      logger.telemetry('ROOM_3D_VIEW_MODE', { viewMode: state.viewMode });
+    });
+  });
+
+  // Room Type switching
   if (roomTabsEl) {
     roomTabsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.studio-room-tab');
@@ -493,7 +731,9 @@ export function initRoomStudio() {
       recordHistory();
       state.roomType = roomMeta.id;
       state.dimensions = { ...roomMeta.defaultDims };
+      state.openings = getDefaultOpeningsForRoom(roomMeta.id);
       state.autoVariant = 0;
+      state.activeCameraId = 'orbit';
       state.items = autoDesignRoom(state.roomType, state.dimensions, 0);
       state.selectedInstanceId = null;
       persistState();
@@ -507,9 +747,7 @@ export function initRoomStudio() {
   const bindDimInput = (inputEl, key) => {
     if (!inputEl) return;
     inputEl.addEventListener('change', () => recordHistory());
-    inputEl.addEventListener('input', () => {
-      updateDimensions({ [key]: Number(inputEl.value) });
-    });
+    inputEl.addEventListener('input', () => updateDimensions({ [key]: Number(inputEl.value) }));
   };
   bindDimInput(widthInput, 'width');
   bindDimInput(depthInput, 'depth');
@@ -525,32 +763,29 @@ export function initRoomStudio() {
       state.themeId = theme.id;
       state.floorId = theme.floorId;
       state.wallId = theme.wallId;
+      state.cabinetFinishId = theme.cabinetFinishId;
+      state.counterFinishId = theme.counterFinishId;
       persistState();
       renderThemesAndMaterials();
-      syncViewport();
+      syncViews();
       logger.telemetry('ROOM_3D_THEME_CHANGED', { themeId: state.themeId });
     });
   }
 
-  if (floorSelectEl) {
-    floorSelectEl.addEventListener('change', () => {
+  const bindSelectFinish = (el, key) => {
+    if (!el) return;
+    el.addEventListener('change', () => {
       recordHistory();
-      state.floorId = floorSelectEl.value;
+      state[key] = el.value;
       persistState();
-      syncViewport();
-      logger.telemetry('ROOM_3D_FINISH_CHANGED', { target: 'floor', floorId: state.floorId });
+      syncViews();
+      logger.telemetry('ROOM_3D_FINISH_CHANGED', { target: key, value: el.value });
     });
-  }
-
-  if (wallSelectEl) {
-    wallSelectEl.addEventListener('change', () => {
-      recordHistory();
-      state.wallId = wallSelectEl.value;
-      persistState();
-      syncViewport();
-      logger.telemetry('ROOM_3D_FINISH_CHANGED', { target: 'wall', wallId: state.wallId });
-    });
-  }
+  };
+  bindSelectFinish(floorSelectEl, 'floorId');
+  bindSelectFinish(wallSelectEl, 'wallId');
+  bindSelectFinish(cabinetSelectEl, 'cabinetFinishId');
+  bindSelectFinish(counterSelectEl, 'counterFinishId');
 
   if (lightingGroupEl) {
     lightingGroupEl.addEventListener('click', (e) => {
@@ -559,8 +794,119 @@ export function initRoomStudio() {
       state.lightingMood = btn.dataset.mood;
       persistState();
       renderThemesAndMaterials();
-      syncViewport();
+      syncViews();
       logger.telemetry('ROOM_3D_LIGHTING_CHANGED', { lightingMood: state.lightingMood });
+    });
+  }
+
+  // Wall Openings Controls
+  if (addOpeningBtn) {
+    addOpeningBtn.addEventListener('click', () => {
+      recordHistory();
+      const wall = openingWallSelect?.value || 'west';
+      const type = openingTypeSelect?.value || 'window';
+      const defaultW = type === 'door' ? 0.95 : (type === 'balcony' ? 2.2 : 1.6);
+      const op = clampOpeningToWall({ wall, type, offset: 0, width: defaultW }, state.dimensions);
+      state.openings.push(op);
+      persistState();
+      renderOpeningsList();
+      syncViews();
+      logger.telemetry('ROOM_3D_OPENING_ADDED', { wall, type });
+    });
+  }
+
+  if (openingsListEl) {
+    openingsListEl.addEventListener('click', (e) => {
+      const row = e.target.closest('.studio-opening-row');
+      if (!row) return;
+      const opId = row.dataset.opId;
+      const op = state.openings.find(o => o.id === opId);
+      if (!op) return;
+
+      if (e.target.closest('[data-op-remove]')) {
+        recordHistory();
+        state.openings = state.openings.filter(o => o.id !== opId);
+        persistState();
+        renderOpeningsList();
+        syncViews();
+        return;
+      }
+
+      const shiftBtn = e.target.closest('[data-op-shift]');
+      if (shiftBtn) {
+        recordHistory();
+        const delta = Number(shiftBtn.dataset.opShift) || 0;
+        const updated = clampOpeningToWall({ ...op, offset: op.offset + delta }, state.dimensions);
+        Object.assign(op, updated);
+        persistState();
+        renderOpeningsList();
+        syncViews();
+      }
+    });
+  }
+
+  // Save / Load Named Designs & Share Link
+  if (saveDesignBtn) {
+    saveDesignBtn.addEventListener('click', () => {
+      const isEn = getLanguage() === 'en';
+      const rawName = (saveNameInput?.value || '').trim();
+      const roomMeta = ROOM_TYPES.find(r => r.id === state.roomType) || ROOM_TYPES[0];
+      const name = rawName || `${isEn ? roomMeta.nameEn : roomMeta.nameTr} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+      const specs = computeProductionSpecs(state);
+      const summary = `${state.dimensions.width}×${state.dimensions.depth}m • ${specs.areaM2}m² • ${specs.totalItems} ${isEn ? 'pcs' : 'parça'}`;
+
+      try {
+        const list = JSON.parse(window.localStorage?.getItem(STUDIO_SAVED_DESIGNS_KEY) || '[]');
+        list.unshift({
+          id: `save_${Date.now().toString(36)}`,
+          name,
+          summary,
+          snapshot: getSnapshot()
+        });
+        window.localStorage?.setItem(STUDIO_SAVED_DESIGNS_KEY, JSON.stringify(list.slice(0, 12)));
+        if (saveNameInput) saveNameInput.value = '';
+        renderSavedDesigns();
+        logger.telemetry('ROOM_3D_DESIGN_SAVED', { name });
+      } catch (_) {}
+    });
+  }
+
+  if (savedListEl) {
+    savedListEl.addEventListener('click', (e) => {
+      const card = e.target.closest('.studio-saved-card');
+      if (!card) return;
+      const saveId = card.dataset.saveId;
+      try {
+        const list = JSON.parse(window.localStorage?.getItem(STUDIO_SAVED_DESIGNS_KEY) || '[]');
+        if (e.target.closest('[data-save-del]')) {
+          const next = list.filter(item => item.id !== saveId);
+          window.localStorage?.setItem(STUDIO_SAVED_DESIGNS_KEY, JSON.stringify(next));
+          renderSavedDesigns();
+        } else if (e.target.closest('[data-save-load]')) {
+          const found = list.find(item => item.id === saveId);
+          if (found?.snapshot) {
+            recordHistory();
+            applySnapshot(found.snapshot);
+          }
+        }
+      } catch (_) {}
+    });
+  }
+
+  if (copyShareBtn) {
+    copyShareBtn.addEventListener('click', async () => {
+      const token = encodeDesignToToken(state);
+      if (!token) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?design=${token}#tasarim-studyosu`;
+      try {
+        await navigator.clipboard?.writeText(shareUrl);
+        const orig = copyShareBtn.textContent;
+        copyShareBtn.textContent = t('studioShareCopied');
+        setTimeout(() => { copyShareBtn.textContent = orig; }, 2200);
+        logger.telemetry('ROOM_3D_SHARE_LINK_COPIED', { roomType: state.roomType });
+      } catch (_) {
+        window.prompt('Share URL:', shareUrl);
+      }
     });
   }
 
@@ -598,7 +944,7 @@ export function initRoomStudio() {
       persistState();
       renderInspector();
       renderPlacedSummary();
-      syncViewport();
+      syncViews();
 
       logger.telemetry('ROOM_3D_AUTO_DESIGN', {
         roomType: state.roomType,
@@ -618,7 +964,7 @@ export function initRoomStudio() {
       persistState();
       renderInspector();
       renderPlacedSummary();
-      syncViewport();
+      syncViews();
     });
   }
 
@@ -645,7 +991,7 @@ export function initRoomStudio() {
     gridSnapBtn.addEventListener('click', () => {
       state.gridSnap = !state.gridSnap;
       gridSnapBtn.classList.toggle('active', state.gridSnap);
-      syncViewport();
+      syncViews();
     });
   }
 
@@ -653,7 +999,7 @@ export function initRoomStudio() {
     dimensionsBtn.addEventListener('click', () => {
       state.showDimensions = !state.showDimensions;
       dimensionsBtn.classList.toggle('active', state.showDimensions);
-      syncViewport();
+      syncViews();
     });
   }
 
@@ -661,7 +1007,7 @@ export function initRoomStudio() {
     autoTourBtn.addEventListener('click', () => {
       state.autoTour = !state.autoTour;
       autoTourBtn.classList.toggle('active', state.autoTour);
-      syncViewport();
+      syncViews();
     });
   }
 
@@ -678,7 +1024,12 @@ export function initRoomStudio() {
   if (snapshotBtn) {
     snapshotBtn.addEventListener('click', () => {
       if (!viewport || !webglReady) return;
-      const url = viewport.captureSnapshotDataUrl();
+      const summary = buildRoomDesignSummary(state, getLanguage());
+      const url = viewport.captureProRender({
+        roomName: summary.roomName,
+        dimensionsText: `${state.dimensions.width}m × ${state.dimensions.depth}m × ${state.dimensions.height}m`,
+        areaM2: summary.areaM2
+      });
       if (!url) return;
       const a = document.createElement('a');
       a.href = url;
@@ -688,16 +1039,23 @@ export function initRoomStudio() {
     });
   }
 
-  cameraBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      cameraBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const mode = btn.dataset.cam;
-      if (viewport && webglReady) {
-        viewport.setCameraPreset(mode);
+  if (camPresetRowEl) {
+    camPresetRowEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.studio-cam-btn');
+      if (!btn || !viewport || !webglReady) return;
+      const camId = btn.dataset.camId;
+      const kind = btn.dataset.camKind;
+      state.activeCameraId = camId;
+      renderCameraPresets();
+
+      if (kind === 'zone') {
+        const zone = getRoomCameraZones(state.roomType, state.dimensions).find(z => z.id === camId);
+        if (zone) viewport.setCameraTarget(zone.pos, zone.target, 'inside');
+      } else {
+        viewport.setCameraPreset(camId);
       }
     });
-  });
+  }
 
   function rotateSelectedBy(deltaDeg) {
     const item = state.items.find(i => i.instanceId === state.selectedInstanceId);
@@ -712,7 +1070,7 @@ export function initRoomStudio() {
     item.z = rotated.z;
     persistState();
     renderInspector();
-    syncViewport();
+    syncViews();
   }
 
   function deleteSelected() {
@@ -723,7 +1081,7 @@ export function initRoomStudio() {
     persistState();
     renderInspector();
     renderPlacedSummary();
-    syncViewport();
+    syncViews();
   }
 
   if (rotateNegBtn) rotateNegBtn.addEventListener('click', () => rotateSelectedBy(-15));
@@ -739,7 +1097,7 @@ export function initRoomStudio() {
       persistState();
       renderInspector();
       renderPlacedSummary();
-      syncViewport();
+      syncViews();
     });
   }
 
@@ -751,21 +1109,25 @@ export function initRoomStudio() {
     });
   }
 
-  if (inspectorScaleInput) {
-    inspectorScaleInput.addEventListener('change', () => recordHistory());
-    inspectorScaleInput.addEventListener('input', () => {
+  const bindCustomSizeInput = (el, prop) => {
+    if (!el) return;
+    el.addEventListener('change', () => recordHistory());
+    el.addEventListener('input', () => {
       const item = state.items.find(i => i.instanceId === state.selectedInstanceId);
       if (!item || item.locked) return;
-      const nextScale = Number(inspectorScaleInput.value) || 1.0;
-      const updated = clampItemToRoom({ ...item, scale: nextScale }, state.dimensions);
-      item.scale = updated.scale;
+      const meters = roundToPrecision((Number(el.value) || 100) / 100, 2);
+      const updated = clampItemToRoom({ ...item, [prop]: meters }, state.dimensions);
+      item[prop] = updated[prop];
       item.x = updated.x;
       item.z = updated.z;
       persistState();
       renderInspector();
-      syncViewport();
+      renderPlacedSummary();
+      syncViews();
     });
-  }
+  };
+  bindCustomSizeInput(itemWidthInput, 'customWidth');
+  bindCustomSizeInput(itemDepthInput, 'customDepth');
 
   if (inspectorFinishesEl) {
     inspectorFinishesEl.addEventListener('click', (e) => {
@@ -777,7 +1139,7 @@ export function initRoomStudio() {
       item.finishId = dot.dataset.finish;
       persistState();
       renderInspector();
-      syncViewport();
+      syncViews();
       logger.telemetry('ROOM_3D_ITEM_CUSTOMIZED', { catalogId: item.catalogId, finishId: item.finishId });
     });
   }
@@ -789,7 +1151,7 @@ export function initRoomStudio() {
       state.selectedInstanceId = chip.dataset.instanceId;
       renderInspector();
       renderPlacedSummary();
-      syncViewport();
+      syncViews();
     });
   }
 
@@ -822,7 +1184,12 @@ export function initRoomStudio() {
     sendWhatsAppBtn.addEventListener('click', () => {
       const lang = getLanguage();
       const summary = buildRoomDesignSummary(state, lang);
-      const url = buildRoomDesignWhatsAppUrl(summary, lang);
+      const token = encodeDesignToToken(state);
+      const shareUrl = token ? `${window.location.origin}${window.location.pathname}?design=${token}#tasarim-studyosu` : '';
+      const enriched = shareUrl
+        ? { ...summary, summaryText: `${summary.summaryText}\n\n3D Link: ${shareUrl}` }
+        : summary;
+      const url = buildRoomDesignWhatsAppUrl(enriched, lang);
       logger.telemetry('ROOM_3D_WHATSAPP_SENT', {
         roomType: state.roomType,
         areaM2: summary.areaM2,
@@ -863,5 +1230,5 @@ export function initRoomStudio() {
     renderAll();
   });
 
-  return { state, viewport, history };
+  return { state, viewport, blueprint, history };
 }

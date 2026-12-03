@@ -2114,7 +2114,12 @@ button, input, select, textarea {
 
 /* 3D Room & Kitchen Design Studio */
 .studio-section {
+  padding: 64px 0;
   background: radial-gradient(circle at 50% 0%, rgba(197, 168, 128, 0.06), transparent 60%), var(--bg-canvas);
+}
+
+.studio-section .section-header {
+  margin-bottom: 28px;
 }
 
 .studio-shell {
@@ -2875,18 +2880,292 @@ button, input, select, textarea {
   border: 1px solid var(--border-gold);
 }
 
-@media (max-width: 1100px) {
-  .studio-controls-bar,
-  .studio-pro-finishes-bar {
+/* v2.0.0 CAD Split Stage & Tabbed Sidebar */
+.studio-view-switcher {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 3px;
+}
+
+.studio-view-btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.studio-view-btn.active {
+  background: var(--gold-primary);
+  color: #090a0d;
+  font-weight: 700;
+}
+
+.studio-sidebar-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border-hairline);
+  background: rgba(9, 10, 13, 0.45);
+}
+
+.studio-side-tab {
+  min-height: 46px;
+  padding: 8px 6px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.studio-side-tab:hover {
+  color: var(--text-pure);
+}
+
+.studio-side-tab.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-primary);
+  background: rgba(197, 168, 128, 0.08);
+}
+
+.studio-sidebar-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.studio-sidebar-pane[hidden] {
+  display: none;
+}
+
+.studio-structure-pane,
+.studio-projects-pane {
+  padding: 16px;
+  gap: 16px;
+}
+
+.studio-pane-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.studio-pane-block:last-child {
+  border-bottom: none;
+}
+
+.studio-pane-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.studio-pane-block input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold-primary);
+  cursor: pointer;
+}
+
+.studio-area-pill--inline {
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 8px 14px;
+}
+
+.studio-selects-stack {
+  gap: 10px;
+}
+
+.studio-opening-creator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.studio-opening-creator .studio-insp-btn {
+  grid-column: 1 / -1;
+}
+
+.studio-openings-list,
+.studio-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio-opening-row,
+.studio-saved-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+}
+
+.studio-opening-meta,
+.studio-saved-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.studio-opening-meta strong,
+.studio-saved-meta strong {
+  font-size: 0.8rem;
+  color: var(--text-pure);
+}
+
+.studio-opening-meta span,
+.studio-saved-meta span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.studio-opening-actions,
+.studio-saved-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.studio-mini-btn {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-gold);
+  background: rgba(197, 168, 128, 0.1);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-mini-btn--danger {
+  border-color: rgba(224, 93, 93, 0.45);
+  background: rgba(224, 93, 93, 0.12);
+  color: #f49b9b;
+}
+
+.studio-save-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio-text-input {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+  color: var(--text-pure);
+  font-size: 0.84rem;
+}
+
+.studio-text-input:focus {
+  border-color: var(--gold-primary);
+  outline: none;
+}
+
+.studio-save-btn,
+.studio-share-btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+.studio-stage-grid {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  min-height: 480px;
+}
+
+.studio-stage-grid[data-view-mode="3d"],
+.studio-stage-grid[data-view-mode="2d"] {
+  grid-template-columns: 1fr;
+}
+
+.studio-2d-pane,
+.studio-3d-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+}
+
+.studio-2d-pane[hidden],
+.studio-3d-pane[hidden] {
+  display: none;
+}
+
+.studio-2d-pane {
+  border-right: 1px solid var(--border-hairline);
+  background: #0c0f15;
+}
+
+.studio-pane-label {
+  padding: 7px 12px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--gold-primary);
+  background: rgba(17, 19, 23, 0.9);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.studio-2d-host {
+  flex: 1 1 auto;
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  touch-action: none;
+}
+
+.studio-2d-host canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+@media (max-width: 1200px) {
+  .studio-stage-grid[data-view-mode="split"] {
     grid-template-columns: 1fr;
   }
 
+  .studio-2d-pane {
+    min-height: 360px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .studio-2d-host {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 1100px) {
   .studio-workspace {
     grid-template-columns: 1fr;
   }
 
   .studio-catalog-panel {
-    max-height: 290px;
+    max-height: 360px;
     border-right: none;
     border-bottom: 1px solid var(--border-hairline);
   }
@@ -2898,12 +3177,8 @@ button, input, select, textarea {
 }
 
 @media (max-width: 680px) {
-  .studio-dims-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .studio-canvas-host {
-    min-height: 380px;
+    min-height: 360px;
   }
 }
 
