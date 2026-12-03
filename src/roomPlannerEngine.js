@@ -22,7 +22,12 @@ export const ROOM_TYPES = [
     nameEn: 'Villa Floor Suite (Multi-Room)',
     descTr: 'Nolte mutfak kanadı, yemek bölümü, salon ve ebeveyn yatak süiti bir arada.',
     descEn: 'Full villa floor with Nolte kitchen wing, dining bay, lounge, and master suite.',
-    defaultDims: { width: 11.4, depth: 7.6, height: 3.1 }
+    defaultDims: { width: 11.4, depth: 7.6, height: 3.1 },
+    defaultOpenings: [
+      { id: 'op-villa-win', wall: 'west', type: 'window', offset: 0.0, width: 2.4 },
+      { id: 'op-villa-balc', wall: 'south', type: 'balcony', offset: 0.1, width: 2.6 },
+      { id: 'op-villa-door', wall: 'east', type: 'door', offset: 1.4, width: 1.0 }
+    ]
   },
   {
     id: 'residence-1plus1',
@@ -31,7 +36,12 @@ export const ROOM_TYPES = [
     nameEn: '1+1 Luxury Residence',
     descTr: 'Açık Nolte mutfaklı salon ile ayrı yatak & giyinme odası planı.',
     descEn: 'Open-plan Nolte kitchen & lounge paired with a partitioned master bedroom.',
-    defaultDims: { width: 8.8, depth: 5.8, height: 2.9 }
+    defaultDims: { width: 8.8, depth: 5.8, height: 2.9 },
+    defaultOpenings: [
+      { id: 'op-res-win', wall: 'west', type: 'window', offset: 0.0, width: 2.2 },
+      { id: 'op-res-balc', wall: 'south', type: 'balcony', offset: -1.6, width: 2.2 },
+      { id: 'op-res-door', wall: 'south', type: 'door', offset: 2.8, width: 0.95 }
+    ]
   },
   {
     id: 'open-plan',
@@ -40,7 +50,11 @@ export const ROOM_TYPES = [
     nameEn: 'Open-Plan (Kitchen + Living)',
     descTr: 'Nolte ada mutfak ve Dorya özel üretim salon mobilyaları tek mekanda.',
     descEn: 'German Nolte island kitchen combined with Dorya bespoke lounge furniture.',
-    defaultDims: { width: 8.2, depth: 5.4, height: 3.0 }
+    defaultDims: { width: 8.2, depth: 5.4, height: 3.0 },
+    defaultOpenings: [
+      { id: 'op-open-win', wall: 'west', type: 'window', offset: 0.0, width: 2.2 },
+      { id: 'op-open-balc', wall: 'south', type: 'balcony', offset: 1.4, width: 2.4 }
+    ]
   },
   {
     id: 'kitchen',
@@ -49,7 +63,11 @@ export const ROOM_TYPES = [
     nameEn: 'Nolte Kitchen Studio',
     descTr: 'Alman Nolte Küchen modülleri, ada tezgah ve yemek alanı kurgusu.',
     descEn: 'German Nolte Küchen modules, island counter, and dining setup.',
-    defaultDims: { width: 4.8, depth: 4.2, height: 2.8 }
+    defaultDims: { width: 5.0, depth: 4.4, height: 2.9 },
+    defaultOpenings: [
+      { id: 'op-kit-win', wall: 'west', type: 'window', offset: 0.0, width: 1.8 },
+      { id: 'op-kit-door', wall: 'east', type: 'door', offset: 1.1, width: 0.95 }
+    ]
   },
   {
     id: 'living',
@@ -58,7 +76,11 @@ export const ROOM_TYPES = [
     nameEn: 'Living & Lounge Space',
     descTr: 'Dorya özel üretim koltuklar, TV duvar ünitesi ve mermer sehpalar.',
     descEn: 'Dorya bespoke sofas, TV wall unit, and natural marble coffee tables.',
-    defaultDims: { width: 5.8, depth: 4.6, height: 2.9 }
+    defaultDims: { width: 5.8, depth: 4.6, height: 2.9 },
+    defaultOpenings: [
+      { id: 'op-liv-balc', wall: 'west', type: 'balcony', offset: 0.0, width: 2.4 },
+      { id: 'op-liv-door', wall: 'east', type: 'door', offset: 1.2, width: 0.95 }
+    ]
   },
   {
     id: 'bedroom',
@@ -67,16 +89,20 @@ export const ROOM_TYPES = [
     nameEn: 'Bedroom & Dressing Suite',
     descTr: 'Özel tasarım karyola ve Nolte Möbel cam kapaklı gardırop sistemleri.',
     descEn: 'Bespoke bed frame with Nolte Möbel illuminated glass wardrobe systems.',
-    defaultDims: { width: 4.8, depth: 4.2, height: 2.8 }
+    defaultDims: { width: 4.8, depth: 4.2, height: 2.8 },
+    defaultOpenings: [
+      { id: 'op-bed-win', wall: 'west', type: 'window', offset: -0.3, width: 1.8 },
+      { id: 'op-bed-door', wall: 'east', type: 'door', offset: 1.1, width: 0.95 }
+    ]
   }
 ];
 
 export const FLOOR_MATERIALS = [
-  { id: 'herringbone-walnut', nameTr: 'Balıksırtı Koyu Ceviz', nameEn: 'Herringbone Walnut', primary: '#473222', secondary: '#342317', pattern: 'herringbone', roughness: 0.45 },
-  { id: 'herringbone-oak', nameTr: 'Balıksırtı Doğal Meşe', nameEn: 'Herringbone Warm Oak', primary: '#a2825a', secondary: '#8b6d48', pattern: 'herringbone', roughness: 0.52 },
-  { id: 'calacatta-marble', nameTr: 'Calacatta Gold Mermer', nameEn: 'Calacatta Gold Marble', primary: '#ece7de', secondary: '#c5a880', pattern: 'marble', roughness: 0.18 },
-  { id: 'nero-marquina', nameTr: 'Nero Marquina Mermer', nameEn: 'Nero Marquina Marble', primary: '#1b1d22', secondary: '#c5a880', pattern: 'marble', roughness: 0.2 },
-  { id: 'travertine-stone', nameTr: 'Doğal Traverten Taş', nameEn: 'Natural Travertine', primary: '#c8bca9', secondary: '#b3a590', pattern: 'tile', roughness: 0.62 }
+  { id: 'herringbone-walnut', nameTr: 'Balıksırtı Koyu Ceviz', nameEn: 'Herringbone Walnut', primary: '#4a3423', secondary: '#342317', pattern: 'herringbone', roughness: 0.42 },
+  { id: 'herringbone-oak', nameTr: 'Balıksırtı Doğal Meşe', nameEn: 'Herringbone Warm Oak', primary: '#a8875e', secondary: '#8c6d48', pattern: 'herringbone', roughness: 0.48 },
+  { id: 'calacatta-marble', nameTr: 'Calacatta Gold Mermer', nameEn: 'Calacatta Gold Marble', primary: '#ece7de', secondary: '#c5a880', pattern: 'marble', roughness: 0.14 },
+  { id: 'nero-marquina', nameTr: 'Nero Marquina Mermer', nameEn: 'Nero Marquina Marble', primary: '#181a1f', secondary: '#c5a880', pattern: 'marble', roughness: 0.16 },
+  { id: 'travertine-stone', nameTr: 'Doğal Traverten Taş', nameEn: 'Natural Travertine', primary: '#c8bca9', secondary: '#b3a590', pattern: 'tile', roughness: 0.58 }
 ];
 
 export const WALL_MATERIALS = [
@@ -84,6 +110,22 @@ export const WALL_MATERIALS = [
   { id: 'warm-alabaster', nameTr: 'Sıcak Alabaster', nameEn: 'Warm Alabaster', color: '#e6e0d5', trimColor: '#8c7352' },
   { id: 'greige-stone', nameTr: 'Kaşmir Taş Gri', nameEn: 'Cashmere Greige', color: '#8f897f', trimColor: '#c5a880' },
   { id: 'espresso-charcoal', nameTr: 'Nolte Antrasit Mat', nameEn: 'Nolte Matte Anthracite', color: '#2b2f38', trimColor: '#dfcaa7' }
+];
+
+export const CABINET_FINISHES = [
+  { id: 'nolte-anthracite', nameTr: 'Nolte Mat Antrasit', nameEn: 'Nolte Matte Anthracite', hex: '#23262e' },
+  { id: 'nolte-cashmere', nameTr: 'Nolte İpek Kaşmir', nameEn: 'Nolte Silk Cashmere', hex: '#d3cabd' },
+  { id: 'nolte-walnut', nameTr: 'Nolte Doğal Ceviz', nameEn: 'Nolte Natural Walnut', hex: '#5c3d28' },
+  { id: 'nolte-oak', nameTr: 'Nolte İskandinav Meşe', nameEn: 'Nolte Nordic Oak', hex: '#9e7d56' },
+  { id: 'nolte-sage', nameTr: 'Nolte Adaçayı Mat', nameEn: 'Nolte Matte Sage', hex: '#576453' },
+  { id: 'nolte-obsidian', nameTr: 'Nolte Siyah Lake', nameEn: 'Nolte Obsidian Lacquer', hex: '#14161b' }
+];
+
+export const COUNTER_FINISHES = [
+  { id: 'calacatta-gold', nameTr: 'Calacatta Gold Kuvars', nameEn: 'Calacatta Gold Quartz', hex: '#f2eee6', vein: '#c5a880' },
+  { id: 'nero-marquina', nameTr: 'Nero Marquina Mermer', nameEn: 'Nero Marquina Marble', hex: '#1a1c22', vein: '#c5a880' },
+  { id: 'taj-mahal', nameTr: 'Taj Mahal Kuvarsit', nameEn: 'Taj Mahal Quartzite', hex: '#dfd5c5', vein: '#9c8669' },
+  { id: 'concrete-grey', nameTr: 'Brüt Beton Gri', nameEn: 'Architectural Concrete', hex: '#76777a', vein: '#4a4b4f' }
 ];
 
 export const ITEM_FINISH_PALETTE = [
@@ -109,7 +151,9 @@ export const ROOM_THEMES = [
     nameEn: 'Dark Walnut & Nero',
     floorId: 'herringbone-walnut',
     wallId: 'obsidian-plaster',
-    floorColor: '#473222',
+    cabinetFinishId: 'nolte-anthracite',
+    counterFinishId: 'nero-marquina',
+    floorColor: '#4a3423',
     floorSecondary: '#342317',
     wallColor: '#1f2229',
     trimColor: '#c5a880',
@@ -124,12 +168,14 @@ export const ROOM_THEMES = [
     nameEn: 'Warm Oak & Calacatta',
     floorId: 'herringbone-oak',
     wallId: 'warm-alabaster',
-    floorColor: '#a2825a',
-    floorSecondary: '#8b6d48',
+    cabinetFinishId: 'nolte-cashmere',
+    counterFinishId: 'calacatta-gold',
+    floorColor: '#a8875e',
+    floorSecondary: '#8c6d48',
     wallColor: '#e6e0d5',
     trimColor: '#8c7352',
-    cabinetPrimary: '#d8d2c6',
-    counterColor: '#f4f1ea',
+    cabinetPrimary: '#d3cabd',
+    counterColor: '#f2eee6',
     fabricPrimary: '#635c54',
     woodPrimary: '#8a6946'
   },
@@ -139,12 +185,14 @@ export const ROOM_THEMES = [
     nameEn: 'Nolte Anthracite & Bronze',
     floorId: 'travertine-stone',
     wallId: 'espresso-charcoal',
+    cabinetFinishId: 'nolte-obsidian',
+    counterFinishId: 'taj-mahal',
     floorColor: '#c8bca9',
     floorSecondary: '#b3a590',
     wallColor: '#2b2f38',
     trimColor: '#c5a880',
-    cabinetPrimary: '#1d2026',
-    counterColor: '#e4dfd6',
+    cabinetPrimary: '#14161b',
+    counterColor: '#dfd5c5',
     fabricPrimary: '#857766',
     woodPrimary: '#4d3a2c'
   },
@@ -154,12 +202,14 @@ export const ROOM_THEMES = [
     nameEn: 'Calacatta & Cashmere',
     floorId: 'calacatta-marble',
     wallId: 'greige-stone',
+    cabinetFinishId: 'nolte-sage',
+    counterFinishId: 'calacatta-gold',
     floorColor: '#ece7de',
     floorSecondary: '#c5a880',
     wallColor: '#8f897f',
     trimColor: '#c5a880',
-    cabinetPrimary: '#cfc6b8',
-    counterColor: '#f7f4ee',
+    cabinetPrimary: '#576453',
+    counterColor: '#f2eee6',
     fabricPrimary: '#3f3b36',
     woodPrimary: '#6e523a'
   }
@@ -381,8 +431,8 @@ export const FURNITURE_CATALOG = [
     modelType: 'dining-table-6',
     nameTr: '6 Kişilik Mermer Yemek Masası',
     nameEn: '6-Seater Marble Dining Set',
-    specTr: '200 × 125 cm • 6 Tasarım Sandalye Dahil',
-    specEn: '200 × 125 cm • Includes 6 Designer Chairs',
+    specTr: '200 × 125 cm • 6 Tasarım Sandalye + Sarkıt',
+    specEn: '200 × 125 cm • 6 Chairs + Brass Pendant',
     width: 2.0,
     depth: 1.25,
     height: 0.78,
@@ -461,8 +511,8 @@ export const FURNITURE_CATALOG = [
     modelType: 'office-desk',
     nameTr: 'Özel Tasarım Çalışma Masası',
     nameEn: 'Executive Home Office Desk',
-    specTr: '150 × 70 cm • Deri Sümen & Yönetici Koltuğu',
-    specEn: '150 × 70 cm • Leather Desk & Lounge Chair',
+    specTr: '150 × 85 cm • Deri Sümen & Yönetici Koltuğu',
+    specEn: '150 × 85 cm • Leather Desk & Lounge Chair',
     width: 1.5,
     depth: 0.85,
     height: 0.76,
@@ -563,23 +613,76 @@ export function normalizeAngle(deg = 0) {
 }
 
 /**
- * Computes axis-aligned bounding footprint for any rotation angle (0-359 deg) and optional scale factor.
+ * Resolves effective width & depth of a placed item (supporting exact customWidth/customDepth or scale).
  */
-export function getRotatedFootprint(catalogItem, rotationDeg = 0, scale = 1.0) {
+export function getEffectiveItemSize(catalogItem, placedItem = {}) {
+  const scale = Math.min(1.5, Math.max(0.6, Number(placedItem.scale) || 1.0));
+  const rawW = Number(placedItem.customWidth);
+  const rawD = Number(placedItem.customDepth);
+
+  const effW = Number.isFinite(rawW) && rawW > 0
+    ? Math.min(Math.max(0.35, rawW), Math.max(catalogItem.width * 2.2, 5.5))
+    : catalogItem.width * scale;
+  const effD = Number.isFinite(rawD) && rawD > 0
+    ? Math.min(Math.max(0.35, rawD), Math.max(catalogItem.depth * 2.2, 4.5))
+    : catalogItem.depth * scale;
+
+  return {
+    baseWidth: roundToPrecision(effW, 2),
+    baseDepth: roundToPrecision(effD, 2),
+    scale: roundToPrecision(scale, 2)
+  };
+}
+
+/**
+ * Computes axis-aligned bounding footprint for any rotation angle (0-359 deg) and custom dimensions/scale.
+ */
+export function getRotatedFootprint(catalogItem, rotationDeg = 0, scaleOrItem = 1.0) {
   const normalized = normalizeAngle(rotationDeg);
-  const s = Math.min(1.35, Math.max(0.75, Number(scale) || 1.0));
+  const placed = typeof scaleOrItem === 'object' && scaleOrItem !== null
+    ? scaleOrItem
+    : { scale: scaleOrItem };
+  const { baseWidth, baseDepth, scale } = getEffectiveItemSize(catalogItem, placed);
+
   const rad = (normalized * Math.PI) / 180;
   const cos = Math.abs(Math.cos(rad));
   const sin = Math.abs(Math.sin(rad));
 
-  const baseW = catalogItem.width * s;
-  const baseD = catalogItem.depth * s;
+  return {
+    width: roundToPrecision(baseWidth * cos + baseDepth * sin, 3),
+    depth: roundToPrecision(baseWidth * sin + baseDepth * cos, 3),
+    baseWidth,
+    baseDepth,
+    rotationDeg: normalized,
+    scale
+  };
+}
+
+export function getDefaultOpeningsForRoom(roomType) {
+  const meta = ROOM_TYPES.find(r => r.id === roomType);
+  return meta && Array.isArray(meta.defaultOpenings)
+    ? meta.defaultOpenings.map(o => ({ ...o }))
+    : [];
+}
+
+/**
+ * Clamps wall openings so they always stay within the corresponding exterior wall span.
+ */
+export function clampOpeningToWall(opening, roomDims) {
+  const dims = clampDimensions(roomDims);
+  const wall = ['north', 'south', 'east', 'west'].includes(opening.wall) ? opening.wall : 'west';
+  const type = ['window', 'balcony', 'door'].includes(opening.type) ? opening.type : 'window';
+  const wallLength = (wall === 'north' || wall === 'south') ? dims.width : dims.depth;
+  const width = roundToPrecision(Math.min(Math.max(0.75, Number(opening.width) || 1.6), Math.max(0.8, wallLength - 0.5)), 2);
+  const maxOffset = Math.max(0, wallLength / 2 - width / 2 - 0.2);
+  const offset = roundToPrecision(Math.max(-maxOffset, Math.min(maxOffset, Number(opening.offset) || 0)), 2);
 
   return {
-    width: roundToPrecision(baseW * cos + baseD * sin, 3),
-    depth: roundToPrecision(baseW * sin + baseD * cos, 3),
-    rotationDeg: normalized,
-    scale: roundToPrecision(s, 2)
+    id: opening.id || `op_${Date.now().toString(36)}_${Math.floor(Math.random() * 1000)}`,
+    wall,
+    type,
+    offset,
+    width
   };
 }
 
@@ -595,7 +698,6 @@ export function getRoomPartitions(roomType, roomDims) {
     const doorZ = roundToPrecision(d * 0.16);
     const doorWidth = 1.0;
     const segments = [];
-    // North segment above doorway
     const northLen = (doorZ - doorWidth / 2) - (-d / 2);
     if (northLen > 0.2) {
       segments.push({
@@ -607,7 +709,6 @@ export function getRoomPartitions(roomType, roomDims) {
         thickness: 0.12
       });
     }
-    // South segment below doorway
     const southLen = (d / 2) - (doorZ + doorWidth / 2);
     if (southLen > 0.2) {
       segments.push({
@@ -634,7 +735,6 @@ export function getRoomPartitions(roomType, roomDims) {
     const splitZ = roundToPrecision(-d * 0.05);
     const doorWidth = 1.1;
     const segments = [];
-    // Vertical partition dividing main open wing (left) from master suite & dressing (right)
     const northLen = (splitZ - doorWidth / 2) - (-d / 2);
     if (northLen > 0.2) {
       segments.push({
@@ -657,7 +757,6 @@ export function getRoomPartitions(roomType, roomDims) {
         thickness: 0.14
       });
     }
-    // Partial kitchen/lounge wing divider stub on North wall
     const stubX = roundToPrecision(-w * 0.1);
     const stubLen = roundToPrecision(Math.min(1.9, d * 0.28));
     segments.push({
@@ -684,6 +783,37 @@ export function getRoomPartitions(roomType, roomDims) {
 }
 
 /**
+ * Returns tailored eye-level camera presets per room type (including individual zones in multi-room homes).
+ */
+export function getRoomCameraZones(roomType, roomDims) {
+  const dims = clampDimensions(roomDims);
+  const { width: w, depth: d, height: h } = dims;
+  const eyeY = Math.min(1.62, h * 0.56);
+
+  if (roomType === 'villa-floor') {
+    const splitX = w * 0.16;
+    const stubX = -w * 0.1;
+    return [
+      { id: 'kitchen-view', labelTr: 'Mutfak İçi', labelEn: 'Inside Kitchen', pos: [stubX - 0.5, eyeY, d * 0.36], target: [(-w / 2 + stubX) / 2, 0.95, -d * 0.2] },
+      { id: 'salon-view', labelTr: 'Salon İçi', labelEn: 'Inside Salon', pos: [splitX - 0.5, eyeY, d * 0.36], target: [(stubX + splitX) / 2, 0.9, -d * 0.22] },
+      { id: 'master-view', labelTr: 'Yatak Odası', labelEn: 'Master Suite', pos: [splitX + 0.5, eyeY, d * 0.36], target: [(splitX + w / 2) / 2, 0.88, -d * 0.15] }
+    ];
+  }
+
+  if (roomType === 'residence-1plus1') {
+    const splitX = w * 0.14;
+    return [
+      { id: 'salon-view', labelTr: 'Mutfak & Salon', labelEn: 'Kitchen & Lounge', pos: [-w * 0.35, eyeY, d * 0.36], target: [(-w / 2 + splitX) / 2, 0.92, -d * 0.18] },
+      { id: 'master-view', labelTr: 'Yatak Odası', labelEn: 'Bedroom Suite', pos: [splitX + 0.45, eyeY, d * 0.36], target: [(splitX + w / 2) / 2, 0.88, -d * 0.15] }
+    ];
+  }
+
+  return [
+    { id: 'inside', labelTr: 'Oda İçi Bakış', labelEn: 'Inside Room', pos: [-w * 0.34, eyeY, d * 0.36], target: [w * 0.14, 0.95, -d * 0.18] }
+  ];
+}
+
+/**
  * Clamps a placed item's center position (x, z) so its footprint stays strictly inside room walls.
  */
 export function clampItemToRoom(item, roomDims) {
@@ -691,7 +821,7 @@ export function clampItemToRoom(item, roomDims) {
   const catalogItem = getCatalogItemById(item.catalogId);
   if (!catalogItem) return { ...item };
 
-  const footprint = getRotatedFootprint(catalogItem, item.rotationDeg || 0, item.scale || 1);
+  const footprint = getRotatedFootprint(catalogItem, item.rotationDeg || 0, item);
   const halfFootW = Math.min(footprint.width / 2, dims.width / 2);
   const halfFootD = Math.min(footprint.depth / 2, dims.depth / 2);
 
@@ -711,6 +841,58 @@ export function clampItemToRoom(item, roomDims) {
 }
 
 /**
+ * Smart laser alignment snap against other furniture centers/edges while dragging.
+ */
+export function computeSmartSnap(candidate, existingItems = [], roomDims, threshold = 0.14) {
+  const dims = clampDimensions(roomDims);
+  const cat = getCatalogItemById(candidate.catalogId);
+  if (!cat) return { x: candidate.x, z: candidate.z, guides: [] };
+
+  let bestX = candidate.x;
+  let bestZ = candidate.z;
+  let minDx = threshold;
+  let minDz = threshold;
+  const guides = [];
+
+  // Snap to room center axes
+  if (Math.abs(candidate.x) < minDx) {
+    minDx = Math.abs(candidate.x);
+    bestX = 0;
+  }
+  if (Math.abs(candidate.z) < minDz) {
+    minDz = Math.abs(candidate.z);
+    bestZ = 0;
+  }
+
+  for (const other of existingItems) {
+    if (other.instanceId === candidate.instanceId) continue;
+    const dx = Math.abs(candidate.x - other.x);
+    const dz = Math.abs(candidate.z - other.z);
+    if (dx < minDx) {
+      minDx = dx;
+      bestX = other.x;
+    }
+    if (dz < minDz) {
+      minDz = dz;
+      bestZ = other.z;
+    }
+  }
+
+  if (bestX !== candidate.x || Math.abs(bestX) < 0.01) {
+    guides.push({ x1: bestX, z1: -dims.depth / 2, x2: bestX, z2: dims.depth / 2 });
+  }
+  if (bestZ !== candidate.z || Math.abs(bestZ) < 0.01) {
+    guides.push({ x1: -dims.width / 2, z1: bestZ, x2: dims.width / 2, z2: bestZ });
+  }
+
+  return {
+    x: roundToPrecision(bestX),
+    z: roundToPrecision(bestZ),
+    guides
+  };
+}
+
+/**
  * Computes exact wall clearances in centimeters for CAD HUD readouts when an item is selected.
  */
 export function getWallClearancesCm(item, roomDims) {
@@ -718,7 +900,7 @@ export function getWallClearancesCm(item, roomDims) {
   const cat = getCatalogItemById(item.catalogId);
   if (!cat) return { left: 0, right: 0, north: 0, south: 0 };
 
-  const fp = getRotatedFootprint(cat, item.rotationDeg || 0, item.scale || 1);
+  const fp = getRotatedFootprint(cat, item.rotationDeg || 0, item);
   return {
     left: Math.max(0, Math.round(((item.x - fp.width / 2) - (-dims.width / 2)) * 100)),
     right: Math.max(0, Math.round(((dims.width / 2) - (item.x + fp.width / 2)) * 100)),
@@ -734,13 +916,12 @@ export function checkCollision(candidate, existingItems = [], excludeInstanceId 
   const candCat = getCatalogItemById(candidate.catalogId);
   if (!candCat || candCat.isFloorCover) return false;
 
-  const candFoot = getRotatedFootprint(candCat, candidate.rotationDeg || 0, candidate.scale || 1);
+  const candFoot = getRotatedFootprint(candCat, candidate.rotationDeg || 0, candidate);
   const candMinX = candidate.x - candFoot.width / 2 + margin;
   const candMaxX = candidate.x + candFoot.width / 2 - margin;
   const candMinZ = candidate.z - candFoot.depth / 2 + margin;
   const candMaxZ = candidate.z + candFoot.depth / 2 - margin;
 
-  // Partition wall collision
   if (Array.isArray(partitions) && partitions.length > 0) {
     const hitsPartition = partitions.some((part) => {
       const halfX = part.axis === 'z' ? (part.thickness || 0.12) / 2 : part.length / 2;
@@ -760,7 +941,7 @@ export function checkCollision(candidate, existingItems = [], excludeInstanceId 
     const otherCat = getCatalogItemById(other.catalogId);
     if (!otherCat || otherCat.isFloorCover) return false;
 
-    const otherFoot = getRotatedFootprint(otherCat, other.rotationDeg || 0, other.scale || 1);
+    const otherFoot = getRotatedFootprint(otherCat, other.rotationDeg || 0, other);
     const otherMinX = other.x - otherFoot.width / 2;
     const otherMaxX = other.x + otherFoot.width / 2;
     const otherMinZ = other.z - otherFoot.depth / 2;
@@ -786,7 +967,9 @@ export function createPlacedItem(catalogId, x = 0, z = 0, rotationDeg = 0, roomD
     x: roundToPrecision(x),
     z: roundToPrecision(z),
     rotationDeg: normalizeAngle(rotationDeg),
-    scale: Math.min(1.35, Math.max(0.75, Number(options.scale) || 1.0)),
+    scale: Math.min(1.5, Math.max(0.6, Number(options.scale) || 1.0)),
+    customWidth: Number.isFinite(Number(options.customWidth)) && Number(options.customWidth) > 0 ? roundToPrecision(Number(options.customWidth), 2) : null,
+    customDepth: Number.isFinite(Number(options.customDepth)) && Number(options.customDepth) > 0 ? roundToPrecision(Number(options.customDepth), 2) : null,
     finishId: options.finishId || 'default',
     locked: Boolean(options.locked)
   };
@@ -840,7 +1023,7 @@ export function findOpenSpot(catalogItem, roomDims, existingItems = [], partitio
 function tryAddIfFits(list, catalogId, x, z, rotationDeg, dims, partitions = [], options = {}) {
   const cat = getCatalogItemById(catalogId);
   if (!cat) return false;
-  const fp = getRotatedFootprint(cat, rotationDeg, options.scale || 1);
+  const fp = getRotatedFootprint(cat, rotationDeg, options);
   if (fp.width > dims.width - 0.08 || fp.depth > dims.depth - 0.08) {
     return false;
   }
@@ -871,14 +1054,12 @@ export function autoDesignRoom(roomType = 'living', roomDims = {}, variant = 0) 
     const salonCenter = roundToPrecision((stubX + splitX) / 2);
     const masterCenter = roundToPrecision((splitX + w / 2) / 2);
 
-    // 1. Kitchen Wing (Left)
     const lCat = getCatalogItemById('nolte-l-kitchen');
     tryAddIfFits(items, 'nolte-l-kitchen', -w / 2 + lCat.width / 2 + 0.06, -d / 2 + lCat.depth / 2 + 0.06, 0, dims, partitions);
     tryAddIfFits(items, 'nolte-island', kitchenCenter, 0.25, 0, dims, partitions);
     tryAddIfFits(items, w >= 10.5 ? 'dorya-dining-6' : 'dorya-dining-4', kitchenCenter, d / 2 - 1.0, 0, dims, partitions);
     tryAddIfFits(items, 'dorya-plant', -w / 2 + 0.42, d / 2 - 0.42, 0, dims, partitions);
 
-    // 2. Salon Wing (Center)
     const tvCat = getCatalogItemById('dorya-tv-unit');
     tryAddIfFits(items, 'dorya-tv-unit', salonCenter, -d / 2 + tvCat.depth / 2 + 0.06, 0, dims, partitions);
     const sofaZ = Math.min(d / 2 - 1.25, 0.95);
@@ -888,7 +1069,6 @@ export function autoDesignRoom(roomType = 'living', roomDims = {}, variant = 0) 
     tryAddIfFits(items, 'dorya-armchair', splitX - 0.72, -0.35, 270, dims, partitions);
     tryAddIfFits(items, 'dorya-floor-lamp', stubX + 0.45, d / 2 - 0.45, 0, dims, partitions);
 
-    // 3. Master Suite (Right)
     const bedCat = getCatalogItemById('dorya-king-bed');
     const bedZ = -d / 2 + bedCat.depth / 2 + 0.06;
     tryAddIfFits(items, 'dorya-king-bed', masterCenter, bedZ, 0, dims, partitions);
@@ -909,7 +1089,6 @@ export function autoDesignRoom(roomType = 'living', roomDims = {}, variant = 0) 
     const openCenter = roundToPrecision((-w / 2 + splitX) / 2);
     const bedCenter = roundToPrecision((splitX + w / 2) / 2);
 
-    // Open Kitchen + Lounge on left side
     const kCat = getCatalogItemById(openW >= 4.6 ? 'nolte-l-kitchen' : 'nolte-straight-kitchen');
     tryAddIfFits(items, kCat.id, -w / 2 + kCat.width / 2 + 0.06, -d / 2 + kCat.depth / 2 + 0.06, 0, dims, partitions);
     tryAddIfFits(items, 'dorya-dining-4', openCenter - 0.7, 0.15, 0, dims, partitions);
@@ -920,7 +1099,6 @@ export function autoDesignRoom(roomType = 'living', roomDims = {}, variant = 0) 
     tryAddIfFits(items, 'dorya-coffee-table', openCenter + 0.25, sofaZ - 1.15, 0, dims, partitions);
     tryAddIfFits(items, 'dorya-tv-unit', splitX - 0.32, 0.2, 270, dims, partitions);
 
-    // Master Bedroom on right side
     const bedCat = getCatalogItemById('dorya-king-bed');
     const bedZ = -d / 2 + bedCat.depth / 2 + 0.06;
     tryAddIfFits(items, 'dorya-king-bed', bedCenter, bedZ, 0, dims, partitions);
@@ -1056,7 +1234,6 @@ export function autoDesignRoom(roomType = 'living', roomDims = {}, variant = 0) 
     return items;
   }
 
-  // Default: 'living' (Salon & Oturma Alanı)
   const tvZ = -d / 2 + getCatalogItemById('dorya-tv-unit').depth / 2 + 0.05;
   tryAddIfFits(items, 'dorya-tv-unit', 0, tvZ, 0, dims);
 
@@ -1125,16 +1302,152 @@ export function createHistoryStack(maxDepth = 30) {
 }
 
 /**
+ * Computes Nolte cabinetry linear meters, Dorya bespoke furniture counts, and estimated production weeks.
+ */
+export function computeProductionSpecs(state = {}) {
+  const dims = clampDimensions(state.dimensions);
+  const areaM2 = roundToPrecision(dims.width * dims.depth, 1);
+  const items = Array.isArray(state.items) ? state.items : [];
+
+  let nolteLinearMeters = 0;
+  let nolteCount = 0;
+  let doryaCount = 0;
+
+  for (const placed of items) {
+    const cat = getCatalogItemById(placed.catalogId);
+    if (!cat) continue;
+    const size = getEffectiveItemSize(cat, placed);
+    if (cat.brandLine === 'nolte') {
+      nolteCount += 1;
+      if (cat.modelType === 'kitchen-l') {
+        nolteLinearMeters += size.baseWidth + Math.max(0, size.baseDepth - 0.65);
+      } else if (cat.modelType === 'kitchen-u') {
+        nolteLinearMeters += size.baseWidth + 2 * Math.max(0, size.baseDepth - 0.65);
+      } else {
+        nolteLinearMeters += size.baseWidth;
+      }
+    } else {
+      doryaCount += 1;
+    }
+  }
+
+  nolteLinearMeters = roundToPrecision(nolteLinearMeters, 1);
+  const estimatedWeeks = nolteCount > 0 && doryaCount > 4 ? 8 : (nolteCount > 0 ? 6 : 4);
+
+  return {
+    areaM2,
+    totalItems: items.length,
+    nolteCount,
+    doryaCount,
+    nolteLinearMeters,
+    estimatedWeeks
+  };
+}
+
+/**
+ * Encodes & decodes a compact 3D design payload into a URL-safe base64 string for instant link sharing.
+ */
+export function encodeDesignToToken(state = {}) {
+  try {
+    const payload = {
+      rt: state.roomType,
+      dm: [state.dimensions?.width, state.dimensions?.depth, state.dimensions?.height],
+      th: state.themeId,
+      fl: state.floorId,
+      wl: state.wallId,
+      cf: state.cabinetFinishId,
+      ct: state.counterFinishId,
+      lm: state.lightingMood,
+      op: (state.openings || []).map(o => [o.wall, o.type, o.offset, o.width]),
+      it: (state.items || []).map(i => [
+        i.catalogId,
+        i.x,
+        i.z,
+        i.rotationDeg || 0,
+        i.scale || 1,
+        i.finishId || 'default',
+        i.customWidth || 0,
+        i.customDepth || 0
+      ])
+    };
+    const json = JSON.stringify(payload);
+    const bytes = new TextEncoder().encode(json);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    const b64 = (typeof btoa === 'function' ? btoa(bin) : Buffer.from(bin, 'binary').toString('base64'));
+    return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch {
+    return '';
+  }
+}
+
+export function decodeDesignFromToken(token = '') {
+  try {
+    if (!token || typeof token !== 'string') return null;
+    const padded = token.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((token.length + 3) % 4);
+    const bin = typeof atob === 'function' ? atob(padded) : Buffer.from(padded, 'base64').toString('binary');
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const data = JSON.parse(new TextDecoder().decode(bytes));
+    if (!data || !ROOM_TYPES.some(r => r.id === data.rt)) return null;
+
+    const dims = clampDimensions({
+      width: data.dm?.[0],
+      depth: data.dm?.[1],
+      height: data.dm?.[2]
+    });
+
+    const items = Array.isArray(data.it)
+      ? data.it
+          .filter(row => Array.isArray(row) && getCatalogItemById(row[0]))
+          .map(row => createPlacedItem(row[0], row[1], row[2], row[3], dims, {
+            scale: row[4],
+            finishId: row[5],
+            customWidth: row[6] > 0 ? row[6] : null,
+            customDepth: row[7] > 0 ? row[7] : null
+          }))
+      : [];
+
+    const openings = Array.isArray(data.op)
+      ? data.op.map((row, idx) => clampOpeningToWall({
+          id: `shared-op-${idx}`,
+          wall: row[0],
+          type: row[1],
+          offset: row[2],
+          width: row[3]
+        }, dims))
+      : getDefaultOpeningsForRoom(data.rt);
+
+    return {
+      roomType: data.rt,
+      dimensions: dims,
+      themeId: ROOM_THEMES.some(t => t.id === data.th) ? data.th : ROOM_THEMES[0].id,
+      floorId: FLOOR_MATERIALS.some(f => f.id === data.fl) ? data.fl : ROOM_THEMES[0].floorId,
+      wallId: WALL_MATERIALS.some(w => w.id === data.wl) ? data.wl : ROOM_THEMES[0].wallId,
+      cabinetFinishId: CABINET_FINISHES.some(c => c.id === data.cf) ? data.cf : ROOM_THEMES[0].cabinetFinishId,
+      counterFinishId: COUNTER_FINISHES.some(c => c.id === data.ct) ? data.ct : ROOM_THEMES[0].counterFinishId,
+      lightingMood: LIGHTING_MOODS.some(m => m.id === data.lm) ? data.lm : 'daylight',
+      openings,
+      items
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Builds a structured summary of the 3D room configuration for WhatsApp consultation or Estimator handoff.
  */
 export function buildRoomDesignSummary(state = {}, lang = 'tr') {
   const isEn = lang === 'en';
   const dims = clampDimensions(state.dimensions);
-  const areaM2 = roundToPrecision(dims.width * dims.depth, 1);
+  const specs = computeProductionSpecs(state);
   const roomMeta = ROOM_TYPES.find(r => r.id === state.roomType) || ROOM_TYPES[0];
   const themeMeta = ROOM_THEMES.find(t => t.id === state.themeId) || ROOM_THEMES[0];
   const floorMeta = FLOOR_MATERIALS.find(f => f.id === state.floorId);
   const wallMeta = WALL_MATERIALS.find(w => w.id === state.wallId);
+  const cabMeta = CABINET_FINISHES.find(c => c.id === state.cabinetFinishId);
+  const counterMeta = COUNTER_FINISHES.find(c => c.id === state.counterFinishId);
   const moodMeta = LIGHTING_MOODS.find(m => m.id === state.lightingMood) || LIGHTING_MOODS[0];
   const items = Array.isArray(state.items) ? state.items : [];
 
@@ -1142,7 +1455,9 @@ export function buildRoomDesignSummary(state = {}, lang = 'tr') {
   for (const placed of items) {
     const cat = getCatalogItemById(placed.catalogId);
     if (!cat) continue;
-    const baseLabel = isEn ? cat.nameEn : cat.nameTr;
+    const size = getEffectiveItemSize(cat, placed);
+    const sizeNote = `${Math.round(size.baseWidth * 100)}×${Math.round(size.baseDepth * 100)}cm`;
+    const baseLabel = `${isEn ? cat.nameEn : cat.nameTr} (${sizeNote})`;
     const fin = ITEM_FINISH_PALETTE.find(f => f.id === placed.finishId && f.id !== 'default');
     const fullLabel = fin ? `${baseLabel} [${isEn ? fin.nameEn : fin.nameTr}]` : baseLabel;
     counts.set(fullLabel, (counts.get(fullLabel) || 0) + 1);
@@ -1156,35 +1471,43 @@ export function buildRoomDesignSummary(state = {}, lang = 'tr') {
   const themeName = isEn ? themeMeta.nameEn : themeMeta.nameTr;
   const floorName = floorMeta ? (isEn ? floorMeta.nameEn : floorMeta.nameTr) : themeName;
   const wallName = wallMeta ? (isEn ? wallMeta.nameEn : wallMeta.nameTr) : themeName;
+  const cabName = cabMeta ? (isEn ? cabMeta.nameEn : cabMeta.nameTr) : '';
+  const counterName = counterMeta ? (isEn ? counterMeta.nameEn : counterMeta.nameTr) : '';
   const moodName = isEn ? moodMeta.nameEn : moodMeta.nameTr;
 
   const summaryText = isEn
     ? [
         `3D Studio Plan: ${roomName}`,
-        `Dimensions: ${dims.width}m × ${dims.depth}m × ${dims.height}m (~${areaM2} m²)`,
-        `Materials: ${themeName} (Floor: ${floorName}, Wall: ${wallName})`,
+        `Dimensions: ${dims.width}m × ${dims.depth}m × ${dims.height}m (~${specs.areaM2} m²)`,
+        `Architecture: Floor: ${floorName} | Wall: ${wallName}`,
+        cabName ? `Nolte Spec: ${cabName} / ${counterName} (~${specs.nolteLinearMeters} lm)` : '',
         `Lighting Mood: ${moodName}`,
         itemLines.length > 0 ? `Selected Items (${items.length}):\n${itemLines.join('\n')}` : 'No items placed yet.'
-      ].join('\n')
+      ].filter(Boolean).join('\n')
     : [
         `3D Stüdyo Tasarımı: ${roomName}`,
-        `Oda Ölçüleri: ${dims.width}m × ${dims.depth}m × ${dims.height}m (~${areaM2} m²)`,
-        `Malzemeler: ${themeName} (Zemin: ${floorName}, Duvar: ${wallName})`,
+        `Oda Ölçüleri: ${dims.width}m × ${dims.depth}m × ${dims.height}m (~${specs.areaM2} m²)`,
+        `Mimari Kaplama: Zemin: ${floorName} | Duvar: ${wallName}`,
+        cabName ? `Nolte Seçimi: ${cabName} / ${counterName} (~${specs.nolteLinearMeters} mtül)` : '',
         `Aydınlatma: ${moodName}`,
         itemLines.length > 0 ? `Yerleştirilen Parçalar (${items.length} adet):\n${itemLines.join('\n')}` : 'Henüz parça eklenmedi.'
-      ].join('\n');
+      ].filter(Boolean).join('\n');
 
   return {
     roomName,
     themeName,
     floorName,
     wallName,
+    cabName,
+    counterName,
     moodName,
     dimensions: dims,
-    areaM2,
+    areaM2: specs.areaM2,
+    nolteLinearMeters: specs.nolteLinearMeters,
+    estimatedWeeks: specs.estimatedWeeks,
     itemCount: items.length,
-    nolteCount: items.filter(i => getCatalogItemById(i.catalogId)?.brandLine === 'nolte').length,
-    doryaCount: items.filter(i => getCatalogItemById(i.catalogId)?.brandLine === 'dorya').length,
+    nolteCount: specs.nolteCount,
+    doryaCount: specs.doryaCount,
     summaryText
   };
 }

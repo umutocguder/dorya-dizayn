@@ -11,12 +11,22 @@ import {
   ROOM_THEMES,
   FLOOR_MATERIALS,
   WALL_MATERIALS,
+  CABINET_FINISHES,
+  COUNTER_FINISHES,
   ITEM_FINISH_PALETTE,
   LIGHTING_MOODS,
   FURNITURE_CATALOG,
   clampDimensions,
+  clampOpeningToWall,
+  computeProductionSpecs,
+  computeSmartSnap,
+  decodeDesignFromToken,
+  encodeDesignToToken,
   getCatalogItemById,
+  getDefaultOpeningsForRoom,
+  getEffectiveItemSize,
   getRotatedFootprint,
+  getRoomCameraZones,
   getRoomPartitions,
   getWallClearancesCm,
   clampItemToRoom,
@@ -223,4 +233,63 @@ test('buildRoomDesignSummary and buildRoomDesignWhatsAppUrl include PRO finishes
   assert.ok(summaryEn.summaryText.includes('Golden Hour'));
   const waEn = buildRoomDesignWhatsAppUrl(summaryEn, 'en');
   assert.ok(decodeURIComponent(waEn).includes('3D STUDIO ROOM CONFIGURATION'));
+});
+
+test('v2.0.0 PRO: custom item dimensions, openings clamping, smart snap, and camera zones', () => {
+  assert.ok(CABINET_FINISHES.length >= 6);
+  assert.ok(COUNTER_FINISHES.length >= 4);
+
+  const sofa = getCatalogItemById('dorya-3seat-sofa');
+  const customSofa = createPlacedItem('dorya-3seat-sofa', 0, 0, 0, { width: 6, depth: 5, height: 3 }, {
+    customWidth: 3.1,
+    customDepth: 1.15
+  });
+  const eff = getEffectiveItemSize(sofa, customSofa);
+  assert.equal(eff.baseWidth, 3.1);
+  assert.equal(eff.baseDepth, 1.15);
+
+  const op = clampOpeningToWall({ wall: 'north', type: 'balcony', offset: 15, width: 2.4 }, { width: 5, depth: 4, height: 3 });
+  assert.ok(op.offset <= 1.2);
+
+  const snapRes = computeSmartSnap(
+    { instanceId: 'a', catalogId: 'dorya-coffee-table', x: 0.08, z: 1.54 },
+    [{ instanceId: 'b', catalogId: 'dorya-3seat-sofa', x: 0.0, z: 1.5 }],
+    { width: 6, depth: 5, height: 3 },
+    0.14
+  );
+  assert.equal(snapRes.x, 0);
+  assert.equal(snapRes.z, 1.5);
+  assert.ok(snapRes.guides.length >= 1);
+
+  const villaZones = getRoomCameraZones('villa-floor', { width: 11.4, depth: 7.6, height: 3.1 });
+  assert.equal(villaZones.length, 3);
+});
+
+test('v2.0.0 PRO: computeProductionSpecs and URL share token roundtrip', () => {
+  const dims = { width: 11.4, depth: 7.6, height: 3.1 };
+  const state = {
+    roomType: 'villa-floor',
+    dimensions: dims,
+    themeId: 'obsidian-walnut',
+    floorId: 'herringbone-walnut',
+    wallId: 'obsidian-plaster',
+    cabinetFinishId: 'nolte-anthracite',
+    counterFinishId: 'calacatta-gold',
+    lightingMood: 'evening',
+    openings: getDefaultOpeningsForRoom('villa-floor'),
+    items: autoDesignRoom('villa-floor', dims, 0)
+  };
+
+  const specs = computeProductionSpecs(state);
+  assert.ok(specs.nolteLinearMeters > 3);
+  assert.ok(specs.estimatedWeeks >= 6);
+
+  const token = encodeDesignToToken(state);
+  assert.ok(token.length > 20);
+  const decoded = decodeDesignFromToken(token);
+  assert.ok(decoded);
+  assert.equal(decoded.roomType, 'villa-floor');
+  assert.equal(decoded.cabinetFinishId, 'nolte-anthracite');
+  assert.equal(decoded.items.length, state.items.length);
+  assert.equal(decoded.openings.length, state.openings.length);
 });
