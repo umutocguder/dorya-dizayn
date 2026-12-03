@@ -55,6 +55,7 @@ not ask Umut which branch to work on.**
 4. Tag on `master`: `v<version>` (e.g. `v1.0`, `v1.1`). **A tag is only ever
    created for a version that actually shipped.** Never tag on every push.
 5. Development continues on `dev`. After the merge, `dev` and `master` are equal.
+6. **Direct Publish Override (03.12.2026):** For `dorya-dizayn`, Umut explicitly instructed to immediately merge every completed & tested change from `dev` into `master`, tag the release, and push to trigger automatic live deployment on `dorya.11hopem.com` without waiting for manual local builds.
 
 If a merge conflict appears, stop and tell Umut — do not resolve it alone.
 
