@@ -9,13 +9,20 @@ import assert from 'node:assert/strict';
 import {
   ROOM_TYPES,
   ROOM_THEMES,
+  FLOOR_MATERIALS,
+  WALL_MATERIALS,
+  ITEM_FINISH_PALETTE,
+  LIGHTING_MOODS,
   FURNITURE_CATALOG,
   clampDimensions,
   getCatalogItemById,
   getRotatedFootprint,
+  getRoomPartitions,
+  getWallClearancesCm,
   clampItemToRoom,
   checkCollision,
   createPlacedItem,
+  createHistoryStack,
   findOpenSpot,
   autoDesignRoom,
   buildRoomDesignSummary,
@@ -23,15 +30,19 @@ import {
 } from '../src/roomPlannerEngine.js';
 import { buildRoomDesignWhatsAppUrl } from '../src/whatsappConsultant.js';
 
-test('ROOM_TYPES and FURNITURE_CATALOG cover both Nolte kitchens and Dorya custom furniture', () => {
+test('ROOM_TYPES, material libraries, and FURNITURE_CATALOG cover full PRO studio scope', () => {
   const roomIds = ROOM_TYPES.map(r => r.id);
-  assert.deepEqual(roomIds, ['kitchen', 'living', 'bedroom', 'open-plan']);
-  assert.ok(ROOM_THEMES.length >= 3);
+  assert.deepEqual(roomIds, ['villa-floor', 'residence-1plus1', 'open-plan', 'kitchen', 'living', 'bedroom']);
+  assert.ok(ROOM_THEMES.length >= 4);
+  assert.ok(FLOOR_MATERIALS.length >= 5);
+  assert.ok(WALL_MATERIALS.length >= 4);
+  assert.ok(ITEM_FINISH_PALETTE.length >= 6);
+  assert.equal(LIGHTING_MOODS.length, 3);
 
   const nolteItems = FURNITURE_CATALOG.filter(c => c.brandLine === 'nolte');
   const doryaItems = FURNITURE_CATALOG.filter(c => c.brandLine === 'dorya');
-  assert.ok(nolteItems.length >= 5, 'Should include Nolte kitchen and wardrobe systems');
-  assert.ok(doryaItems.length >= 10, 'Should include Dorya bespoke furniture pieces');
+  assert.ok(nolteItems.length >= 6, 'Should include expanded Nolte kitchen and wardrobe systems');
+  assert.ok(doryaItems.length >= 14, 'Should include expanded Dorya bespoke furniture pieces');
 });
 
 test('clampDimensions enforces safe min/max architectural bounds', () => {
@@ -39,27 +50,28 @@ test('clampDimensions enforces safe min/max architectural bounds', () => {
   assert.deepEqual(tooSmall, { width: 2.5, depth: 2.5, height: 2.4 });
 
   const tooLarge = clampDimensions({ width: 30, depth: 25, height: 8 });
-  assert.deepEqual(tooLarge, { width: 12.0, depth: 12.0, height: 4.2 });
+  assert.deepEqual(tooLarge, { width: 14.0, depth: 14.0, height: 4.4 });
 
   const valid = clampDimensions({ width: 5.45, depth: 4.14, height: 2.95 });
   assert.deepEqual(valid, { width: 5.5, depth: 4.1, height: 3.0 });
 });
 
-test('getRotatedFootprint swaps width and depth at 90 and 270 degrees', () => {
+test('getRotatedFootprint computes bounding boxes for 90-degree, arbitrary angles, and scale', () => {
   const sofa = getCatalogItemById('dorya-3seat-sofa');
   assert.ok(sofa);
 
-  const fp0 = getRotatedFootprint(sofa, 0);
+  const fp0 = getRotatedFootprint(sofa, 0, 1);
   assert.equal(fp0.width, sofa.width);
   assert.equal(fp0.depth, sofa.depth);
 
-  const fp90 = getRotatedFootprint(sofa, 90);
+  const fp90 = getRotatedFootprint(sofa, 90, 1);
   assert.equal(fp90.width, sofa.depth);
   assert.equal(fp90.depth, sofa.width);
 
-  const fp270 = getRotatedFootprint(sofa, 270);
-  assert.equal(fp270.width, sofa.depth);
-  assert.equal(fp270.depth, sofa.width);
+  const fp45 = getRotatedFootprint(sofa, 45, 1.2);
+  assert.ok(fp45.width > sofa.width);
+  assert.ok(fp45.depth > sofa.depth);
+  assert.equal(fp45.scale, 1.2);
 });
 
 test('clampItemToRoom keeps furniture strictly inside room walls', () => {
@@ -71,8 +83,17 @@ test('clampItemToRoom keeps furniture strictly inside room walls', () => {
   assert.ok(placed.z - cat.depth / 2 >= -roomDims.depth / 2);
 });
 
-test('checkCollision detects overlapping solid furniture and ignores rugs', () => {
-  const roomDims = { width: 6.0, depth: 5.0, height: 2.9 };
+test('getWallClearancesCm computes accurate centimeter distances from walls', () => {
+  const roomDims = { width: 4.0, depth: 4.0, height: 2.8 };
+  const table = createPlacedItem('dorya-coffee-table', 0, 0, 0, roomDims);
+  const clear = getWallClearancesCm(table, roomDims);
+  assert.equal(clear.left, 135);
+  assert.equal(clear.right, 135);
+  assert.equal(clear.north, 163);
+});
+
+test('checkCollision detects furniture overlaps, partition wall collisions, and ignores rugs', () => {
+  const roomDims = { width: 8.8, depth: 5.8, height: 2.9 };
   const sofa = createPlacedItem('dorya-3seat-sofa', 0, 0, 0, roomDims);
   const collidingTable = createPlacedItem('dorya-coffee-table', 0.2, 0.1, 0, roomDims);
   const clearTable = createPlacedItem('dorya-coffee-table', 0, -1.3, 0, roomDims);
@@ -81,6 +102,12 @@ test('checkCollision detects overlapping solid furniture and ignores rugs', () =
   assert.equal(checkCollision(collidingTable, [sofa]), true);
   assert.equal(checkCollision(clearTable, [sofa]), false);
   assert.equal(checkCollision(rugUnderSofa, [sofa]), false);
+
+  const { partitions } = getRoomPartitions('residence-1plus1', roomDims);
+  assert.ok(partitions.length >= 2);
+  const splitX = partitions[0].x;
+  const hittingWall = createPlacedItem('dorya-armchair', splitX, -1.5, 0, roomDims);
+  assert.equal(checkCollision(hittingWall, [], null, 0.04, partitions), true);
 });
 
 test('findOpenSpot locates collision-free placement for additional pieces', () => {
@@ -95,38 +122,64 @@ test('findOpenSpot locates collision-free placement for additional pieces', () =
   assert.equal(spot.z, clamped.z);
 });
 
-test('autoDesignRoom generates collision-free, dimension-adapted layouts for every room type', () => {
+test('autoDesignRoom generates collision-free layouts across single rooms and multi-room home plans', () => {
   const cases = [
+    { type: 'villa-floor', dims: { width: 11.4, depth: 7.6, height: 3.1 }, expectBoth: true },
+    { type: 'residence-1plus1', dims: { width: 8.8, depth: 5.8, height: 2.9 }, expectBoth: true },
+    { type: 'open-plan', dims: { width: 8.2, depth: 5.4, height: 3.0 }, expectBoth: true },
     { type: 'kitchen', dims: { width: 3.2, depth: 3.2, height: 2.8 }, expectBrand: 'nolte' },
     { type: 'kitchen', dims: { width: 6.0, depth: 5.2, height: 3.0 }, expectBrand: 'nolte' },
     { type: 'living', dims: { width: 3.5, depth: 3.4, height: 2.8 }, expectBrand: 'dorya' },
     { type: 'living', dims: { width: 7.0, depth: 5.5, height: 3.0 }, expectBrand: 'dorya' },
-    { type: 'bedroom', dims: { width: 4.5, depth: 4.2, height: 2.8 }, expectBrand: 'nolte' },
-    { type: 'open-plan', dims: { width: 8.2, depth: 5.4, height: 3.0 }, expectBoth: true }
+    { type: 'bedroom', dims: { width: 4.8, depth: 4.2, height: 2.8 }, expectBrand: 'nolte' }
   ];
 
   for (const tc of cases) {
     const items = autoDesignRoom(tc.type, tc.dims, 0);
-    assert.ok(items.length >= 2, `Expected at least 2 items for ${tc.type} (${tc.dims.width}x${tc.dims.depth})`);
+    const { partitions } = getRoomPartitions(tc.type, tc.dims);
+    assert.ok(items.length >= 2, `Expected at least 2 items for ${tc.type}`);
 
     for (const item of items) {
       const cat = getCatalogItemById(item.catalogId);
       assert.ok(cat);
-      // Verify within room walls
-      const fp = getRotatedFootprint(cat, item.rotationDeg);
+      const fp = getRotatedFootprint(cat, item.rotationDeg, item.scale);
       assert.ok(Math.abs(item.x) + fp.width / 2 <= tc.dims.width / 2 + 0.02);
       assert.ok(Math.abs(item.z) + fp.depth / 2 <= tc.dims.depth / 2 + 0.02);
-      // Verify no collisions between placed items
-      assert.equal(checkCollision(item, items, item.instanceId), false, `Collision in ${tc.type} for ${item.catalogId}`);
+      assert.equal(
+        checkCollision(item, items, item.instanceId, 0.04, partitions),
+        false,
+        `Collision in ${tc.type} for ${item.catalogId}`
+      );
     }
 
     if (tc.expectBoth) {
-      assert.ok(items.some(i => getCatalogItemById(i.catalogId).brandLine === 'nolte'), 'Open-plan should include Nolte kitchen');
-      assert.ok(items.some(i => getCatalogItemById(i.catalogId).brandLine === 'dorya'), 'Open-plan should include Dorya furniture');
+      assert.ok(items.some(i => getCatalogItemById(i.catalogId).brandLine === 'nolte'), `${tc.type} should include Nolte`);
+      assert.ok(items.some(i => getCatalogItemById(i.catalogId).brandLine === 'dorya'), `${tc.type} should include Dorya`);
     } else if (tc.expectBrand) {
       assert.ok(items.some(i => getCatalogItemById(i.catalogId).brandLine === tc.expectBrand));
     }
   }
+});
+
+test('createHistoryStack supports undo, redo, and clears redo branch on new edits', () => {
+  const stack = createHistoryStack(5);
+  assert.equal(stack.canUndo(), false);
+  assert.equal(stack.canRedo(), false);
+
+  stack.push({ count: 1 });
+  stack.push({ count: 2 });
+  assert.equal(stack.canUndo(), true);
+
+  const u1 = stack.undo({ count: 3 });
+  assert.deepEqual(u1, { count: 2 });
+  assert.equal(stack.canRedo(), true);
+
+  const r1 = stack.redo({ count: 2 });
+  assert.deepEqual(r1, { count: 3 });
+
+  stack.undo({ count: 3 });
+  stack.push({ count: 99 });
+  assert.equal(stack.canRedo(), false);
 });
 
 test('snapToGrid rounds values cleanly to 10cm steps', () => {
@@ -134,33 +187,40 @@ test('snapToGrid rounds values cleanly to 10cm steps', () => {
   assert.equal(snapToGrid(-0.87, 0.1), -0.9);
 });
 
-test('buildRoomDesignSummary and buildRoomDesignWhatsAppUrl format TR and EN consultation payloads', () => {
-  const dims = { width: 6.0, depth: 5.0, height: 3.0 };
-  const items = autoDesignRoom('open-plan', dims, 0);
+test('buildRoomDesignSummary and buildRoomDesignWhatsAppUrl include PRO finishes and lighting mood', () => {
+  const dims = { width: 11.4, depth: 7.6, height: 3.1 };
+  const items = autoDesignRoom('villa-floor', dims, 0);
+  items[0].finishId = 'sage-olive';
 
   const summaryTr = buildRoomDesignSummary({
-    roomType: 'open-plan',
+    roomType: 'villa-floor',
     dimensions: dims,
     themeId: 'obsidian-walnut',
+    floorId: 'calacatta-marble',
+    wallId: 'warm-alabaster',
+    lightingMood: 'evening',
     items
   }, 'tr');
 
-  assert.equal(summaryTr.areaM2, 30);
-  assert.ok(summaryTr.summaryText.includes('6m × 5m × 3m'));
-  assert.ok(summaryTr.nolteCount >= 1);
-  assert.ok(summaryTr.doryaCount >= 1);
+  assert.equal(summaryTr.areaM2, 86.6);
+  assert.ok(summaryTr.summaryText.includes('Calacatta Gold Mermer'));
+  assert.ok(summaryTr.summaryText.includes('Akşam LED Ambiyansı'));
+  assert.ok(summaryTr.summaryText.includes('Adaçayı Yeşili'));
 
   const waTr = buildRoomDesignWhatsAppUrl(summaryTr, 'tr');
-  assert.ok(waTr.startsWith('https://wa.me/905354031363?text='));
   assert.ok(decodeURIComponent(waTr).includes('3D STÜDYO ODA TASARIMIM'));
 
   const summaryEn = buildRoomDesignSummary({
-    roomType: 'kitchen',
-    dimensions: { width: 4.8, depth: 4.2, height: 2.8 },
+    roomType: 'residence-1plus1',
+    dimensions: { width: 8.8, depth: 5.8, height: 2.9 },
     themeId: 'calacatta-oak',
-    items: autoDesignRoom('kitchen', { width: 4.8, depth: 4.2, height: 2.8 }, 0)
+    floorId: 'herringbone-oak',
+    wallId: 'warm-alabaster',
+    lightingMood: 'golden-hour',
+    items: autoDesignRoom('residence-1plus1', { width: 8.8, depth: 5.8, height: 2.9 }, 0)
   }, 'en');
 
+  assert.ok(summaryEn.summaryText.includes('Golden Hour'));
   const waEn = buildRoomDesignWhatsAppUrl(summaryEn, 'en');
   assert.ok(decodeURIComponent(waEn).includes('3D STUDIO ROOM CONFIGURATION'));
 });

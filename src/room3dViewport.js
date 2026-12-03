@@ -8,7 +8,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
   ROOM_THEMES,
+  FLOOR_MATERIALS,
+  WALL_MATERIALS,
+  ITEM_FINISH_PALETTE,
   getCatalogItemById,
+  getRoomPartitions,
+  getWallClearancesCm,
+  getRotatedFootprint,
   clampDimensions,
   clampItemToRoom,
   checkCollision,
@@ -16,7 +22,7 @@ import {
   roundToPrecision
 } from './roomPlannerEngine.js';
 
-function createWoodFloorTexture(primaryHex, secondaryHex) {
+function createHerringboneTexture(primaryHex, secondaryHex) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 512;
@@ -25,21 +31,20 @@ function createWoodFloorTexture(primaryHex, secondaryHex) {
   ctx.fillStyle = primaryHex;
   ctx.fillRect(0, 0, 512, 512);
 
-  const plankRows = 8;
-  const plankH = 512 / plankRows;
-  for (let r = 0; r < plankRows; r++) {
-    const offset = (r % 2) * 128;
-    for (let c = -1; c < 3; c++) {
-      const x = c * 256 + offset;
-      const y = r * plankH;
-      ctx.fillStyle = (r + c) % 2 === 0 ? primaryHex : secondaryHex;
-      ctx.globalAlpha = 0.35;
-      ctx.fillRect(x + 2, y + 2, 252, plankH - 4);
-
-      ctx.globalAlpha = 0.25;
-      ctx.strokeStyle = '#120e0a';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x, y, 256, plankH);
+  const step = 64;
+  for (let y = -step; y < 512 + step; y += step) {
+    for (let x = -step; x < 512 + step; x += step) {
+      const idx = Math.round((x + y) / step);
+      ctx.fillStyle = idx % 2 === 0 ? primaryHex : secondaryHex;
+      ctx.globalAlpha = 0.42;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((idx % 2 === 0 ? 45 : -45) * Math.PI / 180);
+      ctx.fillRect(0, 0, step * 1.35, step * 0.44);
+      ctx.strokeStyle = 'rgba(15, 10, 6, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0, 0, step * 1.35, step * 0.44);
+      ctx.restore();
     }
   }
   ctx.globalAlpha = 1;
@@ -53,22 +58,34 @@ function createWoodFloorTexture(primaryHex, secondaryHex) {
 
 function createMarbleTexture(baseHex, veinHex) {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  canvas.width = 512;
+  canvas.height = 512;
   const ctx = canvas.getContext('2d');
 
   ctx.fillStyle = baseHex;
-  ctx.fillRect(0, 0, 256, 256);
+  ctx.fillRect(0, 0, 512, 512);
 
   ctx.strokeStyle = veinHex;
-  ctx.globalAlpha = 0.18;
-  ctx.lineWidth = 1.5;
-  for (let i = 0; i < 8; i++) {
+  ctx.globalAlpha = 0.22;
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 12; i++) {
     ctx.beginPath();
-    ctx.moveTo(0, (i * 37) % 256);
-    ctx.bezierCurveTo(85, ((i * 53) + 40) % 256, 170, ((i * 29) + 90) % 256, 256, ((i * 71) + 20) % 256);
+    ctx.moveTo(0, (i * 47) % 512);
+    ctx.bezierCurveTo(
+      170, ((i * 73) + 60) % 512,
+      340, ((i * 39) + 140) % 512,
+      512, ((i * 91) + 40) % 512
+    );
     ctx.stroke();
   }
+  // Subtle large architectural slab grid
+  ctx.globalAlpha = 0.14;
+  ctx.strokeStyle = '#6c665d';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(2, 2, 252, 252);
+  ctx.strokeRect(258, 2, 252, 252);
+  ctx.strokeRect(2, 258, 252, 252);
+  ctx.strokeRect(258, 258, 252, 252);
   ctx.globalAlpha = 1;
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -76,6 +93,110 @@ function createMarbleTexture(baseHex, veinHex) {
   tex.wrapT = THREE.RepeatWrapping;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
+}
+
+function createTravertineTexture(baseHex, secondaryHex) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = baseHex;
+  ctx.fillRect(0, 0, 256, 256);
+
+  ctx.fillStyle = secondaryHex;
+  ctx.globalAlpha = 0.22;
+  for (let i = 0; i < 40; i++) {
+    ctx.fillRect((i * 31) % 240, (i * 17) % 250, 28 + (i % 24), 3);
+  }
+  ctx.globalAlpha = 0.18;
+  ctx.strokeStyle = '#4e483e';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1, 1, 126, 126);
+  ctx.strokeRect(129, 1, 126, 126);
+  ctx.strokeRect(1, 129, 126, 126);
+  ctx.strokeRect(129, 129, 126, 126);
+  ctx.globalAlpha = 1;
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createFabricTexture(baseHex) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = baseHex;
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillStyle = 'rgba(0,0,0,0.06)';
+  for (let y = 0; y < 128; y += 4) {
+    ctx.fillRect(0, y, 128, 1);
+  }
+  for (let x = 0; x < 128; x += 4) {
+    ctx.fillRect(x, 0, 1, 128);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 4);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createTvArtTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 144;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 256, 144);
+  grad.addColorStop(0, '#14171f');
+  grad.addColorStop(0.55, '#2b241d');
+  grad.addColorStop(1, '#c5a880');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 144);
+
+  ctx.fillStyle = 'rgba(252, 251, 249, 0.85)';
+  ctx.font = '600 18px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('DORYA DİZAYN', 128, 72);
+  ctx.fillStyle = 'rgba(197, 168, 128, 0.9)';
+  ctx.font = '10px sans-serif';
+  ctx.fillText('NOLTE KÜCHEN & BESPOKE LIVING', 128, 92);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createLabelSprite(text, bgColor = 'rgba(14, 16, 22, 0.88)', textColor = '#dfcaa7') {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = bgColor;
+  ctx.strokeStyle = 'rgba(197, 168, 128, 0.65)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(12, 10, 232, 44, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = textColor;
+  ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 128, 33);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(0.95, 0.24, 1);
+  return sprite;
 }
 
 function makeMat(color, roughness = 0.55, metalness = 0.08, extra = {}) {
@@ -126,7 +247,6 @@ function buildBarStoolMesh(brassMat, fabricMat) {
   const stool = new THREE.Group();
   addCyl(stool, 0.18, 0.2, 0.03, 18, 0, 0.015, 0, brassMat);
   addCyl(stool, 0.024, 0.028, 0.62, 12, 0, 0.33, 0, brassMat);
-  // Footrest ring
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.012, 8, 20), brassMat);
   ring.rotation.x = Math.PI / 2;
   ring.position.y = 0.24;
@@ -136,31 +256,74 @@ function buildBarStoolMesh(brassMat, fabricMat) {
   return stool;
 }
 
-function buildFurnitureGroup(catalogItem, theme) {
+function buildKitchenRunComponents(group, w, d, cabMat, counterMat, brassMat, steelMat, screenMat, ledMat) {
+  addBox(group, w - 0.04, 0.1, d - 0.06, 0, 0.05, -0.02, makeMat('#111216', 0.6, 0.2));
+  addBox(group, w, 0.76, d, 0, 0.48, 0, cabMat);
+
+  const doors = Math.max(2, Math.round(w / 0.6));
+  const doorW = (w - 0.08) / doors;
+  for (let i = 0; i < doors; i++) {
+    const dx = -w / 2 + 0.04 + doorW * (i + 0.5);
+    addBox(group, doorW - 0.02, 0.7, 0.02, dx, 0.48, d / 2 + 0.005, cabMat);
+    addBox(group, 0.14, 0.015, 0.02, dx, 0.76, d / 2 + 0.02, brassMat);
+  }
+
+  addBox(group, w + 0.02, 0.04, d + 0.03, 0, 0.88, 0.01, counterMat);
+  addBox(group, w, 0.58, 0.03, 0, 1.19, -d / 2 + 0.015, counterMat);
+
+  // Sink + gooseneck faucet
+  addBox(group, 0.62, 0.02, 0.42, -w * 0.22, 0.902, 0.02, steelMat);
+  addCyl(group, 0.015, 0.018, 0.26, 10, -w * 0.22, 1.03, -0.16, steelMat);
+  addBox(group, 0.02, 0.02, 0.14, -w * 0.22, 1.15, -0.1, steelMat);
+
+  // 4-zone glass induction cooktop
+  addBox(group, 0.64, 0.015, 0.46, w * 0.22, 0.905, 0.02, screenMat);
+  [[-0.14, -0.1], [0.14, -0.1], [-0.14, 0.1], [0.14, 0.1]].forEach(([bx, bz]) => {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.055, 0.072, 18), brassMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(w * 0.22 + bx, 0.914, 0.02 + bz);
+    group.add(ring);
+  });
+
+  // Upper cabinets + LED strip + architectural hood
+  addBox(group, w, 0.72, 0.36, 0, 1.86, -d / 2 + 0.18, cabMat);
+  addBox(group, w - 0.06, 0.02, 0.03, 0, 1.49, -d / 2 + 0.22, ledMat, false, false);
+}
+
+function buildFurnitureGroup(catalogItem, theme, placedItem, lightingMood = 'daylight') {
   const group = new THREE.Group();
-  const cabMat = makeMat(theme.cabinetPrimary, 0.42, 0.15);
+  const customFinish = ITEM_FINISH_PALETTE.find(f => f.id === placedItem.finishId && f.hex);
+  const cabColor = (catalogItem.brandLine === 'nolte' && customFinish) ? customFinish.hex : theme.cabinetPrimary;
+  const fabricColor = (catalogItem.brandLine === 'dorya' && customFinish) ? customFinish.hex : theme.fabricPrimary;
+
+  const cabMat = makeMat(cabColor, 0.38, 0.16);
   const counterMat = new THREE.MeshStandardMaterial({
     map: createMarbleTexture(theme.counterColor, theme.trimColor),
-    roughness: 0.25,
-    metalness: 0.08
+    roughness: 0.2,
+    metalness: 0.1
   });
-  const woodMat = makeMat(theme.woodPrimary, 0.55, 0.05);
-  const fabricMat = makeMat(theme.fabricPrimary, 0.85, 0.02);
-  const darkFabricMat = makeMat('#3f3b36', 0.82, 0.04);
-  const brassMat = makeMat(theme.trimColor, 0.28, 0.82);
-  const steelMat = makeMat('#a8adb5', 0.22, 0.88);
+  const woodMat = makeMat(customFinish && catalogItem.modelType.includes('unit') ? customFinish.hex : theme.woodPrimary, 0.5, 0.06);
+  const fabricMat = new THREE.MeshStandardMaterial({
+    map: createFabricTexture(fabricColor),
+    roughness: 0.88,
+    metalness: 0.02
+  });
+  const darkFabricMat = makeMat('#3a3631', 0.84, 0.04);
+  const brassMat = makeMat(theme.trimColor, 0.25, 0.85);
+  const steelMat = makeMat('#b4b9c2', 0.2, 0.9);
   const glassMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#232933'),
-    roughness: 0.12,
-    metalness: 0.3,
+    color: new THREE.Color('#222833'),
+    roughness: 0.1,
+    metalness: 0.35,
     transparent: true,
-    opacity: 0.55
+    opacity: 0.52
   });
-  const screenMat = makeMat('#0a0c10', 0.15, 0.4);
+  const screenMat = makeMat('#0a0c10', 0.14, 0.45);
+  const ledIntensity = lightingMood === 'evening' ? 2.4 : (lightingMood === 'golden-hour' ? 1.7 : 1.1);
   const ledMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#ffdfaa'),
+    color: new THREE.Color('#ffe4b8'),
     emissive: new THREE.Color('#ffbe66'),
-    emissiveIntensity: 1.4,
+    emissiveIntensity: ledIntensity,
     roughness: 0.3
   });
 
@@ -170,52 +333,44 @@ function buildFurnitureGroup(catalogItem, theme) {
 
   switch (catalogItem.modelType) {
     case 'kitchen-straight': {
-      // Base cabinets + toe kick
-      addBox(group, w - 0.04, 0.1, d - 0.06, 0, 0.05, -0.02, makeMat('#111216', 0.6, 0.2));
-      addBox(group, w, 0.76, d, 0, 0.48, 0, cabMat);
-      // Cabinet door seams & brass pulls
-      const doors = 4;
-      const doorW = (w - 0.08) / doors;
-      for (let i = 0; i < doors; i++) {
-        const dx = -w / 2 + 0.04 + doorW * (i + 0.5);
-        addBox(group, doorW - 0.02, 0.7, 0.02, dx, 0.48, d / 2 + 0.005, cabMat);
-        addBox(group, 0.14, 0.015, 0.02, dx, 0.76, d / 2 + 0.02, brassMat);
-      }
-      // Stone countertop & backsplash
-      addBox(group, w + 0.02, 0.04, d + 0.03, 0, 0.88, 0.01, counterMat);
-      addBox(group, w, 0.58, 0.03, 0, 1.19, -d / 2 + 0.015, counterMat);
-      // Sink & faucet on left half
-      addBox(group, 0.62, 0.02, 0.42, -w * 0.22, 0.902, 0.02, steelMat);
-      addCyl(group, 0.015, 0.018, 0.24, 10, -w * 0.22, 1.02, -0.15, steelMat);
-      addBox(group, 0.02, 0.02, 0.14, -w * 0.22, 1.13, -0.09, steelMat);
-      // Induction cooktop on right half
-      addBox(group, 0.64, 0.015, 0.46, w * 0.22, 0.905, 0.02, screenMat);
-      // Upper cabinets + LED strip
-      addBox(group, w, 0.72, 0.36, 0, 1.84, -d / 2 + 0.18, cabMat);
-      addBox(group, w - 0.06, 0.018, 0.03, 0, 1.47, -d / 2 + 0.22, ledMat, false, false);
+      buildKitchenRunComponents(group, w, d, cabMat, counterMat, brassMat, steelMat, screenMat, ledMat);
       break;
     }
 
     case 'kitchen-l': {
       const mainD = 0.65;
       const sideW = 0.65;
-      // Back horizontal run
       addBox(group, w, 0.84, mainD, 0, 0.42, -d / 2 + mainD / 2, cabMat);
       addBox(group, w + 0.02, 0.04, mainD + 0.02, 0, 0.86, -d / 2 + mainD / 2, counterMat);
-      // Left return wing
       const wingLen = d - mainD;
       addBox(group, sideW, 0.84, wingLen, -w / 2 + sideW / 2, 0.42, mainD / 2, cabMat);
       addBox(group, sideW + 0.02, 0.04, wingLen + 0.02, -w / 2 + sideW / 2, 0.86, mainD / 2, counterMat);
-      // Backsplash & upper cabinets along back wall
-      addBox(group, w, 0.56, 0.03, 0, 1.16, -d / 2 + 0.015, counterMat);
-      addBox(group, w, 0.72, 0.36, 0, 1.82, -d / 2 + 0.18, cabMat);
-      addBox(group, w - 0.08, 0.018, 0.03, 0, 1.45, -d / 2 + 0.22, ledMat, false, false);
-      // Cooktop & sink
+      addBox(group, w, 0.58, 0.03, 0, 1.17, -d / 2 + 0.015, counterMat);
+      addBox(group, w, 0.72, 0.36, 0, 1.84, -d / 2 + 0.18, cabMat);
+      addBox(group, w - 0.08, 0.02, 0.03, 0, 1.47, -d / 2 + 0.22, ledMat, false, false);
       addBox(group, 0.66, 0.015, 0.46, 0.35, 0.885, -d / 2 + mainD / 2, screenMat);
       addBox(group, 0.6, 0.02, 0.42, -w / 2 + sideW / 2, 0.882, 0.25, steelMat);
       addCyl(group, 0.015, 0.018, 0.24, 10, -w / 2 + sideW / 2 - 0.16, 1.0, 0.25, steelMat);
-      // Decorative range hood
-      addBox(group, 0.78, 0.42, 0.4, 0.35, 1.97, -d / 2 + 0.2, steelMat);
+      addBox(group, 0.78, 0.44, 0.4, 0.35, 1.98, -d / 2 + 0.2, steelMat);
+      break;
+    }
+
+    case 'kitchen-u': {
+      const wingW = 0.65;
+      addBox(group, w, 0.84, wingW, 0, 0.42, -d / 2 + wingW / 2, cabMat);
+      addBox(group, w + 0.02, 0.04, wingW + 0.02, 0, 0.86, -d / 2 + wingW / 2, counterMat);
+      const wingLen = d - wingW;
+      [-w / 2 + wingW / 2, w / 2 - wingW / 2].forEach((wx) => {
+        addBox(group, wingW, 0.84, wingLen, wx, 0.42, wingW / 2, cabMat);
+        addBox(group, wingW + 0.02, 0.04, wingLen + 0.02, wx, 0.86, wingW / 2, counterMat);
+      });
+      addBox(group, w, 0.58, 0.03, 0, 1.17, -d / 2 + 0.015, counterMat);
+      addBox(group, w, 0.72, 0.36, 0, 1.84, -d / 2 + 0.18, cabMat);
+      addBox(group, w - 0.1, 0.02, 0.03, 0, 1.47, -d / 2 + 0.22, ledMat, false, false);
+      addBox(group, 0.72, 0.015, 0.46, 0, 0.885, -d / 2 + wingW / 2, screenMat);
+      addBox(group, 0.84, 0.44, 0.4, 0, 1.98, -d / 2 + 0.2, steelMat);
+      addBox(group, 0.6, 0.02, 0.42, -w / 2 + wingW / 2, 0.882, 0.25, steelMat);
+      addCyl(group, 0.015, 0.018, 0.24, 10, -w / 2 + wingW / 2 - 0.16, 1.0, 0.25, steelMat);
       break;
     }
 
@@ -223,12 +378,9 @@ function buildFurnitureGroup(catalogItem, theme) {
       const bodyD = d - 0.28;
       addBox(group, w - 0.06, 0.86, bodyD, 0, 0.43, -0.1, cabMat);
       addBox(group, w, 0.05, d - 0.08, 0, 0.885, -0.02, counterMat);
-      // Waterfall side panels
       addBox(group, 0.05, 0.89, d - 0.08, -w / 2 + 0.025, 0.445, -0.02, counterMat);
       addBox(group, 0.05, 0.89, d - 0.08, w / 2 - 0.025, 0.445, -0.02, counterMat);
-      // Warm plinth LED
-      addBox(group, w - 0.14, 0.02, 0.02, 0, 0.04, bodyD / 2 - 0.08, ledMat, false, false);
-      // 3 Designer barstools on overhang side (+z)
+      addBox(group, w - 0.14, 0.022, 0.022, 0, 0.04, bodyD / 2 - 0.08, ledMat, false, false);
       [-w * 0.28, 0, w * 0.28].forEach((sx) => {
         const stool = buildBarStoolMesh(brassMat, darkFabricMat);
         stool.position.set(sx, 0, d / 2 - 0.12);
@@ -239,11 +391,9 @@ function buildFurnitureGroup(catalogItem, theme) {
 
     case 'kitchen-tower': {
       addBox(group, w, h, d, 0, h / 2, 0, cabMat);
-      // Built-in oven + microwave recessed faces in center column
       addBox(group, 0.62, 0.58, 0.03, 0, 1.02, d / 2 + 0.005, screenMat);
       addBox(group, 0.56, 0.02, 0.03, 0, 1.25, d / 2 + 0.025, steelMat);
       addBox(group, 0.62, 0.38, 0.03, 0, 1.56, d / 2 + 0.005, screenMat);
-      // Vertical pantry door handles
       addBox(group, 0.02, 0.9, 0.03, -w * 0.24, 1.15, d / 2 + 0.02, brassMat);
       addBox(group, 0.02, 0.9, 0.03, w * 0.24, 1.15, d / 2 + 0.02, brassMat);
       break;
@@ -251,12 +401,10 @@ function buildFurnitureGroup(catalogItem, theme) {
 
     case 'wardrobe-glass': {
       addBox(group, w, h, d - 0.04, 0, h / 2, -0.02, cabMat);
-      // Interior warm LED strips + shelves visible behind glass
       for (let i = 0; i < 4; i++) {
         const sx = -w / 2 + (w / 4) * (i + 0.5);
         addBox(group, 0.02, h - 0.16, 0.02, sx - 0.22, h / 2, d / 2 - 0.18, ledMat, false, false);
         addBox(group, w / 4 - 0.06, 0.025, d - 0.12, sx, 0.8 + (i % 2) * 0.35, -0.02, woodMat);
-        // Smoked glass doors with bronze frames
         addBox(group, w / 4 - 0.02, h - 0.08, 0.025, sx, h / 2, d / 2 - 0.015, glassMat, false, false);
         addBox(group, 0.02, 0.26, 0.03, sx + 0.22, 1.1, d / 2 + 0.01, brassMat);
       }
@@ -265,17 +413,13 @@ function buildFurnitureGroup(catalogItem, theme) {
 
     case 'sofa-l': {
       const seatD = 0.92;
-      // Walnut plinth base
       addBox(group, w - 0.08, 0.08, seatD - 0.08, 0, 0.04, -d / 2 + seatD / 2, woodMat);
       addBox(group, 1.02, 0.08, d - 0.08, -w / 2 + 0.52, 0.04, 0, woodMat);
-      // Main seat & chaise cushions
       addBox(group, w, 0.34, seatD, 0, 0.25, -d / 2 + seatD / 2, fabricMat);
       addBox(group, 1.06, 0.34, d - seatD, -w / 2 + 0.53, 0.25, d / 2 - (d - seatD) / 2, fabricMat);
-      // Backrest & side armrests
       addBox(group, w, 0.42, 0.22, 0, 0.6, -d / 2 + 0.11, fabricMat);
       addBox(group, 0.2, 0.36, seatD, w / 2 - 0.1, 0.48, -d / 2 + seatD / 2, fabricMat);
       addBox(group, 0.2, 0.36, d, -w / 2 + 0.1, 0.48, 0, fabricMat);
-      // Accent throw pillows
       addBox(group, 0.42, 0.34, 0.14, -w * 0.26, 0.56, -d / 2 + 0.32, brassMat);
       addBox(group, 0.42, 0.34, 0.14, w * 0.2, 0.56, -d / 2 + 0.32, darkFabricMat);
       break;
@@ -309,24 +453,48 @@ function buildFurnitureGroup(catalogItem, theme) {
       addBox(group, 0.04, 0.3, 0.04, -w / 2 + 0.14, 0.19, d / 2 - 0.14, brassMat);
       addBox(group, 0.04, 0.3, 0.04, w / 2 - 0.14, 0.19, d / 2 - 0.14, brassMat);
       addBox(group, w, 0.045, d, 0, 0.36, 0, counterMat);
-      // Decorative tray + vase
       addCyl(group, 0.16, 0.16, 0.02, 16, -0.2, 0.39, 0, brassMat);
       addCyl(group, 0.05, 0.07, 0.18, 12, 0.18, 0.47, 0.05, cabMat);
       break;
     }
 
     case 'tv-unit': {
-      // Back fluted accent wall panel
       addBox(group, w, h, 0.04, 0, h / 2, -d / 2 + 0.02, woodMat);
       for (let x = -w / 2 + 0.1; x < w / 2 - 0.08; x += 0.12) {
         addBox(group, 0.03, h - 0.06, 0.02, x, h / 2, -d / 2 + 0.05, woodMat);
       }
-      // Low console
       addBox(group, w, 0.4, d - 0.05, 0, 0.24, 0.02, cabMat);
       addBox(group, w, 0.03, d - 0.04, 0, 0.455, 0.02, counterMat);
-      // LED backlight + wide 65" TV screen
-      addBox(group, 1.56, 0.88, 0.03, 0, 1.16, -d / 2 + 0.09, ledMat, false, false);
-      addBox(group, 1.5, 0.84, 0.04, 0, 1.16, -d / 2 + 0.11, screenMat);
+      addBox(group, 1.58, 0.9, 0.03, 0, 1.18, -d / 2 + 0.09, ledMat, false, false);
+      const tvFaceMat = new THREE.MeshStandardMaterial({
+        map: createTvArtTexture(),
+        roughness: 0.18,
+        metalness: 0.25
+      });
+      addBox(group, 1.5, 0.84, 0.04, 0, 1.18, -d / 2 + 0.11, screenMat);
+      addBox(group, 1.44, 0.78, 0.01, 0, 1.18, -d / 2 + 0.132, tvFaceMat, false, false);
+      break;
+    }
+
+    case 'sideboard': {
+      addBox(group, 0.04, 0.18, d - 0.1, -w / 2 + 0.12, 0.09, 0, brassMat);
+      addBox(group, 0.04, 0.18, d - 0.1, w / 2 - 0.12, 0.09, 0, brassMat);
+      addBox(group, w, 0.62, d, 0, 0.49, 0, woodMat);
+      for (let x = -w / 2 + 0.08; x < w / 2 - 0.06; x += 0.1) {
+        addBox(group, 0.025, 0.56, 0.02, x, 0.49, d / 2 + 0.008, woodMat);
+      }
+      addBox(group, w + 0.02, 0.04, d + 0.02, 0, 0.82, 0, counterMat);
+      break;
+    }
+
+    case 'bookshelf-led': {
+      addBox(group, w, h, d, 0, h / 2, 0, cabMat);
+      [0.45, 0.92, 1.38, 1.84].forEach((sy) => {
+        addBox(group, w - 0.08, 0.035, d - 0.02, 0, sy, 0.01, woodMat);
+        addBox(group, w - 0.12, 0.015, 0.02, 0, sy - 0.025, -d / 2 + 0.04, ledMat, false, false);
+      });
+      addBox(group, 0.03, h - 0.08, 0.03, -w / 2 + 0.04, h / 2, d / 2 - 0.02, brassMat);
+      addBox(group, 0.03, h - 0.08, 0.03, w / 2 - 0.04, h / 2, d / 2 - 0.02, brassMat);
       break;
     }
 
@@ -334,7 +502,6 @@ function buildFurnitureGroup(catalogItem, theme) {
     case 'dining-table-4': {
       const tableW = w - 0.2;
       const tableD = d - 0.38;
-      // Sculptural pedestal legs + marble/ceramic tabletop
       addBox(group, 0.16, 0.72, tableD * 0.65, -tableW * 0.28, 0.36, 0, woodMat);
       addBox(group, 0.16, 0.72, tableD * 0.65, tableW * 0.28, 0.36, 0, woodMat);
       addBox(group, tableW, 0.045, tableD, 0, 0.755, 0, counterMat);
@@ -358,14 +525,11 @@ function buildFurnitureGroup(catalogItem, theme) {
     }
 
     case 'bed-king': {
-      // Headboard + base
-      addBox(group, w + 0.12, h, 0.14, 0, h / 2, -d / 2 + 0.07, fabricMat);
+      addBox(group, w + 0.14, h, 0.14, 0, h / 2, -d / 2 + 0.07, fabricMat);
       addBox(group, w, 0.3, d - 0.12, 0, 0.15, 0.06, woodMat);
-      // Crisp mattress + blanket throw
-      const crispMat = makeMat('#ebe6dd', 0.9, 0.0);
+      const crispMat = makeMat('#ece7de', 0.9, 0.0);
       addBox(group, w - 0.08, 0.24, d - 0.18, 0, 0.42, 0.06, crispMat);
       addBox(group, w - 0.04, 0.08, d * 0.56, 0, 0.53, d * 0.16, darkFabricMat);
-      // 2 Pillows
       addBox(group, w * 0.38, 0.12, 0.42, -w * 0.24, 0.58, -d / 2 + 0.38, crispMat);
       addBox(group, w * 0.38, 0.12, 0.42, w * 0.24, 0.58, -d / 2 + 0.38, crispMat);
       break;
@@ -375,9 +539,13 @@ function buildFurnitureGroup(catalogItem, theme) {
       addBox(group, w, 0.44, d, 0, 0.26, 0, woodMat);
       addBox(group, w + 0.02, 0.03, d + 0.02, 0, 0.495, 0, counterMat);
       addBox(group, w * 0.45, 0.015, 0.02, 0, 0.36, d / 2 + 0.01, brassMat);
-      // Warm bedside lamp
       addCyl(group, 0.06, 0.08, 0.14, 12, 0, 0.58, 0, brassMat);
       addCyl(group, 0.1, 0.14, 0.16, 14, 0, 0.72, 0, ledMat, false);
+      if (lightingMood === 'evening') {
+        const lampGlow = new THREE.PointLight('#ffd296', 0.55, 2.5, 2);
+        lampGlow.position.set(0, 0.72, 0);
+        group.add(lampGlow);
+      }
       break;
     }
 
@@ -386,22 +554,33 @@ function buildFurnitureGroup(catalogItem, theme) {
       addBox(group, 0.04, 0.74, d - 0.06, w / 2 - 0.06, 0.37, 0, brassMat);
       addBox(group, w, 0.18, d, 0, 0.68, 0, woodMat);
       addBox(group, w + 0.02, 0.03, d + 0.02, 0, 0.785, 0, counterMat);
-      // Backlit architectural round mirror
-      const mirrorRing = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.03, 28), brassMat);
+      const mirrorRing = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.03, 28), ledMat);
       mirrorRing.rotation.x = Math.PI / 2;
-      mirrorRing.position.set(0, 1.24, -d / 2 + 0.04);
+      mirrorRing.position.set(0, 1.24, -d / 2 + 0.035);
       group.add(mirrorRing);
-      const mirrorGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.035, 28), steelMat);
+      const mirrorGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.04, 28), steelMat);
       mirrorGlass.rotation.x = Math.PI / 2;
       mirrorGlass.position.set(0, 1.24, -d / 2 + 0.045);
       group.add(mirrorGlass);
       break;
     }
 
+    case 'office-desk': {
+      addBox(group, 0.06, 0.73, d - 0.25, -w / 2 + 0.08, 0.365, -0.06, brassMat);
+      addBox(group, 0.42, 0.73, d - 0.25, w / 2 - 0.23, 0.365, -0.06, cabMat);
+      addBox(group, w, 0.04, d - 0.18, 0, 0.74, -0.06, woodMat);
+      addBox(group, 0.68, 0.015, 0.4, -0.15, 0.765, -0.04, darkFabricMat);
+      const execChair = buildChairMesh(woodMat, darkFabricMat, brassMat);
+      execChair.rotation.y = Math.PI;
+      execChair.position.set(-0.1, 0, d / 2 - 0.16);
+      group.add(execChair);
+      break;
+    }
+
     case 'rug': {
-      const rugMat = makeMat(theme.trimColor === '#c5a880' ? '#4e4840' : '#cfc7b8', 0.96, 0.0);
+      const rugMat = makeMat(customFinish ? customFinish.hex : (theme.trimColor === '#c5a880' ? '#4a443c' : '#cfc7b8'), 0.96, 0.0);
       addBox(group, w, 0.016, d, 0, 0.008, 0, rugMat, false, true);
-      const borderMat = makeMat(theme.trimColor, 0.9, 0.1);
+      const borderMat = makeMat(theme.trimColor, 0.9, 0.12);
       addBox(group, w - 0.14, 0.018, 0.06, 0, 0.009, -d / 2 + 0.1, borderMat, false, true);
       addBox(group, w - 0.14, 0.018, 0.06, 0, 0.009, d / 2 - 0.1, borderMat, false, true);
       break;
@@ -411,9 +590,34 @@ function buildFurnitureGroup(catalogItem, theme) {
       addCyl(group, 0.16, 0.18, 0.04, 18, 0, 0.02, 0, counterMat);
       addCyl(group, 0.018, 0.022, 1.5, 10, 0, 0.77, 0, brassMat);
       addCyl(group, 0.18, 0.24, 0.28, 20, 0, 1.58, 0, ledMat, false);
-      const bulbLight = new THREE.PointLight('#ffd699', 0.75, 4.5, 1.8);
+      const bulbLight = new THREE.PointLight('#ffd699', lightingMood === 'evening' ? 1.5 : 0.75, 5.5, 1.8);
       bulbLight.position.set(0, 1.52, 0);
       group.add(bulbLight);
+      break;
+    }
+
+    case 'indoor-plant': {
+      const planterMat = makeMat('#c4b9a7', 0.65, 0.05);
+      const soilMat = makeMat('#2c221b', 0.95, 0.0);
+      const trunkMat = makeMat('#5a4432', 0.85, 0.0);
+      const leafMat = makeMat('#5a6e4c', 0.75, 0.04);
+
+      addCyl(group, 0.22, 0.18, 0.42, 16, 0, 0.21, 0, planterMat);
+      addCyl(group, 0.2, 0.2, 0.03, 16, 0, 0.41, 0, soilMat);
+      addCyl(group, 0.028, 0.04, 0.95, 10, 0, 0.86, 0, trunkMat);
+
+      const foliageSpecs = [
+        [0, 1.48, 0, 0.28],
+        [-0.14, 1.32, 0.12, 0.21],
+        [0.15, 1.36, -0.09, 0.22],
+        [0.06, 1.62, 0.1, 0.19]
+      ];
+      foliageSpecs.forEach(([fx, fy, fz, rad]) => {
+        const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(rad, 1), leafMat);
+        sphere.position.set(fx, fy, fz);
+        sphere.castShadow = true;
+        group.add(sphere);
+      });
       break;
     }
 
@@ -421,6 +625,8 @@ function buildFurnitureGroup(catalogItem, theme) {
       addBox(group, w, h, d, 0, h / 2, 0, cabMat);
   }
 
+  const s = Math.min(1.35, Math.max(0.75, Number(placedItem.scale) || 1.0));
+  group.scale.set(s, s, s);
   return group;
 }
 
@@ -428,8 +634,14 @@ export class Room3DViewport {
   constructor(container, callbacks = {}) {
     this.container = container;
     this.callbacks = callbacks;
-    this.roomDims = clampDimensions({ width: 5.8, depth: 4.6, height: 2.9 });
+    this.roomType = 'open-plan';
+    this.roomDims = clampDimensions({ width: 8.2, depth: 5.4, height: 3.0 });
     this.theme = ROOM_THEMES[0];
+    this.floorId = this.theme.floorId;
+    this.wallId = this.theme.wallId;
+    this.lightingMood = 'daylight';
+    this.showDimensions = true;
+    this.autoTour = false;
     this.items = [];
     this.selectedInstanceId = null;
     this.gridSnap = true;
@@ -441,6 +653,7 @@ export class Room3DViewport {
     this.controls = null;
     this.roomGroup = new THREE.Group();
     this.furnitureGroup = new THREE.Group();
+    this.cadGroup = new THREE.Group();
     this.wallRefs = {};
     this.meshMap = new Map();
     this.selectionOutline = null;
@@ -450,6 +663,7 @@ export class Room3DViewport {
     this.pointer = new THREE.Vector2();
     this.draggingItem = null;
     this.dragOffset = new THREE.Vector3();
+    this.keysPressed = new Set();
     this.animationFrameId = null;
     this.cameraTween = null;
     this.isDisposed = false;
@@ -458,10 +672,14 @@ export class Room3DViewport {
   init() {
     if (!this.container) return false;
     const width = this.container.clientWidth || 720;
-    const height = this.container.clientHeight || 520;
+    const height = this.container.clientHeight || 540;
 
     try {
-      this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      this.renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        preserveDrawingBuffer: true,
+        powerPreference: 'high-performance'
+      });
     } catch (err) {
       if (this.callbacks.onError) this.callbacks.onError(err);
       return false;
@@ -479,54 +697,95 @@ export class Room3DViewport {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#0c0e13');
-    this.scene.fog = new THREE.Fog('#0c0e13', 14, 30);
+    this.scene.fog = new THREE.Fog('#0c0e13', 18, 36);
 
-    this.camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 60);
-    this.camera.position.set(6.2, 5.4, 6.8);
+    this.camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 70);
+    this.camera.position.set(7.5, 6.2, 8.2);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.maxPolarAngle = Math.PI / 2 - 0.04;
-    this.controls.minDistance = 1.4;
-    this.controls.maxDistance = 18;
+    this.controls.minDistance = 1.2;
+    this.controls.maxDistance = 24;
     this.controls.target.set(0, 0.8, 0);
 
     this.setupLighting();
     this.scene.add(this.roomGroup);
     this.scene.add(this.furnitureGroup);
+    this.scene.add(this.cadGroup);
+
     this.rebuildRoomShell();
+    this.rebuildCadGuides();
     this.bindEvents();
     this.animate();
     return true;
   }
 
   setupLighting() {
-    const hemi = new THREE.HemisphereLight('#fff6ea', '#2b2d35', 0.95);
-    this.scene.add(hemi);
+    this.hemiLight = new THREE.HemisphereLight('#fff6ea', '#2b2d35', 0.95);
+    this.scene.add(this.hemiLight);
 
-    const sun = new THREE.DirectionalLight('#fff1dc', 1.45);
-    sun.position.set(6, 10, 5);
-    sun.castShadow = true;
-    sun.shadow.mapSize.width = 2048;
-    sun.shadow.mapSize.height = 2048;
-    sun.shadow.camera.near = 1;
-    sun.shadow.camera.far = 28;
-    const d = 8;
-    sun.shadow.camera.left = -d;
-    sun.shadow.camera.right = d;
-    sun.shadow.camera.top = d;
-    sun.shadow.camera.bottom = -d;
-    sun.shadow.bias = -0.0005;
-    this.scene.add(sun);
+    this.sunLight = new THREE.DirectionalLight('#fff1dc', 1.45);
+    this.sunLight.position.set(7, 11, 6);
+    this.sunLight.castShadow = true;
+    this.sunLight.shadow.mapSize.width = 2048;
+    this.sunLight.shadow.mapSize.height = 2048;
+    this.sunLight.shadow.camera.near = 1;
+    this.sunLight.shadow.camera.far = 32;
+    const d = 10;
+    this.sunLight.shadow.camera.left = -d;
+    this.sunLight.shadow.camera.right = d;
+    this.sunLight.shadow.camera.top = d;
+    this.sunLight.shadow.camera.bottom = -d;
+    this.sunLight.shadow.bias = -0.0005;
+    this.scene.add(this.sunLight);
 
-    const fill = new THREE.DirectionalLight('#c5a880', 0.45);
-    fill.position.set(-5, 4, -6);
-    this.scene.add(fill);
+    this.fillLight = new THREE.DirectionalLight('#c5a880', 0.45);
+    this.fillLight.position.set(-6, 5, -7);
+    this.scene.add(this.fillLight);
 
-    this.interiorLight = new THREE.PointLight('#ffe8c4', 1.1, 16, 1.4);
-    this.interiorLight.position.set(0, 2.5, 0);
+    this.interiorLight = new THREE.PointLight('#ffe8c4', 1.1, 20, 1.3);
+    this.interiorLight.position.set(0, 2.6, 0);
     this.scene.add(this.interiorLight);
+
+    this.applyLightingMood();
+  }
+
+  applyLightingMood() {
+    if (!this.scene || !this.sunLight || !this.hemiLight || !this.interiorLight) return;
+
+    if (this.lightingMood === 'golden-hour') {
+      this.scene.background = new THREE.Color('#191416');
+      this.scene.fog = new THREE.Fog('#191416', 18, 38);
+      this.sunLight.color.set('#ffb36b');
+      this.sunLight.intensity = 1.75;
+      this.sunLight.position.set(-10, 5.2, 4);
+      this.hemiLight.intensity = 0.72;
+      this.interiorLight.color.set('#ffcf91');
+      this.interiorLight.intensity = 1.35;
+      this.renderer.toneMappingExposure = 1.18;
+    } else if (this.lightingMood === 'evening') {
+      this.scene.background = new THREE.Color('#07080c');
+      this.scene.fog = new THREE.Fog('#07080c', 18, 36);
+      this.sunLight.color.set('#647da3');
+      this.sunLight.intensity = 0.32;
+      this.sunLight.position.set(-6, 9, -5);
+      this.hemiLight.intensity = 0.42;
+      this.interiorLight.color.set('#ffd299');
+      this.interiorLight.intensity = 1.95;
+      this.renderer.toneMappingExposure = 1.24;
+    } else {
+      this.scene.background = new THREE.Color('#0c0e13');
+      this.scene.fog = new THREE.Fog('#0c0e13', 18, 36);
+      this.sunLight.color.set('#fff3e0');
+      this.sunLight.intensity = 1.5;
+      this.sunLight.position.set(7, 11, 6);
+      this.hemiLight.intensity = 0.98;
+      this.interiorLight.color.set('#ffe8c4');
+      this.interiorLight.intensity = 1.0;
+      this.renderer.toneMappingExposure = 1.12;
+    }
   }
 
   rebuildRoomShell() {
@@ -536,16 +795,27 @@ export class Room3DViewport {
 
     const { width: w, depth: d, height: h } = this.roomDims;
     const t = this.theme;
+    const floorMatDef = FLOOR_MATERIALS.find(f => f.id === this.floorId) || FLOOR_MATERIALS[0];
+    const wallMatDef = WALL_MATERIALS.find(wm => wm.id === this.wallId) || WALL_MATERIALS[0];
+
     if (this.interiorLight) {
       this.interiorLight.position.set(0, Math.max(2.1, h - 0.25), 0);
     }
 
-    // Floor with procedural wood parquet
-    const floorTex = createWoodFloorTexture(t.floorColor, t.floorSecondary);
+    // Procedural Floor
+    let floorTex;
+    if (floorMatDef.pattern === 'marble') {
+      floorTex = createMarbleTexture(floorMatDef.primary, floorMatDef.secondary);
+    } else if (floorMatDef.pattern === 'tile') {
+      floorTex = createTravertineTexture(floorMatDef.primary, floorMatDef.secondary);
+    } else {
+      floorTex = createHerringboneTexture(floorMatDef.primary, floorMatDef.secondary);
+    }
     floorTex.repeat.set(Math.max(1, Math.round(w / 1.8)), Math.max(1, Math.round(d / 1.8)));
+
     const floorMat = new THREE.MeshStandardMaterial({
       map: floorTex,
-      roughness: 0.58,
+      roughness: floorMatDef.roughness,
       metalness: 0.06
     });
     const floor = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), floorMat);
@@ -553,24 +823,30 @@ export class Room3DViewport {
     floor.receiveShadow = true;
     this.roomGroup.add(floor);
 
-    // Subtle champagne architectural meter grid on floor
+    // Subtle architectural grid
     const grid = new THREE.GridHelper(Math.max(w, d), Math.round(Math.max(w, d) / 0.5), 0xc5a880, 0x3b352c);
     grid.position.y = 0.003;
     grid.scale.set(w / Math.max(w, d), 1, d / Math.max(w, d));
-    grid.material.opacity = 0.22;
+    grid.material.opacity = 0.16;
     grid.material.transparent = true;
     this.roomGroup.add(grid);
 
-    // Walls (4 separate groups for camera-facing cutaway visibility)
-    const wallMat = makeMat(t.wallColor, 0.85, 0.02);
-    const trimMat = makeMat(t.trimColor, 0.4, 0.45);
+    const wallMat = makeMat(wallMatDef.color, 0.85, 0.02);
+    const trimMat = makeMat(wallMatDef.trimColor || t.trimColor, 0.35, 0.55);
     const wallThick = 0.1;
+    const coveLedMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#ffe0ad'),
+      emissive: new THREE.Color('#ffbd61'),
+      emissiveIntensity: this.lightingMood === 'evening' ? 2.2 : 0.85
+    });
 
-    const makeWall = (ww, wh, wd, x, y, z) => {
+    const makeWall = (ww, wh, wd, x, y, z, includeCove = true) => {
       const wg = new THREE.Group();
       addBox(wg, ww, wh, wd, x, y, z, wallMat, true, true);
-      // Baseboard trim
       addBox(wg, ww, 0.1, wd + 0.02, x, 0.05, z, trimMat, false, true);
+      if (includeCove) {
+        addBox(wg, ww - 0.1, 0.025, wd + 0.025, x, wh - 0.06, z, coveLedMat, false, false);
+      }
       return wg;
     };
 
@@ -579,26 +855,141 @@ export class Room3DViewport {
     const west = makeWall(wallThick, h, d, -w / 2 - wallThick / 2, h / 2, 0);
     const east = makeWall(wallThick, h, d, w / 2 + wallThick / 2, h / 2, 0);
 
-    // Architectural panoramic window frame on West wall
+    // Panoramic window + sheer linen drapery on West wall
+    const winColor = this.lightingMood === 'evening' ? '#172230' : (this.lightingMood === 'golden-hour' ? '#ffd9a8' : '#a8cfe6');
     const winMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#9ec4db'),
-      emissive: new THREE.Color('#273847'),
-      emissiveIntensity: 0.45,
-      roughness: 0.15,
+      color: new THREE.Color(winColor),
+      emissive: new THREE.Color(this.lightingMood === 'evening' ? '#0e1624' : '#35495c'),
+      emissiveIntensity: this.lightingMood === 'evening' ? 0.3 : 0.55,
+      roughness: 0.12,
       metalness: 0.2,
       transparent: true,
       opacity: 0.65
     });
-    const winLen = Math.min(d * 0.5, 2.2);
-    addBox(west, wallThick + 0.03, h * 0.56, winLen, -w / 2 - wallThick / 2, h * 0.54, 0, trimMat, false, false);
-    addBox(west, wallThick + 0.04, h * 0.52, winLen - 0.08, -w / 2 - wallThick / 2, h * 0.54, 0, winMat, false, false);
+    const winLen = Math.min(d * 0.52, 2.6);
+    addBox(west, wallThick + 0.03, h * 0.62, winLen, -w / 2 - wallThick / 2, h * 0.52, 0, trimMat, false, false);
+    addBox(west, wallThick + 0.04, h * 0.58, winLen - 0.08, -w / 2 - wallThick / 2, h * 0.52, 0, winMat, false, false);
+
+    // Sheer drapes flanking window
+    const drapeMat = makeMat('#ded8ce', 0.9, 0.0, { transparent: true, opacity: 0.85 });
+    addBox(west, 0.08, h * 0.92, 0.28, -w / 2 + 0.05, h * 0.46, -winLen / 2 - 0.12, drapeMat, true, false);
+    addBox(west, 0.08, h * 0.92, 0.28, -w / 2 + 0.05, h * 0.46, winLen / 2 + 0.12, drapeMat, true, false);
+
+    // Architectural framed artwork on North wall
+    const artFrameMat = makeMat(wallMatDef.trimColor, 0.3, 0.7);
+    const artCanvasMat = new THREE.MeshStandardMaterial({ map: createTvArtTexture(), roughness: 0.5 });
+    addBox(north, 1.15, 0.82, 0.03, -w * 0.2, h * 0.58, -d / 2 + 0.015, artFrameMat, false, false);
+    addBox(north, 1.07, 0.74, 0.035, -w * 0.2, h * 0.58, -d / 2 + 0.018, artCanvasMat, false, false);
 
     this.wallRefs = { north, south, west, east };
     this.roomGroup.add(north, south, west, east);
+
+    // Multi-room interior partition walls & doorway headers
+    const { partitions, doorways } = getRoomPartitions(this.roomType, this.roomDims);
+    const partGroup = new THREE.Group();
+    for (const part of partitions) {
+      const pw = part.axis === 'z' ? (part.thickness || 0.12) : part.length;
+      const pd = part.axis === 'z' ? part.length : (part.thickness || 0.12);
+      addBox(partGroup, pw, h, pd, part.x, h / 2, part.z, wallMat, true, true);
+      addBox(partGroup, pw + 0.02, 0.1, pd + 0.02, part.x, 0.05, part.z, trimMat, false, true);
+    }
+    for (const door of doorways) {
+      const lintelH = Math.max(0.35, h - 2.15);
+      const lintelY = 2.15 + lintelH / 2;
+      addBox(partGroup, 0.16, lintelH, door.width, door.x, lintelY, door.z, wallMat, true, true);
+      addBox(partGroup, 0.18, 0.06, door.width + 0.04, door.x, 2.15, door.z, trimMat, false, false);
+    }
+    this.roomGroup.add(partGroup);
   }
 
-  syncState({ roomDims, themeId, items, selectedInstanceId, gridSnap }) {
+  rebuildCadGuides() {
+    while (this.cadGroup.children.length > 0) {
+      this.cadGroup.remove(this.cadGroup.children[0]);
+    }
+    if (!this.showDimensions) return;
+
+    const { width: w, depth: d } = this.roomDims;
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xc5a880, transparent: true, opacity: 0.75 });
+
+    // South perimeter dimension line
+    const sPts = [
+      new THREE.Vector3(-w / 2, 0.02, d / 2 + 0.35),
+      new THREE.Vector3(w / 2, 0.02, d / 2 + 0.35)
+    ];
+    this.cadGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(sPts), lineMat));
+    const widthLabel = createLabelSprite(`${w.toFixed(1)} m`);
+    widthLabel.position.set(0, 0.16, d / 2 + 0.55);
+    this.cadGroup.add(widthLabel);
+
+    // East perimeter dimension line
+    const ePts = [
+      new THREE.Vector3(w / 2 + 0.35, 0.02, -d / 2),
+      new THREE.Vector3(w / 2 + 0.35, 0.02, d / 2)
+    ];
+    this.cadGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ePts), lineMat));
+    const depthLabel = createLabelSprite(`${d.toFixed(1)} m`);
+    depthLabel.position.set(w / 2 + 0.65, 0.16, 0);
+    this.cadGroup.add(depthLabel);
+
+    // Selected item clearance guides to nearest walls
+    if (this.selectedInstanceId) {
+      const sel = this.items.find(i => i.instanceId === this.selectedInstanceId);
+      const cat = sel ? getCatalogItemById(sel.catalogId) : null;
+      if (sel && cat) {
+        const clearances = getWallClearancesCm(sel, this.roomDims);
+        const fp = getRotatedFootprint(cat, sel.rotationDeg || 0, sel.scale || 1);
+        const guideMat = new THREE.LineBasicMaterial({ color: 0xdfcaa7, transparent: true, opacity: 0.9 });
+
+        // Left wall guide
+        const leftEdge = sel.x - fp.width / 2;
+        if (clearances.left >= 15) {
+          this.cadGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(-w / 2, 0.04, sel.z),
+            new THREE.Vector3(leftEdge, 0.04, sel.z)
+          ]), guideMat));
+          const lbl = createLabelSprite(`${clearances.left} cm`, 'rgba(17,19,24,0.9)', '#f2efe9');
+          lbl.scale.set(0.7, 0.18, 1);
+          lbl.position.set((-w / 2 + leftEdge) / 2, 0.18, sel.z);
+          this.cadGroup.add(lbl);
+        }
+
+        // North wall guide
+        const northEdge = sel.z - fp.depth / 2;
+        if (clearances.north >= 15) {
+          this.cadGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(sel.x, 0.04, -d / 2),
+            new THREE.Vector3(sel.x, 0.04, northEdge)
+          ]), guideMat));
+          const lblN = createLabelSprite(`${clearances.north} cm`, 'rgba(17,19,24,0.9)', '#f2efe9');
+          lblN.scale.set(0.7, 0.18, 1);
+          lblN.position.set(sel.x, 0.18, (-d / 2 + northEdge) / 2);
+          this.cadGroup.add(lblN);
+        }
+      }
+    }
+  }
+
+  syncState({
+    roomType,
+    roomDims,
+    themeId,
+    floorId,
+    wallId,
+    lightingMood,
+    showDimensions,
+    autoTour,
+    items,
+    selectedInstanceId,
+    gridSnap
+  }) {
     let shellChanged = false;
+    let furnitureForce = false;
+
+    if (roomType && roomType !== this.roomType) {
+      this.roomType = roomType;
+      shellChanged = true;
+    }
+
     if (roomDims) {
       const next = clampDimensions(roomDims);
       if (
@@ -616,6 +1007,36 @@ export class Room3DViewport {
       if (nextTheme && nextTheme.id !== this.theme.id) {
         this.theme = nextTheme;
         shellChanged = true;
+        furnitureForce = true;
+      }
+    }
+
+    if (floorId && floorId !== this.floorId) {
+      this.floorId = floorId;
+      shellChanged = true;
+    }
+
+    if (wallId && wallId !== this.wallId) {
+      this.wallId = wallId;
+      shellChanged = true;
+    }
+
+    if (lightingMood && lightingMood !== this.lightingMood) {
+      this.lightingMood = lightingMood;
+      this.applyLightingMood();
+      shellChanged = true;
+      furnitureForce = true;
+    }
+
+    if (typeof showDimensions === 'boolean' && showDimensions !== this.showDimensions) {
+      this.showDimensions = showDimensions;
+    }
+
+    if (typeof autoTour === 'boolean') {
+      this.autoTour = autoTour;
+      if (this.controls) {
+        this.controls.autoRotate = autoTour;
+        this.controls.autoRotateSpeed = 0.9;
       }
     }
 
@@ -629,21 +1050,25 @@ export class Room3DViewport {
 
     if (Array.isArray(items)) {
       this.items = items;
-      this.rebuildFurniture(shellChanged);
+      this.rebuildFurniture(furnitureForce);
     }
 
     if (selectedInstanceId !== undefined) {
       this.selectedInstanceId = selectedInstanceId;
       this.updateSelectionOutline();
     }
+
+    this.rebuildCadGuides();
   }
 
   rebuildFurniture(forceAll = false) {
     const activeIds = new Set(this.items.map(i => i.instanceId));
 
-    // Remove stale meshes
     for (const [id, mesh] of this.meshMap.entries()) {
-      if (forceAll || !activeIds.has(id)) {
+      const targetItem = this.items.find(i => i.instanceId === id);
+      const needsReconstruct = forceAll || !activeIds.has(id) ||
+        (targetItem && (mesh.userData.finishId !== targetItem.finishId || mesh.userData.scale !== targetItem.scale));
+      if (needsReconstruct) {
         this.furnitureGroup.remove(mesh);
         this.meshMap.delete(id);
       }
@@ -654,8 +1079,10 @@ export class Room3DViewport {
       if (!group) {
         const cat = getCatalogItemById(item.catalogId);
         if (!cat) continue;
-        group = buildFurnitureGroup(cat, this.theme);
+        group = buildFurnitureGroup(cat, this.theme, item, this.lightingMood);
         group.userData.instanceId = item.instanceId;
+        group.userData.finishId = item.finishId || 'default';
+        group.userData.scale = item.scale || 1.0;
         this.furnitureGroup.add(group);
         this.meshMap.set(item.instanceId, group);
       }
@@ -677,8 +1104,9 @@ export class Room3DViewport {
     const mesh = this.meshMap.get(this.selectedInstanceId);
     if (!item || !mesh) return;
 
-    const colliding = checkCollision(item, this.items, item.instanceId);
-    const color = colliding ? 0xe05d5d : 0xc5a880;
+    const { partitions } = getRoomPartitions(this.roomType, this.roomDims);
+    const colliding = checkCollision(item, this.items, item.instanceId, 0.04, partitions);
+    const color = colliding ? 0xe05d5d : (item.locked ? 0x70b8ff : 0xc5a880);
 
     const box = new THREE.BoxHelper(mesh, color);
     this.selectionOutline = box;
@@ -691,32 +1119,36 @@ export class Room3DViewport {
     const maxDim = Math.max(w, d);
 
     if (mode === 'inside') {
-      // Eye-level inside the room near front-right corner looking diagonally across the interior
       this.cameraTween = {
-        pos: new THREE.Vector3(w * 0.36, Math.min(1.62, h * 0.58), d * 0.38),
-        target: new THREE.Vector3(-w * 0.14, 0.95, -d * 0.18),
+        pos: new THREE.Vector3(-w * 0.34, Math.min(1.62, h * 0.56), d * 0.36),
+        target: new THREE.Vector3(w * 0.14, 0.95, -d * 0.18),
         progress: 0
       };
     } else if (mode === 'top') {
       this.cameraTween = {
-        pos: new THREE.Vector3(0, maxDim * 1.45 + 1.5, 0.01),
+        pos: new THREE.Vector3(0, maxDim * 1.4 + 1.8, 0.01),
         target: new THREE.Vector3(0, 0, 0),
         progress: 0
       };
     } else if (mode === 'isometric') {
       this.cameraTween = {
-        pos: new THREE.Vector3(maxDim * 1.05, maxDim * 0.9, maxDim * 1.05),
+        pos: new THREE.Vector3(maxDim * 1.0, maxDim * 0.85, maxDim * 1.0),
         target: new THREE.Vector3(0, 0.6, 0),
         progress: 0
       };
     } else {
-      // Default comfortable 3D orbit
       this.cameraTween = {
-        pos: new THREE.Vector3(maxDim * 0.95, maxDim * 0.72, maxDim * 1.1),
-        target: new THREE.Vector3(0, 0.7, 0),
+        pos: new THREE.Vector3(maxDim * 0.9, maxDim * 0.72, maxDim * 1.05),
+        target: new THREE.Vector3(0, 0.65, 0),
         progress: 0
       };
     }
+  }
+
+  captureSnapshotDataUrl() {
+    if (!this.renderer || !this.scene || !this.camera) return null;
+    this.renderer.render(this.scene, this.camera);
+    return this.renderer.domElement.toDataURL('image/png');
   }
 
   getPointerNdc(clientX, clientY) {
@@ -755,11 +1187,14 @@ export class Room3DViewport {
       if (pickedId) {
         const item = this.items.find(i => i.instanceId === pickedId);
         const floorPt = this.getFloorPointFromClient(e.clientX, e.clientY);
-        if (item && floorPt) {
+        if (item && floorPt && !item.locked) {
           this.draggingItem = { ...item };
           this.dragOffset.set(item.x - floorPt.x, 0, item.z - floorPt.z);
           this.controls.enabled = false;
           dom.style.cursor = 'grabbing';
+          if (this.callbacks.onDragStart) {
+            this.callbacks.onDragStart(pickedId);
+          }
         }
         if (this.callbacks.onSelect) {
           this.callbacks.onSelect(pickedId);
@@ -814,7 +1249,7 @@ export class Room3DViewport {
     const onResize = () => {
       if (!this.container || !this.renderer || !this.camera) return;
       const w = this.container.clientWidth || 720;
-      const h = this.container.clientHeight || 520;
+      const h = this.container.clientHeight || 540;
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(w, h);
@@ -825,7 +1260,16 @@ export class Room3DViewport {
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('resize', onResize);
 
-    // Drag & drop from catalog directly onto 3D viewport
+    // WASD walking inside room
+    this.container.addEventListener('keydown', (e) => {
+      if (['w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
+        this.keysPressed.add(e.key.toLowerCase());
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      this.keysPressed.delete(e.key.toLowerCase());
+    });
+
     dom.addEventListener('dragover', (e) => {
       e.preventDefault();
       if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
@@ -840,6 +1284,25 @@ export class Room3DViewport {
         this.callbacks.onDropCatalogItem(catalogId, floorPt.x, floorPt.z);
       }
     });
+  }
+
+  applyWalkMovement() {
+    if (this.keysPressed.size === 0 || !this.camera || !this.controls) return;
+    const speed = 0.08;
+    const forward = new THREE.Vector3();
+    this.camera.getWorldDirection(forward);
+    forward.y = 0;
+    forward.normalize();
+    const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+
+    const delta = new THREE.Vector3();
+    if (this.keysPressed.has('w')) delta.addScaledVector(forward, speed);
+    if (this.keysPressed.has('s')) delta.addScaledVector(forward, -speed);
+    if (this.keysPressed.has('d')) delta.addScaledVector(right, speed);
+    if (this.keysPressed.has('a')) delta.addScaledVector(right, -speed);
+
+    this.camera.position.add(delta);
+    this.controls.target.add(delta);
   }
 
   updateWallVisibility() {
@@ -857,7 +1320,6 @@ export class Room3DViewport {
       return;
     }
 
-    // Dynamic cutaway: hide walls that sit directly between the camera and the interior
     this.wallRefs.north.visible = cz > -d / 2;
     this.wallRefs.south.visible = cz < d / 2;
     this.wallRefs.west.visible = cx > -w / 2;
@@ -879,6 +1341,7 @@ export class Room3DViewport {
       }
     }
 
+    this.applyWalkMovement();
     this.updateWallVisibility();
     this.controls.update();
     this.renderer.render(this.scene, this.camera);

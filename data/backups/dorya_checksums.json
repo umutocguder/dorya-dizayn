@@ -1,5 +1,23 @@
 [
   {
+    "timestamp": "2026-12-03T06:57:55.545Z",
+    "studioName": "Dorya Dizayn",
+    "projectsCount": 21,
+    "sha256": "b7d25c08af3f0564264b4932ef29027cfb4a5db0a84ffc15b3360631e172cc0d",
+    "fileSize": 37323,
+    "backupFile": "dorya_backup_2026-12-03T06-57-55-544Z.json",
+    "latestBackupFile": "dorya_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-12-03T06:57:55.259Z",
+    "studioName": "Dorya Dizayn",
+    "projectsCount": 21,
+    "sha256": "09a19f49eaa8124cc6e4d9f432e89557dd51a782dcb469235b7690d6e7ce6e3e",
+    "fileSize": 37323,
+    "backupFile": "dorya_backup_2026-12-03T06-57-55-257Z.json",
+    "latestBackupFile": "dorya_latest_backup.json"
+  },
+  {
     "timestamp": "2026-12-03T06:51:27.379Z",
     "studioName": "Dorya Dizayn",
     "projectsCount": 21,
@@ -249,24 +267,6 @@
     "sha256": "ff614f2279faaf3c9677223e9092165d981745b11d4ab42adf42dcb85e053d27",
     "fileSize": 37323,
     "backupFile": "dorya_backup_2026-10-24T15-17-30-519Z.json",
-    "latestBackupFile": "dorya_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-24T15:15:25.713Z",
-    "studioName": "Dorya Dizayn",
-    "projectsCount": 21,
-    "sha256": "ce0f8039e15365de9145f31e7ae46366ec439f34b873eb8968b2a3df6fb0f0fd",
-    "fileSize": 37323,
-    "backupFile": "dorya_backup_2026-10-24T15-15-25-712Z.json",
-    "latestBackupFile": "dorya_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-24T15:15:25.468Z",
-    "studioName": "Dorya Dizayn",
-    "projectsCount": 21,
-    "sha256": "64377efb75f4225dac9f9304a578e36c05f0d2b9b772acf60067d4169c95d54e",
-    "fileSize": 37323,
-    "backupFile": "dorya_backup_2026-10-24T15-15-25-467Z.json",
     "latestBackupFile": "dorya_latest_backup.json"
   }
 ]
