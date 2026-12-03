@@ -61,3 +61,18 @@ export function buildDirectCallUrl() {
   const phone = (STUDIO_METRICS.studioPhone || '03323200007').replace(/\D/g, '');
   return `tel:${phone}`;
 }
+
+export function buildRoomDesignWhatsAppUrl(summary = {}, lang = 'tr') {
+  const targetPhone = normalizePhone(STUDIO_METRICS.studioMobile || '05354031363');
+  const isEn = lang === 'en';
+  const header = isEn
+    ? `🏛️ *DORYA DESIGN — 3D STUDIO ROOM CONFIGURATION*`
+    : `🏛️ *DORYA DİZAYN — 3D STÜDYO ODA TASARIMIM*`;
+  const footer = isEn
+    ? `I configured this 3D layout on your website and would like to get a quote and 3D render review from Architect Aysun Özçelik.`
+    : `Web sitenizdeki 3D Tasarım Stüdyosu üzerinden hazırladığım bu oda planı için Mimar Aysun Özçelik'ten üretim & Nolte teklifi almak istiyorum.`;
+
+  const body = summary.summaryText || '';
+  const text = `${header}\n━━━━━━━━━━━━━━━━━━━━━━\n${body}\n━━━━━━━━━━━━━━━━━━━━━━\n${footer}`;
+  return `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`;
+}
