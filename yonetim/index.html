@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dorya Dizayn — Yönetim Paneli</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/yonetim/admin.css">
+</head>
+<body>
+  <div id="loginView" class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/favicon.svg" alt="Dorya Dizayn" class="auth-logo">
+        <div>
+          <span class="eyebrow">DORYA DİZAYN • CMS</span>
+          <h1>Yönetim Paneli</h1>
+        </div>
+      </div>
+      <p class="auth-desc">
+        Site içeriği, 3D Stüdyo kataloğu, projeler, gelen müşteri talepleri ve R2 medya kütüphanesini yönetmek için oturum açın.
+      </p>
+      <form id="loginForm" autocomplete="off">
+        <input type="text" id="loginWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-trap">
+        <div class="field">
+          <label for="loginPassword">Yönetici Parolası</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••••••" autofocus>
+        </div>
+        <div id="loginError" class="alert alert-error" hidden></div>
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-full">Güvenli Giriş Yap</button>
+      </form>
+      <div class="auth-footer">
+        <a href="/">← Ana Siteye Dön</a>
+        <span>PBKDF2 + HMAC-SHA256 Korumalı</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="appShell" class="admin-shell" hidden>
+    <header class="admin-topbar">
+      <div class="topbar-brand">
+        <img src="/favicon.svg" alt="Dorya Dizayn" class="topbar-logo">
+        <div>
+          <strong>Dorya Dizayn CMS</strong>
+          <span>Meram • Yönetim & Dinamik İçerik</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Canlı Siteyi Aç ↗</a>
+        <button type="button" id="refreshAllBtn" class="btn btn-outline btn-sm">Yenile</button>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">Çıkış</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs" id="adminTabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="inquiries">Talepler & 3D Planlar <span id="badgeNewLeads" class="tab-badge" hidden>0</span></button>
+      <button type="button" class="tab-btn" data-tab="projects">Projeler</button>
+      <button type="button" class="tab-btn" data-tab="collections">Koleksiyonlar (Nolte)</button>
+      <button type="button" class="tab-btn" data-tab="studio">3D Stüdyo Modülleri</button>
+      <button type="button" class="tab-btn" data-tab="layout">Sayfa Düzeni & Bölümler</button>
+      <button type="button" class="tab-btn" data-tab="textsTheme">Site Yazıları & Tema</button>
+      <button type="button" class="tab-btn" data-tab="mediaSecurity">Medya (R2) & Güvenlik</button>
+    </nav>
+
+    <main class="admin-main">
+      <!-- 1. TALEPLER / INQUIRIES -->
+      <section class="tab-panel active" data-panel="inquiries">
+        <div class="panel-head">
+          <div>
+            <h2>Müşteri Talepleri & 3D Tasarım Gelen Kutusu</h2>
+            <p>Keşif Sihirbazı, iletişim formu ve 3D Oda & Mutfak Stüdyosu'ndan gelen tüm kayıtlar burada toplanır.</p>
+          </div>
+          <div class="panel-controls">
+            <select id="inquiryStatusFilter" class="input-sm">
+              <option value="all">Tüm Durumlar</option>
+              <option value="new">Yeni</option>
+              <option value="contacted">Görüşüldü</option>
+              <option value="quoted">Teklif Verildi</option>
+              <option value="archived">Arşiv</option>
+            </select>
+          </div>
+        </div>
+        <div id="inquiriesList" class="cards-stack"></div>
+      </section>
+
+      <!-- 2. PROJELER -->
+      <section class="tab-panel" data-panel="projects" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>İmzalı Projeler Yönetimi</h2>
+            <p>Yerleşik portföy projelerini düzenleyebilir, gizleyebilir, geri yükleyebilir veya yeni proje ekleyebilirsiniz.</p>
+          </div>
+          <button type="button" id="addProjectBtn" class="btn btn-primary">+ Yeni Proje Ekle</button>
+        </div>
+        <div id="projectsAdminList" class="cards-grid"></div>
+      </section>
+
+      <!-- 3. KOLEKSİYONLAR -->
+      <section class="tab-panel" data-panel="collections" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Nolte & Dorya Koleksiyonları</h2>
+            <p>Anasayfadaki ürün sekmelerini, alt kategorileri ve kapak görsellerini dinamik olarak yönetin.</p>
+          </div>
+          <button type="button" id="addCollectionBtn" class="btn btn-primary">+ Yeni Koleksiyon</button>
+        </div>
+        <div id="collectionsAdminList" class="cards-grid"></div>
+      </section>
+
+      <!-- 4. 3D STÜDYO KATALOĞU -->
+      <section class="tab-panel" data-panel="studio" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>3D Oda & Mutfak Stüdyosu Modülleri</h2>
+            <p>Kullanıcıların 3D & 2D CAD sahnesine sürüklediği mobilya ve Nolte mutfak modüllerini özelleştirin veya yeni ölçü/ürün ekleyin.</p>
+          </div>
+          <button type="button" id="addStudioItemBtn" class="btn btn-primary">+ Yeni 3D Modül Ekle</button>
+        </div>
+        <div id="studioAdminList" class="cards-grid"></div>
+      </section>
+
+      <!-- 5. SAYFA DÜZENİ & ÖZEL BÖLÜMLER -->
+      <section class="tab-panel" data-panel="layout" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Sayfa Bölümleri Sıralaması & Özel Bölümler</h2>
+            <p>Ana sayfadaki bölümleri yukarı/aşağı taşıyın, gizleyin veya yeni özel içerik bölümleri oluşturun.</p>
+          </div>
+          <div class="panel-controls">
+            <button type="button" id="addCustomSectionBtn" class="btn btn-outline">+ Özel Bölüm Ekle</button>
+            <button type="button" id="resetLayoutBtn" class="btn btn-danger">Düzeni Sıfırla</button>
+            <button type="button" id="saveLayoutBtn" class="btn btn-primary">Düzeni Kaydet</button>
+          </div>
+        </div>
+        <div id="layoutList" class="layout-list"></div>
+      </section>
+
+      <!-- 6. SİTE YAZILARI & TEMA -->
+      <section class="tab-panel" data-panel="textsTheme" hidden>
+        <div class="two-col-layout">
+          <div class="surface-box">
+            <div class="panel-head compact">
+              <div>
+                <h2>Marka Teması & İletişim Ayarları</h2>
+                <p>Renk paleti, vitrin görselleri, iletişim numaraları ve sayaçlar.</p>
+              </div>
+              <div class="panel-controls">
+                <button type="button" id="resetThemeBtn" class="btn btn-danger btn-sm">Temayı Sıfırla</button>
+                <button type="button" id="saveThemeBtn" class="btn btn-primary btn-sm">Temayı Kaydet</button>
+              </div>
+            </div>
+            <div id="brandThemeForm" class="form-grid"></div>
+          </div>
+
+          <div class="surface-box">
+            <div class="panel-head compact">
+              <div>
+                <h2>Dinamik Site Metinleri (TR / EN)</h2>
+                <p>Tüm ana sayfa başlıklarını ve açıklamalarını kod yazmadan güncelleyin.</p>
+              </div>
+              <div class="panel-controls">
+                <input type="search" id="textSearchInput" class="input-sm" placeholder="Metin ara...">
+                <button type="button" id="resetTextsBtn" class="btn btn-danger btn-sm">Yazıları Sıfırla</button>
+                <button type="button" id="saveTextsBtn" class="btn btn-primary btn-sm">Yazıları Kaydet</button>
+              </div>
+            </div>
+            <div id="textGroupsContainer" class="text-groups"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MEDYA & GÜVENLİK -->
+      <section class="tab-panel" data-panel="mediaSecurity" hidden>
+        <div class="two-col-layout">
+          <div class="surface-box">
+            <div class="panel-head compact">
+              <div>
+                <h2>Cloudflare R2 Medya Kütüphanesi</h2>
+                <p>Görseller tarayıcıda otomatik WebP'ye dönüştürülüp küçültülerek yüklenir.</p>
+              </div>
+              <div class="panel-controls">
+                <select id="mediaFolderSelect" class="input-sm">
+                  <option value="projects">Projeler</option>
+                  <option value="collections">Koleksiyonlar</option>
+                  <option value="brand">Marka & Hero</option>
+                  <option value="general">Genel</option>
+                </select>
+                <label class="btn btn-primary btn-sm" for="mediaUploadInput">Görsel Yükle</label>
+                <input type="file" id="mediaUploadInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              </div>
+            </div>
+            <div id="mediaGrid" class="media-grid"></div>
+          </div>
+
+          <div class="surface-box">
+            <div class="panel-head compact">
+              <div>
+                <h2>Erişim Güvenliği & Oturum Kontrolü</h2>
+                <p>Parola değişikliği PBKDF2-SHA256 (100.000 tur) ile saklanır ve tüm mevcut oturumları sonlandırır.</p>
+              </div>
+            </div>
+            <div id="securityStatusBox" class="security-status-box"></div>
+            <form id="changePasswordForm" class="security-form">
+              <div class="field">
+                <label for="secCurrentPw">Mevcut Parola</label>
+                <input type="password" id="secCurrentPw" required>
+              </div>
+              <div class="field">
+                <label for="secNewPw">Yeni Parola (min. 10 karakter)</label>
+                <input type="password" id="secNewPw" required minlength="10">
+              </div>
+              <div class="field">
+                <label for="secConfirmPw">Yeni Parola (Tekrar)</label>
+                <input type="password" id="secConfirmPw" required minlength="10">
+              </div>
+              <button type="submit" class="btn btn-primary">Parolayı Güncelle</button>
+            </form>
+            <hr class="divider">
+            <div class="security-invalidate">
+              <h4>Aktif Oturumları Sonlandır</h4>
+              <p>Başka cihazlarda açık kalan tüm yönetim oturumlarını anında geçersiz kılar.</p>
+              <button type="button" id="invalidateSessionsBtn" class="btn btn-danger">Tüm Cihazlardan Çıkış Yap</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="adminModal" class="admin-modal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Düzenle</h3>
+        <button type="button" id="modalCloseBtn" class="btn-icon" aria-label="Kapat">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="adminToast" class="admin-toast" hidden></div>
+
+  <script type="module" src="/yonetim/admin.js"></script>
+</body>
+</html>

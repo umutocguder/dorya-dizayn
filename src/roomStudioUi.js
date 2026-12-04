@@ -41,6 +41,7 @@ import { Room2DBlueprint } from './room2dBlueprint.js';
 import { getLanguage, t } from './i18n.js';
 import { buildRoomDesignWhatsAppUrl } from './whatsappConsultant.js';
 import { logger } from './telemetry/logger.js';
+import { submitInquiryRecord } from './siteCms.js';
 
 const STUDIO_STORAGE_KEY = 'dorya_3d_studio_state_v2';
 const STUDIO_SAVED_DESIGNS_KEY = 'dorya_3d_saved_designs_v1';
@@ -1195,6 +1196,18 @@ export function initRoomStudio() {
         areaM2: summary.areaM2,
         itemCount: summary.itemCount
       });
+      submitInquiryRecord({
+        source: '3d_studio',
+        clientName: lang === 'en' ? '3D Studio Client' : '3D Stüdyo Müşterisi',
+        phone: '',
+        city: 'Konya',
+        projectType: state.roomType,
+        areaM2: summary.areaM2,
+        scopeId: 'concept-3d',
+        styleId: state.themeId || 'obsidian-walnut',
+        notes: summary.summaryText,
+        designToken: token || ''
+      });
       window.open(url, '_blank', 'noopener');
     });
   }
@@ -1230,5 +1243,12 @@ export function initRoomStudio() {
     renderAll();
   });
 
-  return { state, viewport, blueprint, history };
+  function refreshCatalog() {
+    renderCatalogGrid();
+    renderInspector();
+    renderPlacedSummary();
+    syncViews();
+  }
+
+  return { state, viewport, blueprint, history, refreshCatalog };
 }

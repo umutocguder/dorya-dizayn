@@ -230,7 +230,9 @@ export const TRANSLATIONS = {
     studioEmptySummary: "Henüz parça yerleştirilmedi. Soldan parça ekleyin veya 'Otomatik Dizayn Et' butonunu kullanın.",
     studioSendWhatsAppBtn: "3D Tasarımı Mimara Gönder (WhatsApp)",
     studioToWizardBtn: "Keşif Sihirbazına Aktar",
-    studioWebglFallback: "Tarayıcınızda 3D WebGL desteği başlatılamadı. Lütfen güncel bir tarayıcı ile deneyin."
+    studioWebglFallback: "Tarayıcınızda 3D WebGL desteği başlatılamadı. Lütfen güncel bir tarayıcı ile deneyin.",
+    inquirySentToast: "Talebiniz stüdyomuza kaydedildi, WhatsApp üzerinden devam ediliyor.",
+    footerAdminLink: "Yönetim Paneli"
   },
 
   en: {
@@ -454,7 +456,9 @@ export const TRANSLATIONS = {
     studioEmptySummary: "No pieces placed yet. Add items from the catalog or click 'Auto-Design Room'.",
     studioSendWhatsAppBtn: "Send 3D Plan to Architect (WhatsApp)",
     studioToWizardBtn: "Transfer to Consultation Wizard",
-    studioWebglFallback: "WebGL 3D rendering could not be initialized on this browser."
+    studioWebglFallback: "WebGL 3D rendering could not be initialized on this browser.",
+    inquirySentToast: "Your request was recorded by our studio, opening WhatsApp now.",
+    footerAdminLink: "Admin Panel"
   }
 };
 
@@ -516,12 +520,31 @@ export async function detectGeoCountryAsync(timeoutMs = 1200) {
 }
 
 let currentLanguage = DEFAULT_LANGUAGE;
+let runtimeTextOverrides = { tr: {}, en: {} };
+
+export function setRuntimeTextOverrides(overrides = {}) {
+  runtimeTextOverrides = {
+    tr: overrides && typeof overrides.tr === 'object' && overrides.tr ? { ...overrides.tr } : {},
+    en: overrides && typeof overrides.en === 'object' && overrides.en ? { ...overrides.en } : {}
+  };
+}
+
+function sanitizeInlineHtml(html) {
+  return String(html || '')
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+    .replace(/\son\w+\s*=/gi, ' data-blocked=')
+    .replace(/javascript:/gi, '#blocked:');
+}
 
 export function getLanguage() {
   return currentLanguage;
 }
 
 export function t(key, lang = currentLanguage) {
+  const customLangMap = runtimeTextOverrides[lang] || {};
+  if (typeof customLangMap[key] === 'string' && customLangMap[key].trim().length > 0) {
+    return customLangMap[key];
+  }
   const dictionary = TRANSLATIONS[lang] || TRANSLATIONS[DEFAULT_LANGUAGE];
   return dictionary[key] !== undefined ? dictionary[key] : (TRANSLATIONS[DEFAULT_LANGUAGE][key] || key);
 }
@@ -546,7 +569,7 @@ export function applyTranslations(lang = currentLanguage) {
       if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
         el.placeholder = translated;
       } else if (translated.includes('<') && translated.includes('>')) {
-        el.innerHTML = translated;
+        el.innerHTML = sanitizeInlineHtml(translated);
       } else {
         el.textContent = translated;
       }

@@ -163,7 +163,7 @@
   </div>
 
   <main>
-    <section class="hero-section">
+    <section class="hero-section" id="hero">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-meta-eyebrow">
@@ -183,15 +183,15 @@
 
           <div class="hero-stats">
             <div class="hero-stat-item">
-              <h4>16+</h4>
+              <h4 data-stat="exp">16+</h4>
               <p data-i18n="statExpLabel">Yıllık Deneyim</p>
             </div>
             <div class="hero-stat-item">
-              <h4>21+</h4>
+              <h4 data-stat="projects">21+</h4>
               <p data-i18n="statProjLabel">İmzalı Proje</p>
             </div>
             <div class="hero-stat-item">
-              <h4>28+</h4>
+              <h4 data-stat="refs">28+</h4>
               <p data-i18n="statRefLabel">Kurumsal Referans</p>
             </div>
           </div>
@@ -199,7 +199,7 @@
 
         <div class="hero-visual">
           <div class="hero-image-frame">
-            <img src="assets/images/projeler/yakapark-konutlari-dekorasyonu.jpg" alt="Yakapark Konutları İç Tasarım ve Dizayn" onerror="this.src='assets/images/hakkimizda.jpg'">
+            <img id="heroShowcaseImage" src="assets/images/projeler/yakapark-konutlari-dekorasyonu.jpg" alt="Yakapark Konutları İç Tasarım ve Dizayn" onerror="this.src='assets/images/hakkimizda.jpg'">
           </div>
           <div class="hero-floating-card">
             <span data-i18n="heroShowroomBadge">Showroom & Stüdyo</span>
@@ -213,7 +213,7 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-image-wrap">
-            <img src="assets/images/hakkimizda.jpg" alt="Dorya Dizayn Meram Showroom & Stüdyo" onerror="this.src='assets/images/projeler/villa-dekorasyonu.jpg'">
+            <img id="aboutShowcaseImage" src="assets/images/hakkimizda.jpg" alt="Dorya Dizayn Meram Showroom & Stüdyo" onerror="this.src='assets/images/projeler/villa-dekorasyonu.jpg'">
             <div class="about-badge" data-i18n="aboutBadge">Meram / Konya Showroom</div>
           </div>
 
@@ -655,6 +655,7 @@
 
         <div class="wizard-wrap">
           <form id="wizardForm">
+            <input type="text" id="wizardWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="clientNameInput" data-i18n="wizNameLabel">Adınız & Soyadınız</label>
@@ -757,7 +758,7 @@
               </div>
               <div class="contact-detail">
                 <h5 data-i18n="contactPhoneTitle">Telefon & Danışma</h5>
-                <p><a href="tel:03323200007" class="js-phone-link tnum">(0332) 320 00 07</a></p>
+                <p><a href="tel:03323200007" class="js-phone-link js-phone-text tnum">(0332) 320 00 07</a></p>
                 <span style="font-size: 0.78rem; color: var(--text-muted);" data-i18n="contactHours">Hafta içi & Cumartesi: 09:00 - 18:30</span>
               </div>
             </div>
@@ -768,7 +769,7 @@
               </div>
               <div class="contact-detail">
                 <h5 data-i18n="contactEmailTitle">E-Posta Adresi</h5>
-                <p><a href="mailto:info@doryamimarlik.com.tr">info@doryamimarlik.com.tr</a></p>
+                <p><a href="mailto:info@doryamimarlik.com.tr" class="js-email-link">info@doryamimarlik.com.tr</a></p>
               </div>
             </div>
 
@@ -788,6 +789,7 @@
           <div class="contact-info-card">
             <h4 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 20px;" data-i18n="contactFormTitle">Hızlı Mesaj Bırakın</h4>
             <form id="directContactForm">
+              <input type="text" id="directWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
               <div class="form-group">
                 <label class="form-label" for="directName" data-i18n="contactFormNameLabel">Adınız Soyadınız</label>
                 <input type="text" id="directName" class="form-control" required placeholder="Adınız Soyadınız" data-i18n-placeholder="contactFormNamePlaceholder">
@@ -836,6 +838,7 @@
             <li><a href="legal/kvkk.html">KVKK Aydınlatma Metni</a></li>
             <li><a href="legal/gizlilik.html">Gizlilik Politikası</a></li>
             <li><a href="legal/yasal-bilgilendirme.html">Yasal Bildirimler</a></li>
+            <li><a href="/yonetim/" data-i18n="footerAdminLink">Yönetim Paneli</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -843,7 +846,7 @@
           <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;" data-i18n="drawerAddress">
             Şeyh Sadrettin Mah. Ferit Paşa Cad. Meram / KONYA
           </p>
-          <p style="font-size: 0.85rem; color: var(--gold-primary); font-weight: 600;">
+          <p class="js-phone-text tnum" style="font-size: 0.85rem; color: var(--gold-primary); font-weight: 600;">
             (0332) 320 00 07
           </p>
         </div>
@@ -880,6 +883,8 @@
       </div>
     </div>
   </div>
+
+  <div id="siteToast" class="site-toast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="assets/app.js"></script>
 </body>

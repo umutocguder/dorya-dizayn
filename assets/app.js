@@ -43,23 +43,88 @@ import {
 } from '../src/i18n.js';
 
 import { initRoomStudio } from '../src/roomStudioUi.js';
+import { FURNITURE_CATALOG } from '../src/roomPlannerEngine.js';
+import {
+  fetchSiteConfig,
+  applyCmsLayout,
+  applyCmsTexts,
+  applyBrandTheme,
+  mergeCatalogItems,
+  mergeCmsProjects,
+  mergeCmsCollections,
+  submitInquiryRecord
+} from '../src/siteCms.js';
 
 const modalController = new PortfolioModalController();
+let toastTimer = null;
+let loadedSiteConfig = null;
+
+function showSiteToast(message, variant = 'success') {
+  const el = document.getElementById('siteToast');
+  if (!el) return;
+  el.textContent = message;
+  el.classList.remove('is-error', 'is-success', 'is-visible');
+  el.classList.add(variant === 'error' ? 'is-error' : 'is-success');
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('is-visible'));
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('is-visible');
+    setTimeout(() => {
+      if (!el.classList.contains('is-visible')) el.hidden = true;
+    }, 260);
+  }, 4200);
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   modalController.init();
   initLanguageSupport();
   initNavigation();
-  initRoomStudio();
-  initProjectsSection();
+  const studioCtrl = initRoomStudio();
+  const projectsCtrl = initProjectsSection();
   initBeforeAfterShowcase();
-  initCollectionsSection();
+  const collectionsCtrl = initCollectionsSection();
   initMediaTabs();
   initReferences();
   initConsultationWizard();
   initContactForm();
   initPhoneHotlines();
+
+  hydrateSiteCms({ studioCtrl, projectsCtrl, collectionsCtrl });
 });
+
+async function hydrateSiteCms({ studioCtrl, projectsCtrl, collectionsCtrl }) {
+  const cfg = await fetchSiteConfig();
+  if (!cfg) return;
+  loadedSiteConfig = cfg;
+
+  if (cfg.brandTheme) {
+    applyBrandTheme(cfg.brandTheme);
+    initPhoneHotlines();
+  }
+  if (cfg.texts) {
+    applyCmsTexts(cfg.texts);
+  }
+  if (cfg.layout) {
+    applyCmsLayout(cfg.layout);
+  }
+  if (Array.isArray(cfg.projects) && cfg.projects.length > 0) {
+    mergeCmsProjects(PROJECTS, cfg.projects);
+    projectsCtrl?.refresh?.();
+  }
+  if (Array.isArray(cfg.collections) && cfg.collections.length > 0) {
+    mergeCmsCollections(PRODUCT_COLLECTIONS, cfg.collections);
+    collectionsCtrl?.refresh?.();
+  }
+  if (Array.isArray(cfg.studioItems) && cfg.studioItems.length > 0) {
+    mergeCatalogItems(FURNITURE_CATALOG, cfg.studioItems);
+    studioCtrl?.refreshCatalog?.();
+  }
+
+  window.addEventListener('languageChanged', () => {
+    if (loadedSiteConfig?.layout) applyCmsLayout(loadedSiteConfig.layout);
+  });
+}
 
 function initLanguageSupport() {
   const initialLang = detectUserLanguage();
@@ -178,7 +243,10 @@ function initProjectsSection() {
           </div>
           <div class="project-info">
             <div class="project-meta-row">
-              <span>📍 ${p.location}</span>
+              <span class="project-loc-tag">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                ${p.location}
+              </span>
               <span>${p.year}</span>
             </div>
             <h3 class="project-name">${p.title}</h3>
@@ -217,6 +285,13 @@ function initProjectsSection() {
     renderFilters();
     render(currentCategory);
   });
+
+  return {
+    refresh() {
+      renderFilters();
+      render(currentCategory);
+    }
+  };
 }
 
 function initBeforeAfterShowcase() {
@@ -262,11 +337,16 @@ function initCollectionsSection() {
 
   let activeCollectionId = PRODUCT_COLLECTIONS[0].id;
 
-  navContainer.innerHTML = PRODUCT_COLLECTIONS.map((c, idx) => `
-    <button class="collection-tab-btn ${idx === 0 ? 'active' : ''}" data-id="${c.id}">
-      ${c.brand}
-    </button>
-  `).join('');
+  function renderTabs() {
+    if (!navContainer) return;
+    navContainer.innerHTML = PRODUCT_COLLECTIONS.map(c => `
+      <button class="collection-tab-btn ${c.id === activeCollectionId ? 'active' : ''}" data-id="${c.id}">
+        ${c.brand}
+      </button>
+    `).join('');
+  }
+
+  renderTabs();
 
   function renderCollection(id) {
     activeCollectionId = id;
@@ -314,6 +394,16 @@ function initCollectionsSection() {
   window.addEventListener('languageChanged', () => {
     renderCollection(activeCollectionId);
   });
+
+  return {
+    refresh() {
+      if (!PRODUCT_COLLECTIONS.some(c => c.id === activeCollectionId) && PRODUCT_COLLECTIONS[0]) {
+        activeCollectionId = PRODUCT_COLLECTIONS[0].id;
+      }
+      renderTabs();
+      renderCollection(activeCollectionId);
+    }
+  };
 }
 
 function initMediaTabs() {
@@ -487,15 +577,24 @@ function initConsultationWizard() {
       });
 
       if (!validation.isValid) {
-        alert(validation.errors.join('\n'));
+        showSiteToast(validation.errors.join(' • '), 'error');
         return;
       }
+
+      const hpVal = document.getElementById('wizardWebsite')?.value || '';
+      submitInquiryRecord({
+        source: 'wizard',
+        ...validation.sanitized,
+        notes,
+        website: hpVal
+      });
+      showSiteToast(t('inquirySentToast', currentLang), 'success');
 
       const url = buildWhatsAppConsultationUrl({
         ...validation.sanitized,
         lang: currentLang
       });
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener');
     });
   }
 }
@@ -524,15 +623,24 @@ function initContactForm() {
 
       const validation = validateInquiry(inquiry);
       if (!validation.isValid) {
-        alert(validation.errors.join('\n'));
+        showSiteToast(validation.errors.join(' • '), 'error');
         return;
       }
+
+      const hpVal = document.getElementById('directWebsite')?.value || '';
+      submitInquiryRecord({
+        source: 'contact_form',
+        ...validation.sanitized,
+        notes: message,
+        website: hpVal
+      });
+      showSiteToast(t('inquirySentToast', currentLang), 'success');
 
       const url = buildWhatsAppConsultationUrl({
         ...validation.sanitized,
         lang: currentLang
       });
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener');
     });
   }
 }
