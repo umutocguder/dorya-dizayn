@@ -154,8 +154,10 @@ export function initRoomStudio() {
     items: autoDesignRoom(defaultRoom.id, defaultRoom.defaultDims, 0)
   };
 
-  // Priority 1: Check URL ?design= or #design= token
+  // Priority 1: Check URL ?design=, ?room=, or #design= token
   let loadedFromShare = false;
+  let requestedRoomId = null;
+  let requestedAuto = false;
   try {
     const params = new URLSearchParams(window.location.search);
     const hashMatch = window.location.hash.match(/design=([A-Za-z0-9_-]+)/);
@@ -167,10 +169,19 @@ export function initRoomStudio() {
         loadedFromShare = true;
       }
     }
+    if (!loadedFromShare) {
+      const roomParam = params.get('room');
+      if (roomParam && ROOM_TYPES.some(r => r.id === roomParam)) {
+        requestedRoomId = roomParam;
+      }
+      if (params.get('auto') === '1') {
+        requestedAuto = true;
+      }
+    }
   } catch (_) {}
 
-  // Priority 2: Restore saved draft from localStorage
-  if (!loadedFromShare) {
+  // Priority 2: Restore saved draft from localStorage (unless ?room= or ?auto= requested)
+  if (!loadedFromShare && !requestedRoomId && !requestedAuto) {
     try {
       const raw = window.localStorage?.getItem(STUDIO_STORAGE_KEY);
       if (raw) {
@@ -193,6 +204,15 @@ export function initRoomStudio() {
         }
       }
     } catch (_) {}
+  }
+
+  if (requestedRoomId || requestedAuto) {
+    const targetRoom = ROOM_TYPES.find(r => r.id === (requestedRoomId || state.roomType)) || defaultRoom;
+    state.roomType = targetRoom.id;
+    state.dimensions = { ...targetRoom.defaultDims };
+    state.openings = getDefaultOpeningsForRoom(targetRoom.id);
+    if (requestedAuto) state.autoVariant += 1;
+    state.items = autoDesignRoom(targetRoom.id, state.dimensions, state.autoVariant);
   }
 
   const history = createHistoryStack(30);
@@ -245,6 +265,15 @@ export function initRoomStudio() {
     try {
       window.localStorage?.setItem(STUDIO_STORAGE_KEY, JSON.stringify(getSnapshot()));
     } catch (_) {}
+  }
+
+  if (requestedRoomId || requestedAuto) {
+    const targetRoom = ROOM_TYPES.find(r => r.id === (requestedRoomId || state.roomType)) || defaultRoom;
+    state.roomType = targetRoom.id;
+    state.dimensions = { ...targetRoom.defaultDims };
+    state.openings = getDefaultOpeningsForRoom(targetRoom.id);
+    if (requestedAuto) state.autoVariant += 1;
+    state.items = autoDesignRoom(targetRoom.id, state.dimensions, state.autoVariant);
   }
 
   function syncViews() {
@@ -898,7 +927,7 @@ export function initRoomStudio() {
     copyShareBtn.addEventListener('click', async () => {
       const token = encodeDesignToToken(state);
       if (!token) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}?design=${token}#tasarim-studyosu`;
+      const shareUrl = `${window.location.origin}/3d-studyo/?design=${token}`;
       try {
         await navigator.clipboard?.writeText(shareUrl);
         const orig = copyShareBtn.textContent;
@@ -1186,7 +1215,7 @@ export function initRoomStudio() {
       const lang = getLanguage();
       const summary = buildRoomDesignSummary(state, lang);
       const token = encodeDesignToToken(state);
-      const shareUrl = token ? `${window.location.origin}${window.location.pathname}?design=${token}#tasarim-studyosu` : '';
+      const shareUrl = token ? `${window.location.origin}/3d-studyo/?design=${token}` : '';
       const enriched = shareUrl
         ? { ...summary, summaryText: `${summary.summaryText}\n\n3D Link: ${shareUrl}` }
         : summary;
@@ -1216,9 +1245,27 @@ export function initRoomStudio() {
     sendToWizardBtn.addEventListener('click', () => {
       const lang = getLanguage();
       const summary = buildRoomDesignSummary(state, lang);
+      const wizardTarget = document.getElementById('kesif-sihirbazi');
       const areaEl = document.getElementById('areaInput');
       const notesEl = document.getElementById('notesInput');
       const typeEl = document.getElementById('projectTypeSelect');
+
+      logger.telemetry('ROOM_3D_TRANSFERRED_TO_WIZARD', {
+        roomType: state.roomType,
+        areaM2: summary.areaM2
+      });
+
+      if (!wizardTarget) {
+        try {
+          window.sessionStorage?.setItem('dorya_wizard_prefill', JSON.stringify({
+            areaM2: Math.max(20, Math.round(summary.areaM2)),
+            notes: summary.summaryText,
+            roomType: state.roomType
+          }));
+        } catch (_) {}
+        window.location.href = '/iletisim/#kesif-sihirbazi';
+        return;
+      }
 
       if (areaEl) {
         areaEl.value = String(Math.max(20, Math.round(summary.areaM2)));
@@ -1231,11 +1278,7 @@ export function initRoomStudio() {
         typeEl.value = 'Nolte Mutfak Renovasyonu';
       }
 
-      document.getElementById('kesif-sihirbazi')?.scrollIntoView({ behavior: 'smooth' });
-      logger.telemetry('ROOM_3D_TRANSFERRED_TO_WIZARD', {
-        roomType: state.roomType,
-        areaM2: summary.areaM2
-      });
+      wizardTarget.scrollIntoView({ behavior: 'smooth' });
     });
   }
 

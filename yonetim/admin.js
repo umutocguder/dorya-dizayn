@@ -295,7 +295,7 @@ function renderInquiries() {
           Tel: <strong>${esc(item.phone || '-')}</strong> • Şehir: ${esc(item.city || '-')} • Mekan: ${esc(item.project_type || '-')} (~${esc(item.area_m2 || '-')} m²)
         </div>
         ${item.notes ? `<p style="margin:4px 0;white-space:pre-line;color:var(--text);font-size:13px;">${esc(item.notes)}</p>` : ''}
-        ${item.design_token ? `<div><a href="/?design=${encodeURIComponent(item.design_token)}#tasarim-studyosu" target="_blank" rel="noopener" class="btn btn-outline btn-sm">3D Tasarımı Sahnede Aç ↗</a></div>` : ''}
+        ${item.design_token ? `<div><a href="/3d-studyo/?design=${encodeURIComponent(item.design_token)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">3D Tasarımı Sahnede Aç ↗</a></div>` : ''}
         <div class="cms-card-actions">
           <select class="input-sm js-inq-status">
             ${Object.entries(statusLabels).map(([k, l]) => `<option value="${k}" ${item.status === k ? 'selected' : ''}>${l}</option>`).join('')}
