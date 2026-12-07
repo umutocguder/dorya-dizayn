@@ -88,3 +88,22 @@ test('Brand Identity: Logo alternatives (dark & light) and Corporate Identity gu
   assert.ok(brandGuide.includes('js-brand-lang'), 'Brand guide must support TR/EN language toggle');
   assert.ok(brandGuide.includes('js-select-logo'), 'Brand guide must allow selecting logo alternatives');
 });
+
+test('Multi-page Architecture: Minimal homepage links cleanly to dedicated subpages and submenus', () => {
+  const pages = [
+    '3d-studyo/index.html',
+    'projeler/index.html',
+    'koleksiyonlar/index.html',
+    'hakkimizda/index.html',
+    'iletisim/index.html'
+  ];
+  for (const p of pages) {
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, p)), `Dedicated subpage "${p}" must exist`);
+  }
+
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('class="nav-submenu"'), 'Header must contain dropdown submenus');
+  assert.ok(indexHtml.includes('id="tasarim-studyosu-ozet"'), 'Homepage must include the 3D Evinizi Duzenleyin invitation block');
+  assert.ok(indexHtml.includes('data-limit="4"'), 'Homepage portfolio showcase must stay curated to 4 featured projects');
+  assert.ok(!indexHtml.includes('id="studio3dCanvas"'), 'Heavy inline 3D CAD canvas must live on /3d-studyo/ rather than cluttering homepage');
+});

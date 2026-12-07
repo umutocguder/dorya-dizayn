@@ -4,6 +4,13 @@
  * Licensed under 11Hopem Proprietary License.
  */
 
+function resolveAssetUrl(src) {
+  const s = String(src || '').trim();
+  if (!s) return '/assets/images/logo.png';
+  if (/^(https?:|data:|\/)/i.test(s)) return s;
+  return `/${s.replace(/^\.?\//, '')}`;
+}
+
 export class PortfolioModalController {
   constructor() {
     this.currentProject = null;
@@ -116,7 +123,7 @@ export class PortfolioModalController {
 
     this.thumbsEl.innerHTML = images.map((src, idx) => `
       <button class="modal-thumb-btn ${idx === this.currentImageIndex ? 'active' : ''}" data-index="${idx}">
-        <img src="${src}" alt="Thumb ${idx + 1}" loading="lazy" onerror="this.src='assets/images/logo.png'">
+        <img src="${resolveAssetUrl(src)}" alt="Thumb ${idx + 1}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
       </button>
     `).join('');
 
@@ -133,7 +140,7 @@ export class PortfolioModalController {
     if (!this.currentProject) return;
     const images = this.currentProject.images;
     const total = images.length || 1;
-    const curImg = images[this.currentImageIndex] || this.currentProject.coverImage;
+    const curImg = resolveAssetUrl(images[this.currentImageIndex] || this.currentProject.coverImage);
 
     if (this.imageEl) {
       this.imageEl.src = curImg;

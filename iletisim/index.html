@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>İletişim & Keşif Sihirbazı — Dorya Dizayn Meram Showroom</title>
+  <meta name="description" content="Konya Meram Dorya Dizayn showroomuna ulaşın, mimari keşif ve uygulama takvimi oluşturun.">
+  <meta name="theme-color" content="#090a0d">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var mod = params.get('mod');
+        var saved = window.localStorage.getItem('dorya_theme_mode');
+        var theme = mod === 'acik' || mod === 'light' ? 'light'
+          : (mod === 'koyu' || mod === 'dark' ? 'dark'
+          : (saved === 'light' || saved === 'dark' ? saved : 'dark'));
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-wrap"><img src="/favicon.svg" alt="Dorya Dizayn" class="brand-logo" width="36" height="36"><span class="brand-title" data-i18n="brandTitle">Dorya Dizayn</span></a>
+      <nav class="main-nav" id="mainNav">
+        <div class="nav-item">
+          <a href="/3d-studyo/" class="nav-link nav-link--has-sub"><span data-i18n="navStudio3d">3D Tasarım Stüdyosu</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/3d-studyo/" class="nav-sub-link" data-i18n="sub3dHome">3D Evinizi Düzenleyin</a><a href="/3d-studyo/?room=open-plan" class="nav-sub-link" data-i18n="sub3dOpenPlan">Açık Plan Ev & Yaşam</a><a href="/3d-studyo/?room=kitchen" class="nav-sub-link" data-i18n="sub3dKitchen">Nolte Mutfak Planla</a><a href="/3d-studyo/?room=villa-floor" class="nav-sub-link" data-i18n="sub3dVilla">Villa Tam Kat Tasarımı</a><a href="/3d-studyo/?auto=1" class="nav-sub-link" data-i18n="sub3dAuto">Otomatik Oda Dizaynı</a></div>
+        </div>
+        <div class="nav-item">
+          <a href="/projeler/" class="nav-link nav-link--has-sub"><span data-i18n="navProjects">Projeler</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/projeler/" class="nav-sub-link" data-i18n="subProjAll">Tüm Projeler (21)</a><a href="/projeler/?cat=residential" class="nav-sub-link" data-i18n="subProjVilla">Villa & Konutlar</a><a href="/projeler/#oncesi-sonrasi" class="nav-sub-link" data-i18n="subProjBeforeAfter">Öncesi & Sonrası</a><a href="/projeler/?cat=commercial" class="nav-sub-link" data-i18n="subProjCommercial">Ticari Mekanlar</a></div>
+        </div>
+        <div class="nav-item">
+          <a href="/koleksiyonlar/" class="nav-link nav-link--has-sub"><span data-i18n="navCollections">Koleksiyonlar</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/koleksiyonlar/?brand=nolte-kuchen" class="nav-sub-link" data-i18n="subCollKuechen">Nolte Küchen</a><a href="/koleksiyonlar/?brand=nolte-mobel" class="nav-sub-link" data-i18n="subCollMobel">Nolte Möbel</a><a href="/koleksiyonlar/?brand=trend-kuchen" class="nav-sub-link" data-i18n="subCollTrend">Trend Küchen</a><a href="/koleksiyonlar/?brand=masa-sandalye" class="nav-sub-link" data-i18n="subCollTable">Masa & Sandalye Grubu</a></div>
+        </div>
+        <div class="nav-item">
+          <a href="/hakkimizda/" class="nav-link nav-link--has-sub"><span data-i18n="navAbout">Hakkımızda</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/hakkimizda/" class="nav-sub-link" data-i18n="subAboutManifesto">Stüdyo & Manifesto</a><a href="/hakkimizda/#basin-sertifika" class="nav-sub-link" data-i18n="subAboutPress">Basında Biz & Sertifikalar</a><a href="/hakkimizda/#referanslar" class="nav-sub-link" data-i18n="subAboutRefs">Kurumsal Referanslar (28+)</a><a href="/kurumsal-kimlik/" class="nav-sub-link" data-i18n="footerBrandIdentity">Kurumsal Kimlik & Logolar</a></div>
+        </div>
+        <div class="nav-item">
+          <a href="/iletisim/" class="nav-link nav-link--has-sub active"><span data-i18n="navContact">İletişim</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/iletisim/#kesif-sihirbazi" class="nav-sub-link" data-i18n="subContactWizard">Keşif Sihirbazı</a><a href="/iletisim/#iletisim" class="nav-sub-link" data-i18n="subContactShowroom">Meram Showroom & Harita</a></div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Açık / Koyu Tema Değiştir">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <div class="lang-switcher" id="langSwitcherDesktop"><button type="button" class="lang-toggle-btn active" data-lang="tr">TR</button><button type="button" class="lang-toggle-btn" data-lang="en">EN</button></div>
+        <a href="/3d-studyo/" class="btn btn-primary nav-cta-btn" data-i18n="navStudio3d">3D Stüdyo</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <div class="mobile-drawer-brand"><img src="/favicon.svg" alt="Dorya Dizayn" class="mobile-drawer-logo" width="36" height="36"><span class="brand-title" data-i18n="brandTitle">Dorya Dizayn</span></div>
+      <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Menüyü Kapat"><span>&times;</span></button>
+    </div>
+    <div class="mobile-lang-wrap">
+      <button type="button" class="theme-toggle-btn" id="themeToggleMobile"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="theme-toggle-label">Açık Mod</span></button>
+      <div class="lang-switcher" id="langSwitcherMobile"><button type="button" class="lang-toggle-btn active" data-lang="tr">TR</button><button type="button" class="lang-toggle-btn" data-lang="en">EN</button></div>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="/" class="mobile-nav-link"><span>Ana Sayfa</span></a>
+      <a href="/3d-studyo/" class="mobile-nav-link"><span data-i18n="sub3dHome">3D Evinizi Düzenleyin</span></a>
+      <a href="/projeler/" class="mobile-nav-link"><span data-i18n="navProjects">Projelerimiz</span></a>
+      <a href="/koleksiyonlar/" class="mobile-nav-link"><span data-i18n="navCollections">Koleksiyonlar</span></a>
+      <a href="/hakkimizda/" class="mobile-nav-link"><span data-i18n="navAbout">Hakkımızda</span></a>
+      <a href="/iletisim/" class="mobile-nav-link"><span data-i18n="navContact">İletişim</span></a>
+    </div>
+  </div>
+
+  <main>
+    <div class="subpage-hero">
+      <div class="container">
+        <div class="subpage-breadcrumb"><a href="/">Dorya Dizayn</a> <span>/</span> <span data-i18n="navContact">İletişim</span></div>
+        <h1 class="subpage-title" data-i18n="wizTitle">Tasarım Keşif & Proje Sihirbazı</h1>
+        <p class="subpage-lead" data-i18n="wizSubtitle">Mekanınızın detaylarını ve stil tercihinizi belirleyin; şantiye takvimini önizleyin ve doğrudan stüdyomuza iletin.</p>
+      </div>
+    </div>
+
+    <section class="section-block" id="kesif-sihirbazi">
+      <div class="container">
+        <div class="wizard-wrap">
+          <form id="wizardForm">
+            <input type="text" id="wizardWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="clientNameInput" data-i18n="wizNameLabel">Adınız & Soyadınız</label><input type="text" id="clientNameInput" class="form-control" placeholder="Örn: Selin Yılmaz" data-i18n-placeholder="wizNamePlaceholder" required></div>
+              <div class="form-group"><label class="form-label" for="phoneInput" data-i18n="wizPhoneLabel">Telefon Numaranız</label><input type="tel" id="phoneInput" class="form-control" placeholder="05XX XXX XX XX" data-i18n-placeholder="wizPhonePlaceholder" required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="projectTypeSelect" data-i18n="wizTypeLabel">Mekan Türü</label><select id="projectTypeSelect" class="form-control"><option value="Müstakil Villa" data-i18n="wizTypeOpt1">Müstakil Villa</option><option value="Rezidans Daire" data-i18n="wizTypeOpt2">Rezidans Daire</option><option value="Mağaza & Butik" data-i18n="wizTypeOpt3">Mağaza & Butik</option><option value="Ticari Mağaza / Kafe" data-i18n="wizTypeOpt4">Ticari Mağaza / Kafe</option><option value="Nolte Mutfak Renovasyonu" data-i18n="wizTypeOpt5">Nolte Mutfak Renovasyonu</option></select></div>
+              <div class="form-group"><label class="form-label" for="cityInput" data-i18n="wizCityLabel">Proje Şehri / Bölgesi</label><input type="text" id="cityInput" class="form-control" value="Konya, Meram" required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="areaInput" data-i18n="wizAreaLabel">Mekan Büyüklüğü (m²)</label><input type="number" id="areaInput" class="form-control" value="180" min="20" max="2500"></div>
+              <div class="form-group"><label class="form-label" for="scopeSelect" data-i18n="wizScopeLabel">Hizmet Kapsamı</label><select id="scopeSelect" class="form-control"><option value="turnkey" data-i18n="wizScopeOpt1">Anahtar Teslim İnşaat, İmalat & Nolte Montajı</option><option value="concept-3d" data-i18n="wizScopeOpt2">Konsept Tasarım & 3D Modelleme</option><option value="implementation" data-i18n="wizScopeOpt3">Mimari Uygulama & Detay Paftaları</option><option value="consulting" data-i18n="wizScopeOpt4">Mimari Danışmanlık & Şantiye Denetimi</option></select></div>
+            </div>
+            <div class="form-group"><label class="form-label" data-i18n="wizStyleLabel">Tercih Edilen Mimari Çizgi</label><div class="style-grid" id="styleSelector"></div></div>
+            <div class="form-group"><label class="form-label" for="notesInput" data-i18n="wizNotesLabel">Özel İstekleriniz / Notlar</label><textarea id="notesInput" class="form-control" rows="3" placeholder="Örn: Ada mutfakta Nolte lake kapak ve doğal mermer tezgah istiyoruz..." data-i18n-placeholder="wizNotesPlaceholder"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;" data-i18n="wizBtnSubmit">WhatsApp ile Mimara İlet & Keşif Randevusu Al</button>
+          </form>
+
+          <div class="wizard-summary-box">
+            <div class="summary-header"><span class="section-eyebrow" data-i18n="wizProcessEyebrow">Öngörülen Süreç</span><h4 data-i18n="wizTimelineHeading">Uygulama Takvimi</h4><div class="summary-weeks-badge" id="summaryWeeks">Yaklaşık 12 Hafta</div></div>
+            <div id="summaryPhases"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="iletisim" style="background: var(--bg-surface);">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow" data-i18n="contactEyebrow">Bize Ulaşın</span>
+          <h2 class="section-title" data-i18n="contactTitle">Meram Showroom & İletişim</h2>
+          <p class="section-subtitle" data-i18n="contactSubtitle">Mimar Aysun Özçelik ve tasarım ekibimizle projelerinizi yüz yüze görüşmek için showroomumuza bekliyoruz.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <div class="contact-item"><div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="contact-detail"><h5 data-i18n="contactShowroomTitle">Showroom & Merkez Ofis</h5><p data-i18n="contactShowroomAddress">Şeyh Sadrettin Mah. Ferit Paşa Cad. 42040 Meram / KONYA</p><a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener" style="color: var(--gold-primary); font-size: 0.82rem; font-weight: 600; display: inline-block; margin-top: 6px;" data-i18n="contactMapsLink">Google Haritalar'da Aç →</a></div></div>
+            <div class="contact-item"><div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="contact-detail"><h5 data-i18n="contactPhoneTitle">Telefon & Danışma</h5><p><a href="tel:03323200007" class="js-phone-link js-phone-text tnum">(0332) 320 00 07</a></p><span style="font-size: 0.78rem; color: var(--text-muted);" data-i18n="contactHours">Hafta içi & Cumartesi: 09:00 - 18:30</span></div></div>
+            <div class="contact-item"><div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="contact-detail"><h5 data-i18n="contactEmailTitle">E-Posta Adresi</h5><p><a href="mailto:info@doryamimarlik.com.tr" class="js-email-link">info@doryamimarlik.com.tr</a></p></div></div>
+            <div class="contact-item"><div class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="2"/><line x1="15" y1="22" x2="15" y2="2"/><line x1="4" y1="12" x2="20" y2="12"/></svg></div><div class="contact-detail"><h5 data-i18n="contactCompanyTitle">Resmi Şirket Unvanı</h5><p style="font-size: 0.85rem; color: var(--text-muted);">DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ.</p></div></div>
+          </div>
+
+          <div class="contact-info-card">
+            <h4 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 20px;" data-i18n="contactFormTitle">Hızlı Mesaj Bırakın</h4>
+            <form id="directContactForm">
+              <input type="text" id="directWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <div class="form-group"><label class="form-label" for="directName" data-i18n="contactFormNameLabel">Adınız Soyadınız</label><input type="text" id="directName" class="form-control" required placeholder="Adınız Soyadınız" data-i18n-placeholder="contactFormNamePlaceholder"></div>
+              <div class="form-group"><label class="form-label" for="directPhone" data-i18n="contactFormPhoneLabel">Telefon Numaranız</label><input type="tel" id="directPhone" class="form-control" required placeholder="05XX XXX XX XX" data-i18n-placeholder="contactFormPhonePlaceholder"></div>
+              <div class="form-group"><label class="form-label" for="directMessage" data-i18n="contactFormMsgLabel">Mesajınız</label><textarea id="directMessage" class="form-control" rows="4" required placeholder="Projeniz hakkında kısa bilgi verin..." data-i18n-placeholder="contactFormMsgPlaceholder"></textarea></div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contactBtnSend">Mesajı Gönder</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p data-i18n="footerCopyright">© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.</p>
+        <p><a href="/kurumsal-kimlik/" data-i18n="footerBrandIdentity" style="color: var(--gold-primary); font-weight: 600;">Kurumsal Kimlik & Logolar</a></p>
+        <p data-i18n="footerDevBy">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">11Hopem</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="siteToast" class="site-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

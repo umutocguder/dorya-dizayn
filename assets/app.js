@@ -42,7 +42,6 @@ import {
   STORAGE_KEY
 } from '../src/i18n.js';
 
-import { initRoomStudio } from '../src/roomStudioUi.js';
 import { FURNITURE_CATALOG } from '../src/roomPlannerEngine.js';
 import {
   fetchSiteConfig,
@@ -58,6 +57,13 @@ import {
 const modalController = new PortfolioModalController();
 let toastTimer = null;
 let loadedSiteConfig = null;
+
+function resolveAssetUrl(url) {
+  const s = String(url || '').trim();
+  if (!s) return '/assets/images/logo.png';
+  if (/^(https?:|data:|\/)/i.test(s)) return s;
+  return `/${s.replace(/^\.?\//, '')}`;
+}
 
 function showSiteToast(message, variant = 'success') {
   const el = document.getElementById('siteToast');
@@ -77,11 +83,20 @@ function showSiteToast(message, variant = 'success') {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const curParams = new URLSearchParams(window.location.search);
+    if (curParams.has('design') && (window.location.pathname === '/' || window.location.pathname === '/index.html')) {
+      window.location.replace(`/3d-studyo/?design=${encodeURIComponent(curParams.get('design'))}`);
+      return;
+    }
+  } catch (_) {}
+
   modalController.init();
   initLanguageSupport();
   initThemeSupport();
   initNavigation();
-  const studioCtrl = initRoomStudio();
+
+  let studioCtrl = null;
   const projectsCtrl = initProjectsSection();
   initBeforeAfterShowcase();
   const collectionsCtrl = initCollectionsSection();
@@ -91,10 +106,26 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initPhoneHotlines();
 
-  hydrateSiteCms({ studioCtrl, projectsCtrl, collectionsCtrl });
+  const ctx = {
+    get studioCtrl() { return studioCtrl; },
+    projectsCtrl,
+    collectionsCtrl
+  };
+
+  if (document.getElementById('tasarim-studyosu')) {
+    import('../src/roomStudioUi.js').then(({ initRoomStudio }) => {
+      studioCtrl = initRoomStudio();
+      if (loadedSiteConfig?.studioItems?.length) {
+        studioCtrl?.refreshCatalog?.();
+      }
+    });
+  }
+
+  hydrateSiteCms(ctx);
 });
 
-async function hydrateSiteCms({ studioCtrl, projectsCtrl, collectionsCtrl }) {
+async function hydrateSiteCms(ctx) {
+  const { projectsCtrl, collectionsCtrl } = ctx;
   const cfg = await fetchSiteConfig();
   if (!cfg) return;
   loadedSiteConfig = cfg;
@@ -106,7 +137,7 @@ async function hydrateSiteCms({ studioCtrl, projectsCtrl, collectionsCtrl }) {
   if (cfg.texts) {
     applyCmsTexts(cfg.texts);
   }
-  if (cfg.layout) {
+  if (cfg.layout && document.getElementById('hero')) {
     applyCmsLayout(cfg.layout);
   }
   if (Array.isArray(cfg.projects) && cfg.projects.length > 0) {
@@ -119,7 +150,7 @@ async function hydrateSiteCms({ studioCtrl, projectsCtrl, collectionsCtrl }) {
   }
   if (Array.isArray(cfg.studioItems) && cfg.studioItems.length > 0) {
     mergeCatalogItems(FURNITURE_CATALOG, cfg.studioItems);
-    studioCtrl?.refreshCatalog?.();
+    ctx.studioCtrl?.refreshCatalog?.();
   }
 
   window.addEventListener('languageChanged', () => {
@@ -288,12 +319,21 @@ function initNavigation() {
 function initProjectsSection() {
   const filterContainer = document.getElementById('projectFilterBar');
   const gridContainer = document.getElementById('projectsMasonry');
-  if (!filterContainer || !gridContainer) return;
+  if (!gridContainer) return;
 
   let currentCategory = 'all';
+  try {
+    const reqCat = new URLSearchParams(window.location.search).get('cat');
+    if (reqCat && PROJECT_CATEGORIES.some(c => c.id === reqCat)) {
+      currentCategory = reqCat;
+    }
+  } catch (_) {}
+
   const validCategories = PROJECT_CATEGORIES.filter(c => c.id !== 'kitchen-living');
+  const limitCount = Number(gridContainer.dataset.limit || 0);
 
   function renderFilters() {
+    if (!filterContainer) return;
     const isEn = getLanguage() === 'en';
     filterContainer.innerHTML = validCategories.map((cat) => {
       const isActive = cat.id === currentCategory;
@@ -309,9 +349,10 @@ function initProjectsSection() {
   function render(category = 'all') {
     currentCategory = category;
     const isEn = getLanguage() === 'en';
-    const items = category === 'all'
+    const filtered = category === 'all'
       ? PROJECTS
       : PROJECTS.filter(p => p.category === category);
+    const items = limitCount > 0 ? filtered.slice(0, limitCount) : filtered;
 
     gridContainer.innerHTML = items.map(p => {
       const catObj = PROJECT_CATEGORIES.find(c => c.id === p.category);
@@ -322,7 +363,7 @@ function initProjectsSection() {
       return `
         <article class="project-card" data-id="${p.id}">
           <div class="project-thumbnail">
-            <img src="${p.coverImage}" alt="${p.title}" loading="lazy" onerror="this.src='assets/images/logo.png'">
+            <img src="${resolveAssetUrl(p.coverImage)}" alt="${p.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
             <span class="project-category-pill">${catLabel}</span>
             <span class="project-count-pill">${p.images.length || 1} ${photosText}</span>
           </div>
@@ -356,15 +397,17 @@ function initProjectsSection() {
   }
 
   renderFilters();
-  render('all');
+  render(currentCategory);
 
-  filterContainer.addEventListener('click', (e) => {
-    const btn = e.target.closest('.filter-btn');
-    if (!btn) return;
-    filterContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    render(btn.dataset.category);
-  });
+  if (filterContainer) {
+    filterContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      filterContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render(btn.dataset.category);
+    });
+  }
 
   window.addEventListener('languageChanged', () => {
     renderFilters();
@@ -407,8 +450,8 @@ function initBeforeAfterShowcase() {
     const selected = BEFORE_AFTER_SHOWCASE.find(item => item.id === btn.dataset.id);
     if (!selected) return;
 
-    if (beforeImg) beforeImg.src = selected.beforeImage;
-    if (afterImg) afterImg.src = selected.afterImage;
+    if (beforeImg) beforeImg.src = resolveAssetUrl(selected.beforeImage);
+    if (afterImg) afterImg.src = resolveAssetUrl(selected.afterImage);
 
     if (overlay) overlay.style.width = '50%';
     if (handle) handle.style.left = '50%';
@@ -421,6 +464,12 @@ function initCollectionsSection() {
   if (!navContainer || !displayContainer) return;
 
   let activeCollectionId = PRODUCT_COLLECTIONS[0].id;
+  try {
+    const reqBrand = new URLSearchParams(window.location.search).get('brand');
+    if (reqBrand && PRODUCT_COLLECTIONS.some(c => c.id === reqBrand)) {
+      activeCollectionId = reqBrand;
+    }
+  } catch (_) {}
 
   function renderTabs() {
     if (!navContainer) return;
@@ -444,7 +493,7 @@ function initCollectionsSection() {
     displayContainer.innerHTML = `
       <div class="collection-detail-card">
         <div class="collection-img-wrap">
-          <img src="${col.image}" alt="${col.brand}" loading="lazy" onerror="this.src='assets/images/logo.png'">
+          <img src="${resolveAssetUrl(col.image)}" alt="${col.brand}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
         </div>
         <div class="collection-info-wrap">
           <span class="collection-brand-pill">${originPill}</span>
@@ -498,9 +547,9 @@ function initMediaTabs() {
 
   if (pressGrid) {
     pressGrid.innerHTML = PRESS_FEATURES.map(item => `
-      <div class="media-card" data-img="${item.image}" data-title="${item.title}" data-desc="${item.source}">
+      <div class="media-card" data-img="${resolveAssetUrl(item.image)}" data-title="${item.title}" data-desc="${item.source}">
         <div class="media-thumb">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='assets/images/logo.png'">
+          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
         </div>
         <div class="media-caption">
           <span>${item.source}</span>
@@ -516,9 +565,9 @@ function initMediaTabs() {
     const subLabel = isEn ? 'Official Registry & Certificate' : 'Resmi Tescil & Belge';
     const descAttr = isEn ? 'Dorya Authorized Dealership & Registry Document' : 'Dorya Dizayn Yetkili Tescil Belgesi';
     certsGrid.innerHTML = CERTIFICATES.map(item => `
-      <div class="media-card" data-img="${item.image}" data-title="${item.title}" data-desc="${descAttr}">
+      <div class="media-card" data-img="${resolveAssetUrl(item.image)}" data-title="${item.title}" data-desc="${descAttr}">
         <div class="media-thumb">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='assets/images/logo.png'">
+          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
         </div>
         <div class="media-caption">
           <span>${subLabel}</span>
@@ -571,7 +620,7 @@ function initReferences() {
     const imgIndex = (idx % 31) + 1;
     return `
       <div class="ref-card" title="${firm}">
-        <img src="assets/images/referanslar/${imgIndex}.jpg" alt="${firm}" loading="lazy" onerror="this.style.display='none'">
+        <img src="/assets/images/referanslar/${imgIndex}.jpg" alt="${firm}" loading="lazy" onerror="this.style.display='none'">
         <span>${firm}</span>
       </div>
     `;
@@ -585,6 +634,19 @@ function initConsultationWizard() {
   const styleContainer = document.getElementById('styleSelector');
   const summaryWeeks = document.getElementById('summaryWeeks');
   const summaryPhases = document.getElementById('summaryPhases');
+
+  try {
+    const prefillRaw = window.sessionStorage?.getItem('dorya_wizard_prefill');
+    if (prefillRaw && form) {
+      const pf = JSON.parse(prefillRaw);
+      if (areaInput && pf.areaM2) areaInput.value = String(pf.areaM2);
+      const notesEl = document.getElementById('notesInput');
+      if (notesEl && pf.notes) notesEl.value = pf.notes;
+      const typeEl = document.getElementById('projectTypeSelect');
+      if (typeEl && pf.roomType === 'kitchen') typeEl.value = 'Nolte Mutfak Renovasyonu';
+      window.sessionStorage.removeItem('dorya_wizard_prefill');
+    }
+  } catch (_) {}
 
   let selectedStyle = DESIGN_STYLES[0].id;
 

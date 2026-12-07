@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Projeler & Dönüşümler — Dorya Dizayn Portföyü</title>
+  <meta name="description" content="Mimar Aysun Özçelik imzalı 21 tamamlanmış villa, konut ve ticari iç mimari projesi ile öncesi/sonrası dönüşümleri.">
+  <meta name="theme-color" content="#090a0d">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var mod = params.get('mod');
+        var saved = window.localStorage.getItem('dorya_theme_mode');
+        var theme = mod === 'acik' || mod === 'light' ? 'light'
+          : (mod === 'koyu' || mod === 'dark' ? 'dark'
+          : (saved === 'light' || saved === 'dark' ? saved : 'dark'));
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-wrap"><img src="/favicon.svg" alt="Dorya Dizayn" class="brand-logo" width="36" height="36"><span class="brand-title" data-i18n="brandTitle">Dorya Dizayn</span></a>
+      <nav class="main-nav" id="mainNav">
+        <div class="nav-item">
+          <a href="/3d-studyo/" class="nav-link nav-link--has-sub"><span data-i18n="navStudio3d">3D Tasarım Stüdyosu</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/3d-studyo/" class="nav-sub-link" data-i18n="sub3dHome">3D Evinizi Düzenleyin</a><a href="/3d-studyo/?room=open-plan" class="nav-sub-link" data-i18n="sub3dOpenPlan">Açık Plan Ev & Yaşam</a><a href="/3d-studyo/?room=kitchen" class="nav-sub-link" data-i18n="sub3dKitchen">Nolte Mutfak Planla</a><a href="/3d-studyo/?room=villa-floor" class="nav-sub-link" data-i18n="sub3dVilla">Villa Tam Kat Tasarımı</a><a href="/3d-studyo/?auto=1" class="nav-sub-link" data-i18n="sub3dAuto">Otomatik Oda Dizaynı</a></div>
+        </div>
+        <div class="nav-item">
+          <a href="/projeler/" class="nav-link nav-link--has-sub active"><span data-i18n="navProjects">Projeler</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/projeler/" class="nav-sub-link" data-i18n="subProjAll">Tüm Projeler (21)</a><a href="/projeler/?cat=residential" class="nav-sub-link" data-i18n="subProjVilla">Villa & Konutlar</a><a href="/projeler/#oncesi-sonrasi" class="nav-sub-link" data-i18n="subProjBeforeAfter">Öncesi & Sonrası</a><a href="/projeler/?cat=commercial" class="nav-sub-link" data-i18n="subProjCommercial">Ticari Mekanlar</a></div>
+        </div>
+        <div class="nav-item">
+          <a href="/koleksiyonlar/" class="nav-link nav-link--has-sub"><span data-i18n="navCollections">Koleksiyonlar</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/koleksiyonlar/?brand=nolte-kuchen" class="nav-sub-link" data-i18n="subCollKuechen">Nolte Küchen</a><a href="/koleksiyonlar/?brand=nolte-mobel" class="nav-sub-link" data-i18n="subCollMobel">Nolte Möbel</a><a href="/koleksiyonlar/?brand=trend-kuchen" class="nav-sub-link" data-i18n="subCollTrend">Trend Küchen</a><a href="/koleksiyonlar/?brand=masa-sandalye" class="nav-sub-link" data-i18n="subCollTable">Masa & Sandalye Grubu</a></div>
+        </div>
+        <div class="nav-item">
+          <a href="/hakkimizda/" class="nav-link nav-link--has-sub"><span data-i18n="navAbout">Hakkımızda</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/hakkimizda/" class="nav-sub-link" data-i18n="subAboutManifesto">Stüdyo & Manifesto</a><a href="/hakkimizda/#basin-sertifika" class="nav-sub-link" data-i18n="subAboutPress">Basında Biz & Sertifikalar</a><a href="/hakkimizda/#referanslar" class="nav-sub-link" data-i18n="subAboutRefs">Kurumsal Referanslar (28+)</a><a href="/kurumsal-kimlik/" class="nav-sub-link" data-i18n="footerBrandIdentity">Kurumsal Kimlik & Logolar</a></div>
+        </div>
+        <div class="nav-item">
+          <a href="/iletisim/" class="nav-link nav-link--has-sub"><span data-i18n="navContact">İletişim</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-submenu"><a href="/iletisim/#kesif-sihirbazi" class="nav-sub-link" data-i18n="subContactWizard">Keşif Sihirbazı</a><a href="/iletisim/#iletisim" class="nav-sub-link" data-i18n="subContactShowroom">Meram Showroom & Harita</a></div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Açık / Koyu Tema Değiştir">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <div class="lang-switcher" id="langSwitcherDesktop"><button type="button" class="lang-toggle-btn active" data-lang="tr">TR</button><button type="button" class="lang-toggle-btn" data-lang="en">EN</button></div>
+        <a href="/iletisim/#kesif-sihirbazi" class="btn btn-primary nav-cta-btn" data-i18n="btnInquiry">Keşif İste</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <div class="mobile-drawer-brand"><img src="/favicon.svg" alt="Dorya Dizayn" class="mobile-drawer-logo" width="36" height="36"><span class="brand-title" data-i18n="brandTitle">Dorya Dizayn</span></div>
+      <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Menüyü Kapat"><span>&times;</span></button>
+    </div>
+    <div class="mobile-lang-wrap">
+      <button type="button" class="theme-toggle-btn" id="themeToggleMobile"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="theme-toggle-label">Açık Mod</span></button>
+      <div class="lang-switcher" id="langSwitcherMobile"><button type="button" class="lang-toggle-btn active" data-lang="tr">TR</button><button type="button" class="lang-toggle-btn" data-lang="en">EN</button></div>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="/" class="mobile-nav-link"><span>Ana Sayfa</span></a>
+      <a href="/3d-studyo/" class="mobile-nav-link"><span data-i18n="sub3dHome">3D Evinizi Düzenleyin</span></a>
+      <a href="/projeler/" class="mobile-nav-link"><span data-i18n="navProjects">Projelerimiz</span></a>
+      <a href="/koleksiyonlar/" class="mobile-nav-link"><span data-i18n="navCollections">Koleksiyonlar</span></a>
+      <a href="/hakkimizda/" class="mobile-nav-link"><span data-i18n="navAbout">Hakkımızda</span></a>
+      <a href="/iletisim/" class="mobile-nav-link"><span data-i18n="navContact">İletişim</span></a>
+    </div>
+  </div>
+
+  <main>
+    <div class="subpage-hero">
+      <div class="container">
+        <div class="subpage-breadcrumb"><a href="/">Dorya Dizayn</a> <span>/</span> <span data-i18n="navProjects">Projeler</span></div>
+        <h1 class="subpage-title" data-i18n="projTitle">İmzalı Tasarım ve Dizayn Projelerimiz</h1>
+        <p class="subpage-lead" data-i18n="projSubtitle">Aysun Özçelik ve ekibimizin Konya Meram, Ankara Çankaya, Antalya ve Fransa'da hayata geçirdiği lüks konut, müstakil villa, rezidans ve seçkin ticari mekan dizayn uygulamalarımız.</p>
+      </div>
+    </div>
+
+    <section class="section-block" id="projeler">
+      <div class="container">
+        <div class="portfolio-filter-wrapper"><div class="portfolio-filter-bar" id="projectFilterBar"></div></div>
+        <div class="projects-masonry" id="projectsMasonry"></div>
+      </div>
+    </section>
+
+    <section class="section-block ba-section" id="oncesi-sonrasi" style="background: var(--bg-surface);">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow" data-i18n="baEyebrow">Dorya Dizayn ile Dönüşüm</span>
+          <h2 class="section-title" data-i18n="baTitle">Öncesi & Sonrası Karşılaştırması</h2>
+          <p class="section-subtitle" data-i18n="baSubtitle">Eski ve standart mekanların Dorya Dizayn dokunuşlarıyla nasıl prestijli yaşam alanlarına dönüştüğünü projeyi seçerek kaydırıcı ile keşfedin.</p>
+        </div>
+        <div class="ba-switcher" id="baSwitcher"></div>
+        <div class="ba-container" id="beforeAfterSlider">
+          <div class="ba-slider">
+            <img src="/assets/images/projeler/antalya-oncesi-sonrasi.jpg" alt="Sonrası: Dönüşüm" class="ba-image" id="baAfterImg">
+            <div class="ba-overlay" id="baOverlay">
+              <img src="/assets/images/projeler/antalya-villa/1.jpg" alt="Öncesi: Orijinal Durum" class="ba-image" id="baBeforeImg">
+              <span class="ba-label before" data-i18n="baBeforeLabel">Öncesi</span>
+            </div>
+            <span class="ba-label after" data-i18n="baAfterLabel">Sonrası (Uygulama)</span>
+            <div class="ba-handle" id="baHandle"><div class="ba-handle-btn" aria-label="Görseli Kaydır"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><line x1="3" y1="12" x2="21" y2="12"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p data-i18n="footerCopyright">© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.</p>
+        <p><a href="/kurumsal-kimlik/" data-i18n="footerBrandIdentity" style="color: var(--gold-primary); font-weight: 600;">Kurumsal Kimlik & Logolar</a></p>
+        <p data-i18n="footerDevBy">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">11Hopem</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-container" id="projectModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content-wrap">
+      <div class="modal-header"><div class="modal-header-info"><h3 class="modal-title">Proje Detayı</h3><p class="modal-meta">Meram / Konya</p></div><button class="modal-close" aria-label="Kapat">×</button></div>
+      <div class="modal-body"><button class="modal-nav-btn modal-prev" aria-label="Önceki Görsel">‹</button><img src="" alt="" class="modal-current-image"><button class="modal-nav-btn modal-next" aria-label="Sonraki Görsel">›</button></div>
+      <div class="modal-footer"><div class="modal-footer-meta"><div class="modal-image-caption">Proje Açıklaması</div><div class="modal-counter">1 / 1</div></div><div class="modal-thumbs"></div></div>
+    </div>
+  </div>
+  <div id="siteToast" class="site-toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
