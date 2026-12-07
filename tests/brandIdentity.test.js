@@ -53,4 +53,30 @@ test('Brand Identity: index.html implements Rule 13 strict 1:1 identity between 
   assert.ok(indexHtml.includes('<img src="/favicon.svg" alt="Dorya Dizayn" class="brand-logo" width="36" height="36">'));
   assert.ok(indexHtml.includes('<img src="/favicon.svg" alt="Dorya Dizayn" class="mobile-drawer-logo" width="36" height="36">'));
   assert.ok(indexHtml.includes('<img src="/favicon.svg" alt="Dorya Dizayn" style="width: 38px; height: 38px; border-radius: 8px;">'));
+  assert.ok(indexHtml.includes('id="themeToggleBtn"'), 'Header must expose Dark/Light theme toggle button');
+  assert.ok(indexHtml.includes('href="/kurumsal-kimlik/"'), 'Footer must link to Corporate Identity guide');
+});
+
+test('Brand Identity: Logo alternatives (dark & light) and Corporate Identity guide exist', () => {
+  const identityFiles = [
+    'kurumsal-kimlik/index.html',
+    'assets/icons/logo-alt-pylon.svg',
+    'assets/icons/logo-alt-pylon-light.svg',
+    'assets/icons/logo-alt-portal.svg',
+    'assets/icons/logo-alt-portal-light.svg',
+    'assets/icons/logo-alt-grid.svg',
+    'assets/icons/logo-alt-grid-light.svg'
+  ];
+
+  for (const relPath of identityFiles) {
+    const fullPath = path.join(ROOT_DIR, relPath);
+    assert.ok(fs.existsSync(fullPath), `Identity asset "${relPath}" must exist`);
+    assert.ok(fs.statSync(fullPath).size > 200, `Identity asset "${relPath}" must not be empty`);
+  }
+
+  const brandGuide = fs.readFileSync(path.join(ROOT_DIR, 'kurumsal-kimlik/index.html'), 'utf8');
+  assert.ok(brandGuide.includes('DORYA MİMARLIK'), 'Brand guide must cover Dorya Mimarlık corporate entity');
+  assert.ok(brandGuide.includes('brandThemeToggle'), 'Brand guide must support Dark/Light theme toggle');
+  assert.ok(brandGuide.includes('js-brand-lang'), 'Brand guide must support TR/EN language toggle');
+  assert.ok(brandGuide.includes('js-select-logo'), 'Brand guide must allow selecting logo alternatives');
 });

@@ -79,6 +79,7 @@ function showSiteToast(message, variant = 'success') {
 document.addEventListener('DOMContentLoaded', () => {
   modalController.init();
   initLanguageSupport();
+  initThemeSupport();
   initNavigation();
   const studioCtrl = initRoomStudio();
   const projectsCtrl = initProjectsSection();
@@ -126,6 +127,83 @@ async function hydrateSiteCms({ studioCtrl, projectsCtrl, collectionsCtrl }) {
   });
 }
 
+function initThemeSupport() {
+  const THEME_KEY = 'dorya_theme_mode';
+  const LOGO_KEY = 'dorya_logo_variant';
+  const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyBrandLogoVariant(theme) {
+    let variant = 'pylon';
+    try {
+      const savedLogo = window.localStorage.getItem(LOGO_KEY);
+      if (savedLogo === 'pylon' || savedLogo === 'portal' || savedLogo === 'grid') {
+        variant = savedLogo;
+      }
+    } catch (_) {}
+
+    let src = '/favicon.svg';
+    if (theme === 'light') {
+      src = `/assets/icons/logo-alt-${variant}-light.svg`;
+    } else if (variant !== 'pylon') {
+      src = `/assets/icons/logo-alt-${variant}.svg`;
+    }
+
+    document.querySelectorAll('.brand-logo, .mobile-drawer-logo, .site-footer .footer-top img').forEach(img => {
+      img.src = src;
+    });
+  }
+
+  function applyThemeMode(theme, persist = false) {
+    const clean = theme === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', clean);
+    if (themeMeta) {
+      themeMeta.setAttribute('content', clean === 'light' ? '#f5f2eb' : '#090a0d');
+    }
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(THEME_KEY, clean);
+      } catch (_) {}
+    }
+
+    const isLight = clean === 'light';
+    const nextActionLabel = isLight ? t('themeToDark') : t('themeToLight');
+    const shortLabel = isLight ? t('themeDarkShort') : t('themeLightShort');
+
+    [document.getElementById('themeToggleBtn'), document.getElementById('themeToggleMobile')].forEach(btn => {
+      if (!btn) return;
+      btn.setAttribute('aria-label', nextActionLabel);
+      btn.setAttribute('title', nextActionLabel);
+      btn.setAttribute('aria-pressed', String(isLight));
+      const sun = btn.querySelector('.theme-icon-sun');
+      const moon = btn.querySelector('.theme-icon-moon');
+      const lbl = btn.querySelector('.theme-toggle-label');
+      if (sun) sun.hidden = isLight;
+      if (moon) moon.hidden = !isLight;
+      if (lbl) lbl.textContent = shortLabel;
+    });
+
+    applyBrandLogoVariant(clean);
+  }
+
+  const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  applyThemeMode(current, false);
+
+  [document.getElementById('themeToggleBtn'), document.getElementById('themeToggleMobile')].forEach(btn => {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyThemeMode(next, true);
+    });
+  });
+
+  window.addEventListener('languageChanged', () => {
+    const activeTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    applyThemeMode(activeTheme, false);
+  });
+}
+
 function initLanguageSupport() {
   const initialLang = detectUserLanguage();
   setLanguage(initialLang);
@@ -136,6 +214,12 @@ function initLanguageSupport() {
       const selected = btn.getAttribute('data-lang');
       if (selected) {
         setLanguage(selected);
+        if (typeof window !== 'undefined' && window.history?.replaceState) {
+          const url = new URL(window.location.href);
+          if (selected === 'tr') url.searchParams.delete('lang');
+          else url.searchParams.set('lang', selected);
+          window.history.replaceState(null, '', url.toString());
+        }
       }
     });
   });
@@ -425,19 +509,25 @@ function initMediaTabs() {
     `).join('');
   }
 
-  if (certsGrid) {
+  function renderCerts() {
+    if (!certsGrid) return;
+    const isEn = getLanguage() === 'en';
+    const subLabel = isEn ? 'Official Registry & Certificate' : 'Resmi Tescil & Belge';
+    const descAttr = isEn ? 'Dorya Authorized Dealership & Registry Document' : 'Dorya Dizayn Yetkili Tescil Belgesi';
     certsGrid.innerHTML = CERTIFICATES.map(item => `
-      <div class="media-card" data-img="${item.image}" data-title="${item.title}" data-desc="Dorya Dizayn Yetkili Tescil Belgesi">
+      <div class="media-card" data-img="${item.image}" data-title="${item.title}" data-desc="${descAttr}">
         <div class="media-thumb">
           <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='assets/images/logo.png'">
         </div>
         <div class="media-caption">
-          <span>Resmi Tescil & Belge</span>
+          <span>${subLabel}</span>
           <h5>${item.title}</h5>
         </div>
       </div>
     `).join('');
   }
+  renderCerts();
+  window.addEventListener('languageChanged', renderCerts);
 
   document.querySelectorAll('.media-card').forEach(card => {
     card.addEventListener('click', () => {

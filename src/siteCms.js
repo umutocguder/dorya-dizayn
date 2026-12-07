@@ -149,17 +149,24 @@ export function applyBrandTheme(theme = {}) {
   if (!theme || typeof theme !== 'object') return;
   const root = document.documentElement;
 
-  const setCss = (varName, val) => {
-    if (typeof val === 'string' && /^#[0-9a-fA-F]{6}$/.test(val.trim())) {
-      root.style.setProperty(varName, val.trim());
+  const defaults = {
+    goldPrimary: '#c5a880',
+    goldLight: '#dfcaa7',
+    bgCanvas: '#090a0d',
+    bgSurface: '#111317'
+  };
+
+  const setCss = (varName, val, defaultHex) => {
+    const clean = typeof val === 'string' ? val.trim().toLowerCase() : '';
+    if (/^#[0-9a-f]{6}$/.test(clean) && clean !== defaultHex) {
+      root.style.setProperty(varName, clean);
     }
   };
 
-  setCss('--gold-primary', theme.goldPrimary);
-  setCss('--gold-light', theme.goldLight);
-  setCss('--bg-deep', theme.bgCanvas || theme.bgDeep);
-  setCss('--bg-surface', theme.bgSurface);
-  setCss('--text-main', theme.textMain);
+  setCss('--gold-primary', theme.goldPrimary, defaults.goldPrimary);
+  setCss('--gold-light', theme.goldLight, defaults.goldLight);
+  setCss('--bg-canvas', theme.bgCanvas || theme.bgDeep, defaults.bgCanvas);
+  setCss('--bg-surface', theme.bgSurface, defaults.bgSurface);
 
   const mobile = theme.whatsappPhone || theme.whatsapp;
   if (theme.phone) STUDIO_METRICS.studioPhone = String(theme.phone);

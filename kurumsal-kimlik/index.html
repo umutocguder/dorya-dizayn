@@ -1,0 +1,947 @@
+<!doctype html>
+<!-- Created by 11Hopem -->
+<!-- Copyright (c) 2026 11Hopem. All rights reserved. -->
+<!-- Licensed under 11Hopem Proprietary License. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#090a0d" />
+  <title>Dorya Mimarlık — Kurumsal Kimlik Kılavuzu & Logo Sistemleri</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var mod = params.get('mod');
+        var saved = window.localStorage.getItem('dorya_theme_mode');
+        var theme = mod === 'acik' || mod === 'light' ? 'light'
+          : (mod === 'koyu' || mod === 'dark' ? 'dark'
+          : (saved === 'light' || saved === 'dark' ? saved : 'dark'));
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #090a0d;
+      --paper: #111317;
+      --paper-2: #181b22;
+      --rule: rgba(197, 168, 128, 0.3);
+      --rule-soft: rgba(255, 255, 255, 0.08);
+      --rule-strong: #c5a880;
+      --ink: #f2efe9;
+      --ink-2: #9b988f;
+      --accent: #c5a880;
+      --accent-soft: rgba(197, 168, 128, 0.14);
+      --accent-ink: #090a0d;
+      --f-disp: 'Cormorant Garamond', Georgia, serif;
+      --f-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f5f2eb;
+      --paper: #ffffff;
+      --paper-2: #ece7dc;
+      --rule: rgba(18, 20, 26, 0.18);
+      --rule-soft: rgba(18, 20, 26, 0.08);
+      --rule-strong: #14161b;
+      --ink: #12141a;
+      --ink-2: #525763;
+      --accent: #8f6b3a;
+      --accent-soft: rgba(143, 107, 58, 0.12);
+      --accent-ink: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; }
+    body { margin: 0; font: 400 1rem/1.62 var(--f-body); background: var(--bg); color: var(--ink); transition: background-color 0.25s ease, color 0.25s ease; }
+    h1, h2, h3 { font-family: var(--f-disp); font-weight: 600; margin: 0; line-height: 1.08; letter-spacing: -0.01em; }
+    p { margin: 0; }
+    a { color: inherit; }
+
+    .mono { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1.5px solid var(--rule-strong);
+      background: var(--paper);
+    }
+    header.top .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 66px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-logo { width: 34px; height: 34px; border-radius: 7px; display: block; }
+    .top-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      font: 600 0.74rem/1 var(--f-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-pill:hover, .btn-pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .cover { padding: 64px 0 48px; border-bottom: 1.5px solid var(--rule-strong); }
+    .cover h1 { font-size: clamp(2.6rem, 6.2vw, 4.7rem); max-width: 16ch; margin: 16px 0 22px; }
+    .cover .lede { max-width: 62ch; font-size: 1.05rem; color: var(--ink-2); }
+    .cover .meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+
+    section.blk { padding: 56px 0; border-bottom: 1px solid var(--rule-soft); }
+    .sh { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; margin-bottom: 30px; }
+    .sh .no {
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper);
+      font: 700 1.45rem var(--f-disp);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+    }
+    .sh h2 { font-size: clamp(1.85rem, 3.8vw, 2.75rem); }
+    .sh p { margin-top: 10px; color: var(--ink-2); max-width: 66ch; font-size: 0.96rem; }
+
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .grid.c4 { grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); }
+
+    .card { border: 1.5px solid var(--rule); background: var(--paper); padding: 22px; }
+    .card h3 { font-size: 1.45rem; margin-bottom: 8px; }
+    .card p { color: var(--ink-2); font-size: 0.92rem; }
+    .card .mono { display: block; margin-bottom: 10px; color: var(--accent); }
+
+    .slogan { font: 600 clamp(2rem, 5.2vw, 3.6rem)/1.05 var(--f-disp); color: var(--accent); margin: 8px 0 16px; font-style: italic; }
+    .words { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .words span { border: 1px solid var(--rule); background: var(--paper); font: 600 0.85rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 6px 12px; }
+
+    .yes { border-left: 5px solid var(--accent); }
+    .no2 { border-left: 5px solid #9b2c2c; }
+    .yes p, .no2 p { color: var(--ink); font-size: 0.98rem; }
+
+    /* LOGO ALTERNATIVES */
+    .alt-block {
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .alt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .alt-head h3 { font-size: 1.65rem; }
+    .alt-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .stage {
+      display: grid;
+      place-items: center;
+      min-height: 152px;
+      padding: 20px;
+      border: 1.5px solid var(--rule);
+    }
+    .stage.dark { background: #090a0d; color: #f2efe9; }
+    .stage.light { background: #f6f4ef; color: #12141a; }
+    .stage.bronze { background: #c5a880; color: #090a0d; }
+    .stage.paper { background: #ffffff; color: #12141a; }
+    .stage img { width: 82px; height: 82px; border-radius: 16px; display: block; }
+    .cap { display: block; margin-top: 8px; }
+
+    .lockup-demo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lockup-word {
+      font-family: var(--f-disp);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .lockup-sub {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      opacity: 0.72;
+      margin-top: 3px;
+    }
+
+    .bad { position: relative; overflow: hidden; }
+    .bad::after { content: '✕'; position: absolute; top: 8px; right: 12px; font: 700 1.4rem var(--f-mono); color: #c0392b; }
+
+    /* SWATCHES */
+    .sw { border: 1.5px solid var(--rule); background: var(--paper); }
+    .sw i { display: block; height: 92px; border-bottom: 1.5px solid var(--rule); }
+    .sw div { padding: 12px 14px; }
+    .sw b { font: 600 1.15rem var(--f-disp); display: block; margin-bottom: 4px; }
+
+    .mat-strip { display: grid; grid-template-columns: repeat(5, 1fr); border: 1.5px solid var(--rule); }
+    .mat-strip div { padding: 38px 10px 10px; font: 600 0.72rem var(--f-mono); text-transform: uppercase; }
+    .mat-strip div + div { border-left: 1.5px solid var(--rule); }
+
+    /* TYPE SPECIMENS */
+    .spec { border: 1.5px solid var(--rule); background: var(--paper); padding: 24px; }
+    .spec .big { font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1.05; margin: 10px 0 12px; }
+    .spec .alpha { color: var(--ink-2); word-break: break-word; font-size: 0.88rem; }
+
+    /* GRAPHIC LANGUAGE */
+    .glyph { display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: stretch; }
+    .glyph svg { width: 104px; height: 300px; border: 1.5px solid var(--rule); background: var(--paper); }
+    .box { border: 1.5px solid var(--rule); background: var(--paper); display: grid; grid-template-columns: 1fr 1fr; }
+    .box > div { padding: 12px 14px; border-bottom: 1px solid var(--rule-soft); }
+    .box > div:nth-child(odd) { border-right: 1px solid var(--rule-soft); }
+    .box b { display: block; font: 600 1.15rem var(--f-disp); margin-top: 2px; }
+
+    /* APPLICATIONS */
+    .apps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+    .app { border: 1.5px solid var(--rule); background: var(--paper-2); padding: 22px; display: grid; gap: 16px; align-content: start; }
+    .bc { aspect-ratio: 85/55; width: 100%; max-width: 350px; position: relative; overflow: hidden; border: 1px solid var(--rule); }
+    .bc.f { background: #090a0d; color: #f2efe9; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .bc.b { background: #f6f4ef; color: #12141a; padding: 16px 18px 16px 28px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 0.72rem; line-height: 1.48; }
+    .bc.b b { font: 700 1.05rem var(--f-disp); display: block; font-size: 1.12rem; }
+    .bc.b em { font-style: normal; color: #525763; }
+    .strip { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; display: grid; grid-template-rows: 1fr 1fr 1fr 1fr 1fr; }
+    .strip s { display: block; text-decoration: none; }
+
+    .a4 { aspect-ratio: 210/297; width: 100%; max-width: 260px; background: #fff; color: #12141a; border: 1px solid var(--rule); position: relative; padding: 18px 16px 14px 28px; display: flex; flex-direction: column; }
+    .a4 .lines { margin-top: 32px; display: grid; gap: 7px; }
+    .a4 .lines u { display: block; height: 4px; background: #e3dfd7; text-decoration: none; }
+    .a4 .foot { margin-top: auto; border-top: 1px solid #d5cfc2; padding-top: 6px; font: 400 0.5rem/1.45 var(--f-mono); color: #525763; }
+
+    .plaque {
+      padding: 18px 20px;
+      border: 1px solid #8f6b3a;
+      background: linear-gradient(135deg, #2b251c 0%, #14120e 55%, #2f271b 100%);
+      color: #dfcaa7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .todo { counter-reset: n; display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+    .todo li { counter-increment: n; border: 1.5px solid var(--rule); background: var(--paper); padding: 14px 16px 14px 56px; position: relative; }
+    .todo li::before {
+      content: counter(n);
+      position: absolute; left: 0; top: 0; bottom: 0; width: 40px;
+      display: grid; place-items: center;
+      background: var(--accent); color: var(--accent-ink);
+      font: 700 1.2rem var(--f-disp);
+    }
+
+    footer { padding: 36px 0 56px; }
+
+    @media (max-width: 680px) {
+      .sh { grid-template-columns: 1fr; }
+      .sh .no { width: 46px; }
+      .glyph { grid-template-columns: 1fr; }
+      .mat-strip { grid-template-columns: 1fr; }
+      .mat-strip div + div { border-left: none; border-top: 1.5px solid var(--rule); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="top-left">
+        <img id="topBrandLogo" src="/favicon.svg" alt="Dorya Mimarlık" class="top-logo">
+        <span class="mono" data-i18n="docBadge">Dorya Mimarlık · Kurumsal Kimlik</span>
+      </div>
+      <div class="top-controls">
+        <button type="button" id="brandThemeToggle" class="btn-pill" aria-label="Tema Değiştir">Açık / Koyu Mod</button>
+        <button type="button" class="btn-pill js-brand-lang" data-lang="tr">TR</button>
+        <button type="button" class="btn-pill js-brand-lang" data-lang="en">EN</button>
+        <a href="/" class="btn-pill" data-i18n="backToSite">← Siteye Dön</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="cover">
+    <div class="wrap">
+      <span class="mono" data-i18n="coverEyebrow">Dorya Mimarlık · Meram, Konya · 16+ Yıllık Deneyim</span>
+      <h1 data-i18n="coverTitle">Mekanlara ruh, yaşama sanat katan marka.</h1>
+      <p class="lede" data-i18n="coverLede">
+        Dorya Mimarlık’ın mimari disiplinini, Alman Nolte Küchen / Möbel ortaklığını ve butik yaşam alanı üretimini tek bir seste buluşturan kurumsal kimlik sistemi. Logo alternatifleri, açık/koyu mod kullanımı, renk, tipografi ve uygulama örnekleri bu kılavuzda yer alır.
+      </p>
+      <div class="meta">
+        <span class="mono" data-i18n="metaOwner">Unvan: DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ.</span>
+        <span class="mono" data-i18n="metaPrep">Kurucu: Mimar Aysun Özçelik · Hazırlayan: 11Hopem</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. MARKA ÖZÜ -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="sh">
+        <div class="no">1</div>
+        <div>
+          <h2 data-i18n="sec1Title">Marka Özü & Sesi</h2>
+          <p data-i18n="sec1Desc">Dorya Mimarlık, estetiği yalnızca görsel süs olarak değil, yapısal ölçü, doğru malzeme ve uygulanabilir detay olarak gören bir iç mimarlık stüdyosudur.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <span class="mono" data-i18n="cardPosMono">Konumlandırma</span>
+          <h3 data-i18n="cardPosTitle">Mimari Bütünlük & Nolte Bayiliği</h3>
+          <p data-i18n="cardPosDesc">Konsept 3D görselleştirmeden özel üretim mobilyaya, şantiye denetiminden Alman Nolte mutfak ve gardırop kurulumuna kadar anahtar teslim çözüm ortağı.</p>
+        </div>
+        <div class="card">
+          <span class="mono" data-i18n="cardPromMono">Marka Vaadi</span>
+          <h3 data-i18n="cardPromTitle">Ölçülü Lüks, Gerçek İşçilik</h3>
+          <p data-i18n="cardPromDesc">Tasarımda gösterişli boş vaatler yerine milimetrik rölöve, gerçek mermer/ahşap doku uyumu ve öngörülebilir şantiye takvimi.</p>
+        </div>
+        <div class="card">
+          <span class="mono" data-i18n="cardCharMono">Karakter</span>
+          <h3 data-i18n="cardCharTitle">Sanatsal, Net, Kalıcı</h3>
+          <p data-i18n="cardCharDesc">Bağırmayan, oran ve sessiz malzeme kalitesiyle güven veren, yıllar geçse de güncelliğini koruyan editoryal üslup.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;">
+        <span class="mono" data-i18n="sloganMono">Ana Slogan</span>
+        <div class="slogan" data-i18n="sloganMain">Mekanlara ruh, yaşama sanat katıyoruz.</div>
+        <div class="words" id="brandWords">
+          <span>Mimari Disiplin</span>
+          <span>Ölçülü Lüks</span>
+          <span>Nolte Mühendisliği</span>
+          <span>Zamansız Doku</span>
+          <span>Anahtar Teslim</span>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:26px;">
+        <div class="card yes">
+          <span class="mono" data-i18n="toneYesLabel">Böyle Yazarız</span>
+          <p data-i18n="toneYesBody">“Mekanınızın rölövesini alır, 3D konseptte Nolte lake ve doğal mermer birleşimlerini netleştirir, sabit şantiye takviminde anahtar teslim uygularız.”</p>
+        </div>
+        <div class="card no2">
+          <span class="mono" data-i18n="toneNoLabel">Böyle Yazmayız</span>
+          <p data-i18n="toneNoBody">“Türkiye’nin en lüks, rakipsiz, mucizevi iç mekan tasarımlarıyla hayallerinizdeki sarayları yaratıyoruz!”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LOGO ALTERNATİFLERİ (DARK & LIGHT) -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="sh">
+        <div class="no">2</div>
+        <div>
+          <h2 data-i18n="sec2Title">Logo Alternatifleri & Koyu / Açık Mod</h2>
+          <p data-i18n="sec2Desc">Dorya Mimarlık için hazırlanan üç özgün vektörel monogram alternatifi. Her alternatif hem koyu obsidyen hem açık traverten zemin için ayrı kontrast çizimleriyle üretildi. “Ana Sitede Önizle” diyerek canlı sitedeki görünümü anında test edebilirsiniz.</p>
+        </div>
+      </div>
+
+      <!-- ALTERNATIF A: TEKTONİK PİLON -->
+      <div class="alt-block">
+        <div class="alt-head">
+          <div>
+            <span class="mono" data-i18n="altATag">Alternatif A · Mevcut Ana Sistem</span>
+            <h3 data-i18n="altATitle">Tektonik Pilon & Çift Tonoz “D”</h3>
+            <p class="mono" style="margin-top:4px;text-transform:none;" data-i18n="altADesc">Taşıyıcı kolon aksı ve iç içe tonoz kemer kesiti. Köklü ve anıtsal duruş.</p>
+          </div>
+          <div class="alt-actions">
+            <button type="button" class="btn-pill js-select-logo" data-logo="pylon" data-i18n="btnPreviewLogo">Ana Sitede Önizle</button>
+            <a class="btn-pill" href="/assets/icons/logo-alt-pylon.svg" download>SVG (Dark) ↓</a>
+            <a class="btn-pill" href="/assets/icons/logo-alt-pylon-light.svg" download>SVG (Light) ↓</a>
+          </div>
+        </div>
+        <div class="grid c4">
+          <div>
+            <div class="stage dark">
+              <div class="lockup-demo"><img src="/assets/icons/logo-alt-pylon.svg" alt="Pylon Dark"><div><div class="lockup-word">DORYA</div><div class="lockup-sub">MİMARLIK & DİZAYN</div></div></div>
+            </div>
+            <span class="mono cap" data-i18n="stageDarkCap">Koyu Zemin (Obsidyen)</span>
+          </div>
+          <div>
+            <div class="stage light">
+              <div class="lockup-demo"><img src="/assets/icons/logo-alt-pylon-light.svg" alt="Pylon Light"><div><div class="lockup-word">DORYA</div><div class="lockup-sub">MİMARLIK & DİZAYN</div></div></div>
+            </div>
+            <span class="mono cap" data-i18n="stageLightCap">Açık Zemin (Alabaster)</span>
+          </div>
+          <div>
+            <div class="stage bronze"><img src="/assets/icons/logo-alt-pylon.svg" alt="Pylon Icon Dark"></div>
+            <span class="mono cap" data-i18n="stageBronzeCap">Şampanya Bronz Zemin</span>
+          </div>
+          <div>
+            <div class="stage paper"><img src="/assets/icons/logo-alt-pylon-light.svg" alt="Pylon Icon Light" style="filter:grayscale(1) contrast(1.2);"></div>
+            <span class="mono cap" data-i18n="stageMonoCap">Tek Renk Baskı / Kaşe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALTERNATIF B: ALTIN ORAN PORTAL & AKS -->
+      <div class="alt-block">
+        <div class="alt-head">
+          <div>
+            <span class="mono" data-i18n="altBTag">Alternatif B · Minimalist Eşik & Kesit</span>
+            <h3 data-i18n="altBTitle">Altın Oran Portal & Eksen Monogramı</h3>
+            <p class="mono" style="margin-top:4px;text-transform:none;" data-i18n="altBDesc">İç mekan eşiği ve rölöve köşe röper çizgilerinden türeyen yüksek editoryal D kemeri.</p>
+          </div>
+          <div class="alt-actions">
+            <button type="button" class="btn-pill js-select-logo" data-logo="portal" data-i18n="btnPreviewLogo">Ana Sitede Önizle</button>
+            <a class="btn-pill" href="/assets/icons/logo-alt-portal.svg" download>SVG (Dark) ↓</a>
+            <a class="btn-pill" href="/assets/icons/logo-alt-portal-light.svg" download>SVG (Light) ↓</a>
+          </div>
+        </div>
+        <div class="grid c4">
+          <div>
+            <div class="stage dark">
+              <div class="lockup-demo"><img src="/assets/icons/logo-alt-portal.svg" alt="Portal Dark"><div><div class="lockup-word">DORYA</div><div class="lockup-sub">MİMARLIK & DİZAYN</div></div></div>
+            </div>
+            <span class="mono cap" data-i18n="stageDarkCap">Koyu Zemin (Obsidyen)</span>
+          </div>
+          <div>
+            <div class="stage light">
+              <div class="lockup-demo"><img src="/assets/icons/logo-alt-portal-light.svg" alt="Portal Light"><div><div class="lockup-word">DORYA</div><div class="lockup-sub">MİMARLIK & DİZAYN</div></div></div>
+            </div>
+            <span class="mono cap" data-i18n="stageLightCap">Açık Zemin (Alabaster)</span>
+          </div>
+          <div>
+            <div class="stage bronze"><img src="/assets/icons/logo-alt-portal.svg" alt="Portal Icon Dark"></div>
+            <span class="mono cap" data-i18n="stageBronzeCap">Şampanya Bronz Zemin</span>
+          </div>
+          <div>
+            <div class="stage paper"><img src="/assets/icons/logo-alt-portal-light.svg" alt="Portal Icon Light" style="filter:grayscale(1) contrast(1.2);"></div>
+            <span class="mono cap" data-i18n="stageMonoCap">Tek Renk Baskı / Kaşe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALTERNATIF C: DM MODÜLER PLAN -->
+      <div class="alt-block">
+        <div class="alt-head">
+          <div>
+            <span class="mono" data-i18n="altCTag">Alternatif C · Mimari Plan & Mutfak Modülü</span>
+            <h3 data-i18n="altCTitle">DM Modüler Izgara Monogramı</h3>
+            <p class="mono" style="margin-top:4px;text-transform:none;" data-i18n="altCDesc">Dış çerçevede Dorya “D” kabuğu, içeride Mimarlık “M” kesiti ve ada modülü odağı.</p>
+          </div>
+          <div class="alt-actions">
+            <button type="button" class="btn-pill js-select-logo" data-logo="grid" data-i18n="btnPreviewLogo">Ana Sitede Önizle</button>
+            <a class="btn-pill" href="/assets/icons/logo-alt-grid.svg" download>SVG (Dark) ↓</a>
+            <a class="btn-pill" href="/assets/icons/logo-alt-grid-light.svg" download>SVG (Light) ↓</a>
+          </div>
+        </div>
+        <div class="grid c4">
+          <div>
+            <div class="stage dark">
+              <div class="lockup-demo"><img src="/assets/icons/logo-alt-grid.svg" alt="Grid Dark"><div><div class="lockup-word">DORYA</div><div class="lockup-sub">MİMARLIK & DİZAYN</div></div></div>
+            </div>
+            <span class="mono cap" data-i18n="stageDarkCap">Koyu Zemin (Obsidyen)</span>
+          </div>
+          <div>
+            <div class="stage light">
+              <div class="lockup-demo"><img src="/assets/icons/logo-alt-grid-light.svg" alt="Grid Light"><div><div class="lockup-word">DORYA</div><div class="lockup-sub">MİMARLIK & DİZAYN</div></div></div>
+            </div>
+            <span class="mono cap" data-i18n="stageLightCap">Açık Zemin (Alabaster)</span>
+          </div>
+          <div>
+            <div class="stage bronze"><img src="/assets/icons/logo-alt-grid.svg" alt="Grid Icon Dark"></div>
+            <span class="mono cap" data-i18n="stageBronzeCap">Şampanya Bronz Zemin</span>
+          </div>
+          <div>
+            <div class="stage paper"><img src="/assets/icons/logo-alt-grid-light.svg" alt="Grid Icon Light" style="filter:grayscale(1) contrast(1.2);"></div>
+            <span class="mono cap" data-i18n="stageMonoCap">Tek Renk Baskı / Kaşe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- YANLIŞ KULLANIM KURALLARI -->
+      <div class="grid c4" style="margin-top:20px;">
+        <div class="card bad">
+          <img src="/assets/icons/logo-alt-portal.svg" alt="Yanlış" style="width:56px;height:56px;transform:scaleX(1.6);transform-origin:left;">
+          <p style="margin-top:12px;" data-i18n="badStretch">Oranı bozularak yatay/dikey çekilmez.</p>
+        </div>
+        <div class="card bad">
+          <img src="/assets/icons/logo-alt-portal.svg" alt="Yanlış" style="width:56px;height:56px;filter:hue-rotate(170deg) saturate(2.5);">
+          <p style="margin-top:12px;" data-i18n="badColor">Marka paleti dışı neon/parlak renge çevrilmez.</p>
+        </div>
+        <div class="card bad">
+          <img src="/assets/icons/logo-alt-portal.svg" alt="Yanlış" style="width:56px;height:56px;transform:rotate(-12deg);">
+          <p style="margin-top:12px;" data-i18n="badRotate">Açılı eğilmez veya perspektife yatırılmaz.</p>
+        </div>
+        <div class="card bad">
+          <img src="/assets/icons/logo-alt-portal.svg" alt="Yanlış" style="width:56px;height:56px;filter:drop-shadow(6px 6px 0 #c0392b);">
+          <p style="margin-top:12px;" data-i18n="badShadow">Sert gölge, dış ışıma veya kontur efekti eklenmez.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RENK SİSTEMİ -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="sh">
+        <div class="no">3</div>
+        <div>
+          <h2 data-i18n="sec3Title">Renk Sistemi (Koyu & Açık Mod)</h2>
+          <p data-i18n="sec3Desc">İki kutuplu mimari palet: Koyu modda Obsidyen + Şampanya Altın, açık modda Sıcak Alabaster + Antik Bronz. Alt şeritte ise Nolte & Dorya iç mekan malzeme kartelası yer alır.</p>
+        </div>
+      </div>
+
+      <div class="grid c4">
+        <div class="sw"><i style="background:#090a0d"></i><div><b>Obsidyen Zemin</b><span class="mono">#090A0D<br>RGB 9 10 13<br>DARK CANVAS</span></div></div>
+        <div class="sw"><i style="background:#f5f2eb"></i><div><b>Alabaster Kireçtaşı</b><span class="mono">#F5F2EB<br>RGB 245 242 235<br>LIGHT CANVAS</span></div></div>
+        <div class="sw"><i style="background:#c5a880"></i><div><b>Şampanya Altın</b><span class="mono">#C5A880<br>RGB 197 168 128<br>DARK ACCENT</span></div></div>
+        <div class="sw"><i style="background:#8f6b3a"></i><div><b>Antik Bronz</b><span class="mono">#8F6B3A<br>RGB 143 107 58<br>LIGHT ACCENT</span></div></div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <span class="mono" data-i18n="matStripLabel">Mekan Malzeme Paleti</span>
+        <div class="mat-strip" style="margin-top:8px;">
+          <div style="background:#1c1e24;color:#f2efe9;">Nero Marquina</div>
+          <div style="background:#ece7de;color:#12141a;">Calacatta Gold</div>
+          <div style="background:#5a3e2b;color:#f2efe9;">Amerikan Cevizi</div>
+          <div style="background:#d3cabd;color:#12141a;">Nolte Mat Kaşmir</div>
+          <div style="background:#8c7352;color:#f2efe9;">Fırçalanmış Pirinç</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TİPOGRAFİ -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="sh">
+        <div class="no">4</div>
+        <div>
+          <h2 data-i18n="sec4Title">Tipografi</h2>
+          <p data-i18n="sec4Desc">Başlıklarda editoryal zarafet için serif, arayüzde net okunabilirlik için hümanist sans, mimari ölçü ve koordinatlarda ise tabular monospace kullanılır.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="spec">
+          <span class="mono">Display · Cormorant Garamond 600</span>
+          <div class="big" style="font-family:var(--f-disp);">Yaşamın sanatı.</div>
+          <p class="alpha" style="font-family:var(--f-disp);">ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ 0123456789</p>
+        </div>
+        <div class="spec">
+          <span class="mono">Body · Plus Jakarta Sans 400 / 600</span>
+          <div class="big" style="font-family:var(--f-body);font-size:clamp(1.7rem,3.6vw,2.7rem);">Ölçülü ve zamansız mekanlar.</div>
+          <p class="alpha" style="font-family:var(--f-body);">abcçdefgğhıijklmnoöprsştuüvyz 0123456789</p>
+        </div>
+        <div class="spec">
+          <span class="mono">CAD & Datum · JetBrains Mono 500</span>
+          <div class="big" style="font-family:var(--f-mono);font-size:clamp(1.4rem,3vw,2.1rem);">37°52'N · 180 m²</div>
+          <p class="alpha" style="font-family:var(--f-mono);">1:50 ÖLÇEK · 240×65 CM · NOLTE KÜCHEN</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GRAFİK DİL -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="sh">
+        <div class="no">5</div>
+        <div>
+          <h2 data-i18n="sec5Title">Grafik Dil & Mimari Rölöve Sistemi</h2>
+          <p data-i18n="sec5Desc">Süsleme yerine mimari rölöve eksenleri, kılavuz ızgarası, konum koordinat damgası ve standart proje künye kutuları kimliğin ayrılmaz dilini oluşturur.</p>
+        </div>
+      </div>
+      <div class="glyph">
+        <svg id="archScaleSvg" viewBox="0 0 104 300" role="img" aria-label="Mimari Ölçek Cetveli"></svg>
+        <div style="display:grid;gap:16px;align-content:start;">
+          <div class="box">
+            <div><span class="mono">Koordinat</span><b>37°52'N 32°29'E</b></div>
+            <div><span class="mono">Showroom</span><b>Meram / Konya</b></div>
+            <div><span class="mono">Sistem</span><b>Nolte Küchen & Möbel</b></div>
+            <div><span class="mono">Ölçek</span><b>1:20 · 1:50 CAD</b></div>
+          </div>
+          <p style="color:var(--ink-2);" data-i18n="sec5Note1">Pafta kenarlarındaki 5’li malzeme katmanı ve kot cetveli; antetli kâğıtta, proje klasöründe ve dijital sunum kapaklarında dikey imza olarak tekrar eder.</p>
+          <p style="color:var(--ink-2);" data-i18n="sec5Note2">Tüm sayısal değerlerde (`m²`, `cm`, `mtül`, tarih) tabular rakam (`tnum`) disiplini uygulanır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. UYGULAMALAR -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="sh">
+        <div class="no">6</div>
+        <div>
+          <h2 data-i18n="sec6Title">Gerçek Ortam Uygulamaları</h2>
+          <p data-i18n="sec6Desc">Aynı kurumsal kimlik sisteminin kartvizit, A4 teknik teklif paftası ve pirinç showroom tabelası üzerindeki görünümü.</p>
+        </div>
+      </div>
+      <div class="apps">
+        <div class="app">
+          <span class="mono" data-i18n="appCardLabel">Kartvizit · Ön (Obsidyen) & Arka (Alabaster)</span>
+          <div class="bc f">
+            <img src="/assets/icons/logo-alt-portal.svg" alt="Dorya Logo" class="js-preview-sync" style="width:42px;height:42px;border-radius:8px;">
+            <div>
+              <div style="font-family:var(--f-disp);font-size:1.25rem;letter-spacing:2px;">DORYA MİMARLIK</div>
+              <div class="mono" style="color:#c5a880;margin-top:2px;">İÇ MİMARLIK & NOLTE BAYİ</div>
+            </div>
+          </div>
+          <div class="bc b">
+            <div class="strip">
+              <s style="background:#1c1e24"></s><s style="background:#5a3e2b"></s><s style="background:#c5a880"></s><s style="background:#d3cabd"></s><s style="background:#ece7de"></s>
+            </div>
+            <b>Mimar Aysun Özçelik</b>
+            <em>Kurucu & Baş Mimar</em>
+            <em>(0332) 320 00 07 · info@doryamimarlik.com.tr</em>
+            <em>Şeyh Sadrettin Mah. Ferit Paşa Cad. Meram / KONYA</em>
+          </div>
+        </div>
+
+        <div class="app">
+          <span class="mono" data-i18n="appLetterLabel">A4 Teklif & Rölöve Antetli</span>
+          <div class="a4">
+            <div class="strip">
+              <s style="background:#1c1e24"></s><s style="background:#5a3e2b"></s><s style="background:#c5a880"></s><s style="background:#d3cabd"></s><s style="background:#ece7de"></s>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <img src="/assets/icons/logo-alt-portal-light.svg" alt="Dorya Light" class="js-preview-sync-light" style="width:28px;height:28px;border-radius:6px;">
+              <strong style="font-family:var(--f-disp);font-size:1.05rem;letter-spacing:1.2px;">DORYA MİMARLIK</strong>
+            </div>
+            <div class="lines">
+              <u style="width:42%"></u><u></u><u></u><u style="width:88%"></u><u></u><u style="width:66%"></u>
+            </div>
+            <div class="foot">
+              DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ.<br>
+              Meram / KONYA · +90 (332) 320 00 07
+            </div>
+          </div>
+        </div>
+
+        <div class="app">
+          <span class="mono" data-i18n="appPlaqueLabel">Showroom Pirinç Plaket & Tabela</span>
+          <div class="plaque">
+            <div>
+              <div style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:2.4px;">DORYA MİMARLIK</div>
+              <div class="mono" style="color:#c5a880;margin-top:4px;">MERAM SHOWROOM · NOLTE KÜCHEN</div>
+            </div>
+            <img src="/assets/icons/logo-alt-portal.svg" alt="Dorya Plaket" class="js-preview-sync" style="width:46px;height:46px;border-radius:8px;">
+          </div>
+          <p style="font-size:0.88rem;color:var(--ink-2);" data-i18n="appPlaqueNote">Fırçalanmış antik pirinç veya siyah eloksallı alüminyum tabelalarda ince kesitli sembol ve geniş aralıklı başlık kullanılır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. KARARLAR VE DOSYALAR -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="sh">
+        <div class="no">7</div>
+        <div>
+          <h2 data-i18n="sec7Title">Kararlar & Vektör Dosyalar</h2>
+          <p data-i18n="sec7Desc">Logo alternatifleri, tema tercihi ve kullanıma hazır vektör dosyalar.</p>
+        </div>
+      </div>
+      <ol class="todo">
+        <li data-i18n="todo1"><b>Logo Alternatifleri:</b> Tektonik Pilon (A), Altın Oran Portal (B) ve DM Modüler Plan (C) olmak üzere üç vektörel sistem hem Dark hem Light varyantlarıyla hazırlanmıştır.</li>
+        <li data-i18n="todo2"><b>Tema Uyumu:</b> Ana site ve kurumsal kimlik sayfası koyu (Obsidyen) ve açık (Alabaster) mod arasında anlık geçiş yapar; her iki modda da kontrast WCAG AA üzerindedir.</li>
+        <li data-i18n="todo3"><b>Hazır SVG Dosyaları:</b>
+          <a href="/assets/icons/logo-alt-pylon.svg">pylon-dark.svg</a> ·
+          <a href="/assets/icons/logo-alt-pylon-light.svg">pylon-light.svg</a> ·
+          <a href="/assets/icons/logo-alt-portal.svg">portal-dark.svg</a> ·
+          <a href="/assets/icons/logo-alt-portal-light.svg">portal-light.svg</a> ·
+          <a href="/assets/icons/logo-alt-grid.svg">grid-dark.svg</a> ·
+          <a href="/assets/icons/logo-alt-grid-light.svg">grid-light.svg</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+      <span class="mono">DORYA MİMARLIK KURUMSAL KİMLİK KILAVUZU · 2026</span>
+      <span class="mono">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">11Hopem</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var DICT = {
+        tr: {
+          docBadge: 'Dorya Mimarlık · Kurumsal Kimlik',
+          backToSite: '← Siteye Dön',
+          coverEyebrow: 'Dorya Mimarlık · Meram, Konya · 16+ Yıllık Deneyim',
+          coverTitle: 'Mekanlara ruh, yaşama sanat katan marka.',
+          coverLede: 'Dorya Mimarlık’ın mimari disiplinini, Alman Nolte Küchen / Möbel ortaklığını ve butik yaşam alanı üretimini tek bir seste buluşturan kurumsal kimlik sistemi. Logo alternatifleri, açık/koyu mod kullanımı, renk, tipografi ve uygulama örnekleri bu kılavuzda yer alır.',
+          metaOwner: 'Unvan: DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ.',
+          metaPrep: 'Kurucu: Mimar Aysun Özçelik · Hazırlayan: 11Hopem',
+          sec1Title: 'Marka Özü & Sesi',
+          sec1Desc: 'Dorya Mimarlık, estetiği yalnızca görsel süs olarak değil, yapısal ölçü, doğru malzeme ve uygulanabilir detay olarak gören bir iç mimarlık stüdyosudur.',
+          sec2Title: 'Logo Alternatifleri & Koyu / Açık Mod',
+          sec2Desc: 'Dorya Mimarlık için hazırlanan üç özgün vektörel monogram alternatifi. Her alternatif hem koyu obsidyen hem açık traverten zemin için ayrı kontrast çizimleriyle üretildi. “Ana Sitede Önizle” diyerek canlı sitedeki görünümü anında test edebilirsiniz.',
+          sec3Title: 'Renk Sistemi (Koyu & Açık Mod)',
+          sec3Desc: 'İki kutuplu mimari palet: Koyu modda Obsidyen + Şampanya Altın, açık modda Sıcak Alabaster + Antik Bronz. Alt şeritte ise Nolte & Dorya iç mekan malzeme kartelası yer alır.',
+          sec4Title: 'Tipografi',
+          sec4Desc: 'Başlıklarda editoryal zarafet için serif, arayüzde net okunabilirlik için hümanist sans, mimari ölçü ve koordinatlarda ise tabular monospace kullanılır.',
+          sec5Title: 'Grafik Dil & Mimari Rölöve Sistemi',
+          sec5Desc: 'Süsleme yerine mimari rölöve eksenleri, kılavuz ızgarası, konum koordinat damgası ve standart proje künye kutuları kimliğin ayrılmaz dilini oluşturur.',
+          sec6Title: 'Gerçek Ortam Uygulamaları',
+          sec6Desc: 'Aynı kurumsal kimlik sisteminin kartvizit, A4 teknik teklif paftası ve pirinç showroom tabelası üzerindeki görünümü.',
+          sec7Title: 'Kararlar & Vektör Dosyalar',
+          sec7Desc: 'Logo alternatifleri, tema tercihi ve kullanıma hazır vektör dosyalar.',
+          cardPosMono: 'Konumlandırma',
+          cardPosTitle: 'Mimari Bütünlük & Nolte Bayiliği',
+          cardPosDesc: 'Konsept 3D görselleştirmeden özel üretim mobilyaya, şantiye denetiminden Alman Nolte mutfak ve gardırop kurulumuna kadar anahtar teslim çözüm ortağı.',
+          cardPromMono: 'Marka Vaadi',
+          cardPromTitle: 'Ölçülü Lüks, Gerçek İşçilik',
+          cardPromDesc: 'Tasarımda gösterişli boş vaatler yerine milimetrik rölöve, gerçek mermer/ahşap doku uyumu ve öngörülebilir şantiye takvimi.',
+          cardCharMono: 'Karakter',
+          cardCharTitle: 'Sanatsal, Net, Kalıcı',
+          cardCharDesc: 'Bağırmayan, oran ve sessiz malzeme kalitesiyle güven veren, yıllar geçse de güncelliğini koruyan editoryal üslup.',
+          sloganMono: 'Ana Slogan',
+          sloganMain: 'Mekanlara ruh, yaşama sanat katıyoruz.',
+          toneYesLabel: 'Böyle Yazarız',
+          toneYesBody: '“Mekanınızın rölövesini alır, 3D konseptte Nolte lake ve doğal mermer birleşimlerini netleştirir, sabit şantiye takviminde anahtar teslim uygularız.”',
+          toneNoLabel: 'Böyle Yazmayız',
+          toneNoBody: '“Türkiye’nin en lüks, rakipsiz, mucizevi iç mekan tasarımlarıyla hayallerinizdeki sarayları yaratıyoruz!”',
+          altATag: 'Alternatif A · Mevcut Ana Sistem',
+          altATitle: 'Tektonik Pilon & Çift Tonoz “D”',
+          altADesc: 'Taşıyıcı kolon aksı ve iç içe tonoz kemer kesiti. Köklü ve anıtsal duruş.',
+          altBTag: 'Alternatif B · Minimalist Eşik & Kesit',
+          altBTitle: 'Altın Oran Portal & Eksen Monogramı',
+          altBDesc: 'İç mekan eşiği ve rölöve köşe röper çizgilerinden türeyen yüksek editoryal D kemeri.',
+          altCTag: 'Alternatif C · Mimari Plan & Mutfak Modülü',
+          altCTitle: 'DM Modüler Izgara Monogramı',
+          altCDesc: 'Dış çerçevede Dorya “D” kabuğu, içeride Mimarlık “M” kesiti ve ada modülü odağı.',
+          stageDarkCap: 'Koyu Zemin (Obsidyen)',
+          stageLightCap: 'Açık Zemin (Alabaster)',
+          stageBronzeCap: 'Şampanya Bronz Zemin',
+          stageMonoCap: 'Tek Renk Baskı / Kaşe',
+          badStretch: 'Oranı bozularak yatay/dikey çekilmez.',
+          badColor: 'Marka paleti dışı neon/parlak renge çevrilmez.',
+          badRotate: 'Açılı eğilmez veya perspektife yatırılmaz.',
+          badShadow: 'Sert gölge, dış ışıma veya kontur efekti eklenmez.',
+          matStripLabel: 'Mekan Malzeme Paleti',
+          sec5Note1: 'Pafta kenarlarındaki 5’li malzeme katmanı ve kot cetveli; antetli kâğıtta, proje klasöründe ve dijital sunum kapaklarında dikey imza olarak tekrar eder.',
+          sec5Note2: 'Tüm sayısal değerlerde (m², cm, mtül, tarih) tabular rakam disiplini uygulanır.',
+          appCardLabel: 'Kartvizit · Ön (Obsidyen) & Arka (Alabaster)',
+          appLetterLabel: 'A4 Teklif & Rölöve Antetli',
+          appPlaqueLabel: 'Showroom Pirinç Plaket & Tabela',
+          appPlaqueNote: 'Fırçalanmış antik pirinç veya siyah eloksallı alüminyum tabelalarda ince kesitli sembol ve geniş aralıklı başlık kullanılır.',
+          btnPreviewLogo: 'Ana Sitede Önizle',
+          btnPreviewActive: 'Sitede Aktif ✓',
+          toLight: 'Açık Mod',
+          toDark: 'Koyu Mod'
+        },
+        en: {
+          docBadge: 'Dorya Architecture · Brand Identity',
+          backToSite: '← Back to Site',
+          coverEyebrow: 'Dorya Architecture · Meram, Konya · 16+ Years of Distinction',
+          coverTitle: 'Crafted spaces, timeless living architecture.',
+          coverLede: 'The unified corporate identity system bringing together Dorya Architecture’s spatial discipline, authorized German Nolte Küchen / Möbel partnership, and bespoke furniture fabrication across both dark and light visual surfaces.',
+          metaOwner: 'Entity: DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ.',
+          metaPrep: 'Founder: Architect Aysun Özçelik · System by 11Hopem',
+          sec1Title: 'Brand Essence & Voice',
+          sec1Desc: 'Dorya Architecture approaches aesthetics not as surface ornament, but as structural proportion, honest materials, and buildable architectural detail.',
+          sec2Title: 'Logo Alternatives & Dark / Light Modes',
+          sec2Desc: 'Three distinct vector monogram systems engineered specifically for both Obsidian dark and Alabaster light surfaces. Click “Preview on Main Site” to test any mark directly in the live navigation header.',
+          sec3Title: 'Color System (Dark & Light Modes)',
+          sec3Desc: 'Dual-polarity architectural palette: Obsidian + Champagne Gold for dark ambience, Warm Alabaster + Antique Bronze for daylight clarity, paired with a curated material strip.',
+          sec4Title: 'Typography',
+          sec4Desc: 'Editorial serif display headings paired with a clean sans interface voice and tabular monospace metrics for dimensions and coordinates.',
+          sec5Title: 'Graphic Language & Drafting Grid',
+          sec5Desc: 'Drafting datum axes, coordinate stamps, material strips, and standardized specification blocks anchor the visual system across print and digital surfaces.',
+          sec6Title: 'Real-World Applications',
+          sec6Desc: 'The unified system applied to dual-mode business cards, A4 architectural proposal sheets, and brushed brass showroom plaques.',
+          sec7Title: 'Decisions & Vector Files',
+          sec7Desc: 'Logo candidates, mode pairings, and downloadable SVG assets.',
+          cardPosMono: 'Positioning',
+          cardPosTitle: 'Architectural Cohesion & Nolte Dealership',
+          cardPosDesc: 'Single-source turnkey partner spanning 3D visualization, bespoke joinery, site supervision, and authorized German Nolte kitchen & wardrobe systems.',
+          cardPromMono: 'Brand Promise',
+          cardPromTitle: 'Measured Luxury, True Craft',
+          cardPromDesc: 'Milimetric laser surveying, authentic stone and timber pairings, and predictable project schedules instead of hollow sales slogans.',
+          cardCharMono: 'Character',
+          cardCharTitle: 'Artistic, Clear, Enduring',
+          cardCharDesc: 'Quiet architectural confidence anchored in proportion and honest materiality rather than fleeting decoration.',
+          sloganMono: 'Primary Statement',
+          sloganMain: 'Bringing soul to spaces, and art to living.',
+          toneYesLabel: 'This Is How We Write',
+          toneYesBody: '“We survey your residence to millimeter accuracy, verify Nolte lacquer and natural marble details in 3D, and deliver turnkey on a committed schedule.”',
+          toneNoLabel: 'This Is Not Our Voice',
+          toneNoBody: '“We build unbeatable luxury palaces of your dreams with miraculous architecture!”',
+          altATag: 'Alternative A · Heritage Primary System',
+          altATitle: 'Tectonic Pylon & Dual Vault “D”',
+          altADesc: 'Structural column spine intersecting dual vaulted arches. Grounded and monumental presence.',
+          altBTag: 'Alternative B · Minimal Portal & Axis',
+          altBTitle: 'Golden Ratio Portal & Datum Monogram',
+          altBDesc: 'Continuous threshold arch paired with survey corner datum marks for editorial sharpness.',
+          altCTag: 'Alternative C · Architectural Floorplan & Modular Grid',
+          altCTitle: 'DM Modular Grid Monogram',
+          altCDesc: 'Dorya “D” outer shell framing an interlocking “M” plan spine and kitchen island focus.',
+          stageDarkCap: 'Dark Surface (Obsidian)',
+          stageLightCap: 'Light Surface (Alabaster)',
+          stageBronzeCap: 'Champagne Gold Surface',
+          stageMonoCap: 'Monochrome Print / Stamp',
+          badStretch: 'Never stretch or distort proportions horizontally or vertically.',
+          badColor: 'Never apply off-palette neon or unapproved colors.',
+          badRotate: 'Never tilt, shear, or place in false 3D perspective.',
+          badShadow: 'Never add heavy drop shadows, glows, or bevel effects.',
+          matStripLabel: 'Interior Material Palette',
+          sec5Note1: 'The 5-band material bar and elevation ruler recur as a vertical architectural signature across letterheads, dossiers, and digital covers.',
+          sec5Note2: 'All numerical specifications (m², cm, linear meters, dates) strictly use tabular numerals.',
+          appCardLabel: 'Business Card · Front (Obsidian) & Back (Alabaster)',
+          appLetterLabel: 'A4 Proposal & Survey Letterhead',
+          appPlaqueLabel: 'Showroom Brushed Brass Plaque & Signage',
+          appPlaqueNote: 'Brushed antique brass or black anodized aluminum plaques pair thin linework marks with wide-tracked serif titles.',
+          btnPreviewLogo: 'Preview on Main Site',
+          btnPreviewActive: 'Active on Site ✓',
+          toLight: 'Light Mode',
+          toDark: 'Dark Mode'
+        }
+      };
+
+      var THEME_KEY = 'dorya_theme_mode';
+      var LANG_KEY = 'dorya_language';
+      var LOGO_KEY = 'dorya_logo_variant';
+      var lang = 'tr';
+      try {
+        var qs = new URLSearchParams(window.location.search).get('lang');
+        var sl = window.localStorage.getItem(LANG_KEY);
+        if (qs === 'en' || (!qs && sl === 'en')) lang = 'en';
+      } catch (e) {}
+
+      function applyLang(nextLang) {
+        lang = nextLang === 'en' ? 'en' : 'tr';
+        document.documentElement.lang = lang;
+        try { window.localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        var pack = DICT[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (pack[k]) el.textContent = pack[k];
+        });
+        document.querySelectorAll('.js-brand-lang').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        syncLogoButtons();
+        syncThemeButton();
+      }
+
+      function syncThemeButton() {
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        var btn = document.getElementById('brandThemeToggle');
+        if (btn) btn.textContent = isLight ? DICT[lang].toDark : DICT[lang].toLight;
+        var topLogo = document.getElementById('topBrandLogo');
+        var v = 'pylon';
+        try {
+          var sv = window.localStorage.getItem(LOGO_KEY);
+          if (sv === 'pylon' || sv === 'portal' || sv === 'grid') v = sv;
+        } catch (e) {}
+        if (topLogo) {
+          topLogo.src = isLight
+            ? '/assets/icons/logo-alt-' + v + '-light.svg'
+            : (v === 'pylon' ? '/favicon.svg' : '/assets/icons/logo-alt-' + v + '.svg');
+        }
+        document.querySelectorAll('.js-preview-sync').forEach(function (img) {
+          img.src = v === 'pylon' ? '/favicon.svg' : '/assets/icons/logo-alt-' + v + '.svg';
+        });
+        document.querySelectorAll('.js-preview-sync-light').forEach(function (img) {
+          img.src = '/assets/icons/logo-alt-' + v + '-light.svg';
+        });
+      }
+
+      function syncLogoButtons() {
+        var active = 'pylon';
+        try { active = window.localStorage.getItem(LOGO_KEY) || 'pylon'; } catch (e) {}
+        document.querySelectorAll('.js-select-logo').forEach(function (btn) {
+          var isAct = btn.dataset.logo === active;
+          btn.classList.toggle('active', isAct);
+          btn.textContent = isAct ? DICT[lang].btnPreviewActive : DICT[lang].btnPreviewLogo;
+        });
+      }
+
+      document.getElementById('brandThemeToggle').addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { window.localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        syncThemeButton();
+      });
+
+      document.querySelectorAll('.js-brand-lang').forEach(function (btn) {
+        btn.addEventListener('click', function () { applyLang(btn.dataset.lang); });
+      });
+
+      document.querySelectorAll('.js-select-logo').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          try { window.localStorage.setItem(LOGO_KEY, btn.dataset.logo); } catch (e) {}
+          syncLogoButtons();
+          syncThemeButton();
+        });
+      });
+
+      function drawArchScale() {
+        var svg = document.getElementById('archScaleSvg');
+        if (!svg) return;
+        var ns = 'http://www.w3.org/2000/svg';
+        var mats = ['#1c1e24', '#ece7de', '#5a3e2b', '#d3cabd', '#8c7352'];
+        for (var i = 0; i < 5; i++) {
+          var rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', 52); rect.setAttribute('y', i * 60);
+          rect.setAttribute('width', 52); rect.setAttribute('height', 60);
+          rect.setAttribute('fill', mats[i]);
+          svg.appendChild(rect);
+        }
+        for (var y = 0; y <= 300; y += 10) {
+          var major = y % 50 === 0;
+          var line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', major ? 18 : 34); line.setAttribute('x2', 52);
+          line.setAttribute('y1', y + 0.5); line.setAttribute('y2', y + 0.5);
+          line.setAttribute('stroke', '#8f6b3a');
+          line.setAttribute('stroke-width', major ? 2 : 1);
+          svg.appendChild(line);
+          if (major && y > 0 && y < 300) {
+            var label = document.createElementNS(ns, 'text');
+            label.setAttribute('x', 2); label.setAttribute('y', y + 3);
+            label.setAttribute('font-size', 8.5);
+            label.setAttribute('font-family', 'JetBrains Mono, monospace');
+            label.setAttribute('fill', '#8f6b3a');
+            label.textContent = '+' + (y / 100).toFixed(1) + 'm';
+            svg.appendChild(label);
+          }
+        }
+      }
+
+      drawArchScale();
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>
