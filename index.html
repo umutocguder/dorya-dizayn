@@ -51,6 +51,23 @@
   }
   </script>
 
+  <script>
+    (function(){
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var mod = params.get('mod');
+        var saved = window.localStorage.getItem('dorya_theme_mode');
+        var theme = mod === 'acik' || mod === 'light' ? 'light'
+          : (mod === 'koyu' || mod === 'dark' ? 'dark'
+          : (saved === 'light' || saved === 'dark' ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')));
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
   <link rel="stylesheet" href="assets/style.css">
 
   <meta name="google-site-verification" content="gDRdDHSSNPNIurjTAFlvg4R4-66AzqbBPH0dDWSJ5xc">
@@ -82,6 +99,10 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Açık / Koyu Tema Değiştir" title="Açık / Koyu Tema Değiştir">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
         <div class="lang-switcher" id="langSwitcherDesktop" aria-label="Language Selector">
           <button type="button" class="lang-toggle-btn active" data-lang="tr">TR</button>
           <button type="button" class="lang-toggle-btn" data-lang="en">EN</button>
@@ -108,7 +129,14 @@
     </div>
 
     <div class="mobile-lang-wrap">
-      <span class="mobile-lang-label">Dil / Language:</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="mobile-lang-label">Dil / Tema:</span>
+        <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Tema Değiştir">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="theme-toggle-label">Açık Mod</span>
+        </button>
+      </div>
       <div class="lang-switcher" id="langSwitcherMobile" aria-label="Language Selector">
         <button type="button" class="lang-toggle-btn active" data-lang="tr">TR</button>
         <button type="button" class="lang-toggle-btn" data-lang="en">EN</button>
@@ -671,11 +699,11 @@
               <div class="form-group">
                 <label class="form-label" for="projectTypeSelect" data-i18n="wizTypeLabel">Mekan Türü</label>
                 <select id="projectTypeSelect" class="form-control">
-                  <option value="Müstakil Villa">Müstakil Villa</option>
-                  <option value="Rezidans Daire">Rezidans Daire</option>
-                  <option value="Nolte Mutfak Renovasyonu">Nolte Mutfak Renovasyonu</option>
-                  <option value="Ticari Mağaza / Kafe">Ticari Mağaza / Kafe</option>
-                  <option value="Tüm Yapı Dönüşümü">Tüm Yapı Dönüşümü</option>
+                  <option value="Müstakil Villa" data-i18n="wizTypeOpt1">Müstakil Villa</option>
+                  <option value="Rezidans Daire" data-i18n="wizTypeOpt2">Rezidans Daire</option>
+                  <option value="Mağaza & Butik" data-i18n="wizTypeOpt3">Mağaza & Butik</option>
+                  <option value="Ticari Mağaza / Kafe" data-i18n="wizTypeOpt4">Ticari Mağaza / Kafe</option>
+                  <option value="Nolte Mutfak Renovasyonu" data-i18n="wizTypeOpt5">Nolte Mutfak Renovasyonu</option>
                 </select>
               </div>
               <div class="form-group">
@@ -692,10 +720,10 @@
               <div class="form-group">
                 <label class="form-label" for="scopeSelect" data-i18n="wizScopeLabel">Hizmet Kapsamı</label>
                 <select id="scopeSelect" class="form-control">
-                  <option value="turnkey">Anahtar Teslim İnşaat, İmalat & Nolte Montajı</option>
-                  <option value="concept-3d">Konsept Tasarım & 3D Modelleme</option>
-                  <option value="implementation">Mimari Uygulama & Detay Paftaları</option>
-                  <option value="consulting">Mimari Danışmanlık & Şantiye Denetimi</option>
+                  <option value="turnkey" data-i18n="wizScopeOpt1">Anahtar Teslim İnşaat, İmalat & Nolte Montajı</option>
+                  <option value="concept-3d" data-i18n="wizScopeOpt2">Konsept Tasarım & 3D Modelleme</option>
+                  <option value="implementation" data-i18n="wizScopeOpt3">Mimari Uygulama & Detay Paftaları</option>
+                  <option value="consulting" data-i18n="wizScopeOpt4">Mimari Danışmanlık & Şantiye Denetimi</option>
                 </select>
               </div>
             </div>
@@ -717,7 +745,7 @@
 
           <div class="wizard-summary-box">
             <div class="summary-header">
-              <span class="section-eyebrow">Öngörülen Süreç</span>
+              <span class="section-eyebrow" data-i18n="wizProcessEyebrow">Öngörülen Süreç</span>
               <h4 data-i18n="wizTimelineHeading">Uygulama Takvimi</h4>
               <div class="summary-weeks-badge" id="summaryWeeks">Yaklaşık 12 Hafta</div>
             </div>
@@ -746,7 +774,7 @@
               <div class="contact-detail">
                 <h5 data-i18n="contactShowroomTitle">Showroom & Merkez Ofis</h5>
                 <p data-i18n="contactShowroomAddress">Şeyh Sadrettin Mah. Ferit Paşa Cad. 42040 Meram / KONYA</p>
-                <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener" style="color: var(--gold-primary); font-size: 0.82rem; font-weight: 600; display: inline-block; margin-top: 6px;">
+                <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener" style="color: var(--gold-primary); font-size: 0.82rem; font-weight: 600; display: inline-block; margin-top: 6px;" data-i18n="contactMapsLink">
                   Google Haritalar'da Aç →
                 </a>
               </div>
@@ -835,9 +863,10 @@
         <div class="footer-col">
           <h5 data-i18n="footerLegalLinks">Yasal Bilgiler</h5>
           <ul class="footer-links">
-            <li><a href="legal/kvkk.html">KVKK Aydınlatma Metni</a></li>
-            <li><a href="legal/gizlilik.html">Gizlilik Politikası</a></li>
-            <li><a href="legal/yasal-bilgilendirme.html">Yasal Bildirimler</a></li>
+            <li><a href="/kurumsal-kimlik/" data-i18n="footerBrandIdentity">Kurumsal Kimlik & Logolar</a></li>
+            <li><a href="legal/kvkk.html" data-i18n="legalKvkk">KVKK Aydınlatma Metni</a></li>
+            <li><a href="legal/gizlilik.html" data-i18n="legalPrivacy">Gizlilik Politikası</a></li>
+            <li><a href="legal/yasal-bilgilendirme.html" data-i18n="legalNotice">Yasal Bildirimler</a></li>
             <li><a href="/yonetim/" data-i18n="footerAdminLink">Yönetim Paneli</a></li>
           </ul>
         </div>
@@ -854,6 +883,7 @@
 
       <div class="footer-bottom">
         <p data-i18n="footerCopyright">© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.</p>
+        <p><a href="/kurumsal-kimlik/" data-i18n="footerBrandIdentity" style="color: var(--gold-primary); font-weight: 600; text-decoration: none;">Kurumsal Kimlik & Logolar</a></p>
         <p data-i18n="footerDevBy">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">11Hopem</a></p>
       </div>
     </div>

@@ -1,0 +1,25 @@
+<!-- Created by 11Hopem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="pylonGoldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D6" />
+      <stop offset="30%" stop-color="#E8C67A" />
+      <stop offset="68%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#875E1E" />
+    </linearGradient>
+    <linearGradient id="pylonSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141720" />
+      <stop offset="100%" stop-color="#08090C" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#pylonSlate)" stroke="rgba(197, 160, 89, 0.35)" stroke-width="3" />
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#C5A059" stroke-width="1" opacity="0.18" />
+  <g transform="translate(256, 256)">
+    <path d="M -105 -140 L 15 -140 C 95 -140, 155 -75, 155 0 C 155 75, 95 140, 15 140 L -105 140 Z"
+          fill="none" stroke="url(#pylonGoldDark)" stroke-width="18" stroke-linejoin="round" />
+    <path d="M -70 -95 L 10 -95 C 65 -95, 105 -50, 105 0 C 105 50, 65 95, 10 95 L -70 95 Z"
+          fill="none" stroke="url(#pylonGoldDark)" stroke-width="10" stroke-linejoin="round" opacity="0.92" />
+    <rect x="-105" y="-140" width="35" height="280" fill="url(#pylonGoldDark)" />
+    <line x1="-70" y1="0" x2="105" y2="0" stroke="url(#pylonGoldDark)" stroke-width="10" stroke-linecap="round" />
+  </g>
+</svg>
