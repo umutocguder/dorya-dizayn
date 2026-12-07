@@ -1,0 +1,32 @@
+<!-- Created by 11Hopem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="doricGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D6" />
+      <stop offset="30%" stop-color="#E6C276" />
+      <stop offset="70%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#875E1E" />
+    </linearGradient>
+    <linearGradient id="doricSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141720" />
+      <stop offset="100%" stop-color="#08090C" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#doricSlate)" stroke="rgba(197, 160, 89, 0.35)" stroke-width="3" />
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#C5A059" stroke-width="1" opacity="0.16" />
+  <g transform="translate(256, 256)">
+    <!-- Solid Architectural Outer Slab D -->
+    <path d="M -112 -140 L 14 -140 C 98 -140, 152 -76, 152 0 C 152 76, 98 140, 14 140 L -112 140 Z"
+          fill="url(#doricGold)" />
+    <!-- Inner Recessed Sanctuary Void -->
+    <path d="M -52 -92 L 10 -92 C 62 -92, 100 -50, 100 0 C 100 50, 62 92, 10 92 L -52 92 Z"
+          fill="#0D0F14" />
+    <!-- Doric Column Fluting Grooves on Left Pylon -->
+    <line x1="-90" y1="-116" x2="-90" y2="116" stroke="#0D0F14" stroke-width="6" />
+    <line x1="-72" y1="-116" x2="-72" y2="116" stroke="#0D0F14" stroke-width="6" />
+    <!-- Central Horizontal Doorway / Portal Aperture Break on Right Arc -->
+    <rect x="74" y="-12" width="90" height="24" fill="#0D0F14" />
+    <!-- Suspended Gold Threshold Axis Bar inside Sanctuary -->
+    <line x1="-30" y1="0" x2="72" y2="0" stroke="url(#doricGold)" stroke-width="8" stroke-linecap="round" />
+  </g>
+</svg>

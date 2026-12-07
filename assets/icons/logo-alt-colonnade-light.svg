@@ -1,0 +1,25 @@
+<!-- Created by 11Hopem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="colBronzeL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A67E47" />
+      <stop offset="60%" stop-color="#7B5A2E" />
+      <stop offset="100%" stop-color="#1E1C18" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#F6F4EF" stroke="#8C7352" stroke-width="4" />
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#8C7352" stroke-width="1.2" opacity="0.24" />
+  <line x1="256" y1="30" x2="256" y2="48" stroke="#8C7352" stroke-width="2" opacity="0.45" />
+  <line x1="256" y1="464" x2="256" y2="482" stroke="#8C7352" stroke-width="2" opacity="0.45" />
+  <g transform="translate(256, 256)">
+    <rect x="-112" y="-142" width="22" height="284" fill="#14161B" />
+    <rect x="-76" y="-114" width="16" height="228" fill="#8C7352" />
+    <rect x="-124" y="-142" width="142" height="20" fill="#14161B" />
+    <rect x="-124" y="122" width="142" height="20" fill="#14161B" />
+    <path d="M 18 -132 C 102 -132, 152 -72, 152 0 C 152 72, 102 132, 18 132"
+          fill="none" stroke="url(#colBronzeL)" stroke-width="20" stroke-linecap="butt" />
+    <path d="M -60 -94 L 12 -94 C 66 -94, 106 -52, 106 0 C 106 52, 66 94, 12 94 L -60 94"
+          fill="none" stroke="#8C7352" stroke-width="9" />
+    <rect x="-60" y="-5" width="112" height="10" rx="5" fill="#14161B" />
+  </g>
+</svg>
