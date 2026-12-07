@@ -1,0 +1,14 @@
+<!-- Created by 11Hopem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="116" fill="#F6F4EF" stroke="#8C7352" stroke-width="4" />
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#8C7352" stroke-width="1.2" opacity="0.25" />
+  <g transform="translate(256, 256)">
+    <polygon points="-108,-140 -68,-112 -68,112 -108,140" fill="#B69460" />
+    <path d="M -68 -112 L 26 -112 C 90 -112, 134 -62, 134 0 C 134 62, 90 112, 26 112 L -68 112"
+          fill="none" stroke="#B69460" stroke-width="20" />
+    <rect x="-112" y="-140" width="28" height="280" fill="#14161B" />
+    <path d="M -112 -131 L 12 -131 C 94 -131, 148 -72, 148 0 C 148 72, 94 131, 12 131 L -112 131"
+          fill="none" stroke="#14161B" stroke-width="18" stroke-linejoin="round" />
+    <line x1="-68" y1="0" x2="112" y2="0" stroke="#8C7352" stroke-width="8" stroke-linecap="round" />
+  </g>
+</svg>

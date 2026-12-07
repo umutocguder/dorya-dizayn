@@ -134,10 +134,11 @@ function initThemeSupport() {
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   function applyBrandLogoVariant(theme) {
+    const VALID_LOGOS = ['pylon', 'colonnade', 'vault', 'isopylon', 'doric', 'portal', 'grid'];
     let variant = 'pylon';
     try {
       const savedLogo = window.localStorage.getItem(LOGO_KEY);
-      if (savedLogo === 'pylon' || savedLogo === 'portal' || savedLogo === 'grid') {
+      if (VALID_LOGOS.includes(savedLogo)) {
         variant = savedLogo;
       }
     } catch (_) {}

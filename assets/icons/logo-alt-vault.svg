@@ -1,0 +1,31 @@
+<!-- Created by 11Hopem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="vaultGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5D6" />
+      <stop offset="30%" stop-color="#E5C175" />
+      <stop offset="70%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#7E571B" />
+    </linearGradient>
+    <linearGradient id="vaultSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141720" />
+      <stop offset="100%" stop-color="#08090C" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#vaultSlate)" stroke="rgba(197, 160, 89, 0.35)" stroke-width="3" />
+  <circle cx="256" cy="256" r="208" fill="none" stroke="#C5A059" stroke-width="1" opacity="0.16" />
+  <g transform="translate(256, 256)">
+    <!-- Outer Chamfered Faceted Architectural D -->
+    <polygon points="-108,-144 42,-144 148,-52 148,52 42,144 -108,144"
+             fill="none" stroke="url(#vaultGold)" stroke-width="18" stroke-linejoin="miter" />
+    <!-- Inner Chamfered Vault Shell -->
+    <polygon points="-64,-96 24,-96 98,-34 98,34 24,96 -64,96"
+             fill="none" stroke="url(#vaultGold)" stroke-width="10" stroke-linejoin="miter" opacity="0.9" />
+    <!-- Solid Load-Bearing Pylon with Inlaid Core Line -->
+    <rect x="-108" y="-144" width="38" height="288" fill="url(#vaultGold)" />
+    <line x1="-89" y1="-112" x2="-89" y2="112" stroke="#0B0C10" stroke-width="4" />
+    <!-- Faceted Cantilever Tie Beam -->
+    <line x1="-70" y1="0" x2="98" y2="0" stroke="url(#vaultGold)" stroke-width="10" />
+    <polygon points="88,-10 104,0 88,10" fill="url(#vaultGold)" />
+  </g>
+</svg>
