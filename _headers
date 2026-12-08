@@ -5,6 +5,21 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/src/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/*.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/*.css
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/images/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
 /yonetim/*
   X-Frame-Options: DENY
   X-Robots-Tag: noindex, nofollow
