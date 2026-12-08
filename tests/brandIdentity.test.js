@@ -57,23 +57,11 @@ test('Brand Identity: index.html implements Rule 13 strict 1:1 identity between 
   assert.ok(indexHtml.includes('href="/kurumsal-kimlik/"'), 'Footer must link to Corporate Identity guide');
 });
 
-test('Brand Identity: Logo alternatives (dark & light) and Corporate Identity guide exist', () => {
+test('Brand Identity: Official brand mark (dark & light) and Corporate Identity guide exist without alternatives', () => {
   const identityFiles = [
     'kurumsal-kimlik/index.html',
     'assets/icons/logo-alt-pylon.svg',
-    'assets/icons/logo-alt-pylon-light.svg',
-    'assets/icons/logo-alt-colonnade.svg',
-    'assets/icons/logo-alt-colonnade-light.svg',
-    'assets/icons/logo-alt-vault.svg',
-    'assets/icons/logo-alt-vault-light.svg',
-    'assets/icons/logo-alt-isopylon.svg',
-    'assets/icons/logo-alt-isopylon-light.svg',
-    'assets/icons/logo-alt-doric.svg',
-    'assets/icons/logo-alt-doric-light.svg',
-    'assets/icons/logo-alt-portal.svg',
-    'assets/icons/logo-alt-portal-light.svg',
-    'assets/icons/logo-alt-grid.svg',
-    'assets/icons/logo-alt-grid-light.svg'
+    'assets/icons/logo-alt-pylon-light.svg'
   ];
 
   for (const relPath of identityFiles) {
@@ -86,7 +74,12 @@ test('Brand Identity: Logo alternatives (dark & light) and Corporate Identity gu
   assert.ok(brandGuide.includes('DORYA MİMARLIK'), 'Brand guide must cover Dorya Mimarlık corporate entity');
   assert.ok(brandGuide.includes('brandThemeToggle'), 'Brand guide must support Dark/Light theme toggle');
   assert.ok(brandGuide.includes('js-brand-lang'), 'Brand guide must support TR/EN language toggle');
-  assert.ok(brandGuide.includes('js-select-logo'), 'Brand guide must allow selecting logo alternatives');
+  assert.ok(!brandGuide.includes('Alternatif'), 'Brand guide must not include logo alternatives');
+  assert.ok(!brandGuide.includes('js-select-logo'), 'Brand guide must not expose alternative logo switcher');
+  for (const removedAlt of ['colonnade', 'vault', 'isopylon', 'doric', 'portal', 'grid']) {
+    assert.ok(!brandGuide.includes(`logo-alt-${removedAlt}`), `Brand guide must not reference removed alternative ${removedAlt}`);
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, `assets/icons/logo-alt-${removedAlt}.svg`)), false);
+  }
 });
 
 test('Multi-page Architecture: Minimal homepage links cleanly to dedicated subpages and submenus', () => {

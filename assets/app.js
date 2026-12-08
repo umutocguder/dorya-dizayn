@@ -165,22 +165,7 @@ function initThemeSupport() {
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   function applyBrandLogoVariant(theme) {
-    const VALID_LOGOS = ['pylon', 'colonnade', 'vault', 'isopylon', 'doric', 'portal', 'grid'];
-    let variant = 'pylon';
-    try {
-      const savedLogo = window.localStorage.getItem(LOGO_KEY);
-      if (VALID_LOGOS.includes(savedLogo)) {
-        variant = savedLogo;
-      }
-    } catch (_) {}
-
-    let src = '/favicon.svg';
-    if (theme === 'light') {
-      src = `/assets/icons/logo-alt-${variant}-light.svg`;
-    } else if (variant !== 'pylon') {
-      src = `/assets/icons/logo-alt-${variant}.svg`;
-    }
-
+    const src = theme === 'light' ? '/assets/icons/logo-alt-pylon-light.svg' : '/favicon.svg';
     document.querySelectorAll('.brand-logo, .mobile-drawer-logo, .site-footer .footer-top img').forEach(img => {
       img.src = src;
     });
