@@ -49,16 +49,17 @@ export const PROJECTS = [
     location: "Meram / Konya",
     year: "2021",
     summary: "Konfor, fonksiyonellik ve çağdaş estetiğin harmanlandığı lüks rezidans iç mimari uygulaması.",
-    coverImage: "assets/images/projeler/yakapark-konutlari/1.webp",
+    coverImage: "assets/images/projeler/yakapark-konutlari/9.webp",
     images: [
+      "assets/images/projeler/yakapark-konutlari/9.webp",
       "assets/images/projeler/yakapark-konutlari/1.webp",
+      "assets/images/projeler/yakapark-konutlari/8.webp",
       "assets/images/projeler/yakapark-konutlari/2.webp",
       "assets/images/projeler/yakapark-konutlari/3.webp",
       "assets/images/projeler/yakapark-konutlari/4.webp",
       "assets/images/projeler/yakapark-konutlari/5.webp",
       "assets/images/projeler/yakapark-konutlari/6.webp",
-      "assets/images/projeler/yakapark-konutlari/7.webp",
-      "assets/images/projeler/yakapark-konutlari/8.webp"
+      "assets/images/projeler/yakapark-konutlari/7.webp"
     ]
   },
   {
@@ -87,14 +88,13 @@ export const PROJECTS = [
     location: "Konya",
     year: "2021",
     summary: "Açık plan mutfak, ada tezgah entegrasyonu ve doğal taş yüzeylerin hakim olduğu modern villa dönüşümü.",
-    coverImage: "assets/images/projeler/villa-dekorasyonu-2/1.webp",
+    coverImage: "assets/images/projeler/villa-dekorasyonu-2/cover.webp",
     images: [
+      "assets/images/projeler/villa-dekorasyonu-2/cover.webp",
       "assets/images/projeler/villa-dekorasyonu-2/1.webp",
       "assets/images/projeler/villa-dekorasyonu-2/2.webp",
       "assets/images/projeler/villa-dekorasyonu-2/3.webp",
-      "assets/images/projeler/villa-dekorasyonu-2/4.webp",
-      "assets/images/projeler/villa-dekorasyonu-2/5.webp",
-      "assets/images/projeler/villa-dekorasyonu-2/6.webp"
+      "assets/images/projeler/villa-dekorasyonu-2/5.webp"
     ]
   },
   {
@@ -105,14 +105,13 @@ export const PROJECTS = [
     location: "Konya",
     year: "2021",
     summary: "Gizli aydınlatma bantları, monolitik şömine tasarımı ve akustik ahşap kaplamalarla donatılmış elit yaşam alanı.",
-    coverImage: "assets/images/projeler/villa-dekorasyonu-3/5.webp",
+    coverImage: "assets/images/projeler/villa-dekorasyonu-3/cover.webp",
     images: [
+      "assets/images/projeler/villa-dekorasyonu-3/cover.webp",
       "assets/images/projeler/villa-dekorasyonu-3/5.webp",
       "assets/images/projeler/villa-dekorasyonu-3/2.webp",
       "assets/images/projeler/villa-dekorasyonu-3/3.webp",
-      "assets/images/projeler/villa-dekorasyonu-3/4.webp",
-      "assets/images/projeler/villa-dekorasyonu-3/6.webp",
-      "assets/images/projeler/villa-dekorasyonu-3/1.webp"
+      "assets/images/projeler/villa-dekorasyonu-3/4.webp"
     ]
   },
   {
@@ -123,12 +122,13 @@ export const PROJECTS = [
     location: "Meram / Konya",
     year: "2020",
     summary: "Simetrik mimari kurguyu kişiye özel zevklerle ayrıştıran çift konut iç tasarım ve anahtar teslim uygulaması.",
-    coverImage: "assets/images/projeler/ikiz-villa-dekorasyonu/1.webp",
+    coverImage: "assets/images/projeler/ikiz-villa-dekorasyonu/6.webp",
     images: [
+      "assets/images/projeler/ikiz-villa-dekorasyonu/6.webp",
+      "assets/images/projeler/ikiz-villa-dekorasyonu/7.webp",
       "assets/images/projeler/ikiz-villa-dekorasyonu/1.webp",
       "assets/images/projeler/ikiz-villa-dekorasyonu/2.webp",
-      "assets/images/projeler/ikiz-villa-dekorasyonu/3.webp",
-      "assets/images/projeler/ikiz-villa-dekorasyonu/4.webp"
+      "assets/images/projeler/ikiz-villa-dekorasyonu/3.webp"
     ]
   },
   {
@@ -153,11 +153,11 @@ export const PROJECTS = [
     location: "Selçuklu / Konya",
     year: "2020",
     summary: "Konut satış ofisleri ve gayrimenkul projeleri için tasarlanan yüksek standartlı örnek daire projesi.",
-    coverImage: "assets/images/projeler/numune-daire/1.webp",
+    coverImage: "assets/images/projeler/numune-daire/cover.webp",
     images: [
-      "assets/images/projeler/numune-daire/1.webp",
-      "assets/images/projeler/numune-daire/2.webp",
-      "assets/images/projeler/numune-daire/3.webp"
+      "assets/images/projeler/numune-daire/cover.webp",
+      "assets/images/projeler/numune-daire/3.webp",
+      "assets/images/projeler/numune-daire/2.webp"
     ]
   },
   {
@@ -168,11 +168,11 @@ export const PROJECTS = [
     location: "Konya",
     year: "2021",
     summary: "Ferah renk paleti, fonksiyonel giyinme odası ve özel banyo mobilyaları içeren mimari model daire.",
-    coverImage: "assets/images/projeler/numune-daire-2/2.webp",
+    coverImage: "assets/images/projeler/numune-daire-2/cover.webp",
     images: [
+      "assets/images/projeler/numune-daire-2/cover.webp",
       "assets/images/projeler/numune-daire-2/2.webp",
-      "assets/images/projeler/numune-daire-2/3.webp",
-      "assets/images/projeler/numune-daire-2/1.webp"
+      "assets/images/projeler/numune-daire-2/3.webp"
     ]
   },
   {
@@ -183,8 +183,9 @@ export const PROJECTS = [
     location: "Konya",
     year: "2021",
     summary: "Yalın çizgiler, gizli raylı kapak sistemleri ve estetik tavan aydınlatma kombinasyonu.",
-    coverImage: "assets/images/projeler/numune-daire-3/1.webp",
+    coverImage: "assets/images/projeler/numune-daire-3/7.webp",
     images: [
+      "assets/images/projeler/numune-daire-3/7.webp",
       "assets/images/projeler/numune-daire-3/1.webp",
       "assets/images/projeler/numune-daire-3/2.webp",
       "assets/images/projeler/numune-daire-3/3.webp"
@@ -213,8 +214,9 @@ export const PROJECTS = [
     location: "Konya",
     year: "2021",
     summary: "Açık ton parkeler, brüt beton dokulu duvarlar ve minimalist mobilya uyumu.",
-    coverImage: "assets/images/projeler/daire-dekorasyonu-2/1.webp",
+    coverImage: "assets/images/projeler/daire-dekorasyonu-2/cover.webp",
     images: [
+      "assets/images/projeler/daire-dekorasyonu-2/cover.webp",
       "assets/images/projeler/daire-dekorasyonu-2/1.webp",
       "assets/images/projeler/daire-dekorasyonu-2/2.webp",
       "assets/images/projeler/daire-dekorasyonu-2/3.webp"
@@ -242,8 +244,9 @@ export const PROJECTS = [
     location: "Konya",
     year: "2021",
     summary: "Müşteri akışını yönlendiren vitrin kurgusu, özel aydınlatma senaryoları ve prestijli teşhir üniteleri.",
-    coverImage: "assets/images/projeler/magaza-dekorasyonu/1.webp",
+    coverImage: "assets/images/projeler/magaza-dekorasyonu/20.webp",
     images: [
+      "assets/images/projeler/magaza-dekorasyonu/20.webp",
       "assets/images/projeler/magaza-dekorasyonu/1.webp",
       "assets/images/projeler/magaza-dekorasyonu/2.webp",
       "assets/images/projeler/magaza-dekorasyonu/3.webp",
@@ -273,14 +276,14 @@ export const PROJECTS = [
     location: "Konya",
     year: "2020",
     summary: "Karakalem eskizlerden 3D modellemeye ve uygulamaya aktarılan samimi kafe ve bistro deneyimi.",
-    coverImage: "assets/images/projeler/kafe-dekorasyonu/18.webp",
+    coverImage: "assets/images/projeler/kafe-dekorasyonu/15.webp",
     images: [
+      "assets/images/projeler/kafe-dekorasyonu/15.webp",
       "assets/images/projeler/kafe-dekorasyonu/18.webp",
       "assets/images/projeler/kafe-dekorasyonu/22.webp",
       "assets/images/projeler/kafe-dekorasyonu/1.webp",
       "assets/images/projeler/kafe-dekorasyonu/2.webp",
-      "assets/images/projeler/kafe-dekorasyonu/3.webp",
-      "assets/images/projeler/kafe-dekorasyonu/4.webp"
+      "assets/images/projeler/kafe-dekorasyonu/3.webp"
     ]
   },
   {
@@ -328,12 +331,12 @@ export const PROJECTS = [
     year: "2020",
     isBeforeAfter: true,
     summary: "Akustik duvar panelleri, kademeli oturma düzeni ve görsel sunum altyapısıyla salon dönüşümü.",
-    coverImage: "assets/images/projeler/seminer-salonu/2.webp",
+    coverImage: "assets/images/projeler/seminer-salonu/4.webp",
     images: [
+      "assets/images/projeler/seminer-salonu/4.webp",
       "assets/images/projeler/seminer-salonu/2.webp",
       "assets/images/projeler/seminer-salonu/1.webp",
-      "assets/images/projeler/seminer-salonu/3.webp",
-      "assets/images/projeler/seminer-salonu/4.webp"
+      "assets/images/projeler/seminer-salonu/3.webp"
     ]
   },
   {

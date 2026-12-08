@@ -48,6 +48,7 @@ function readWebpDimensions(filePath) {
 
 test('Portfolio, collection, and showcase photos use uniform 1600x1000 HD WebP format', () => {
   const showcasePaths = new Set([
+    'assets/images/hero-showcase.webp',
     'assets/images/hakkimizda.webp',
     'assets/images/projeler/ankara-cankaya/1.webp'
   ]);
