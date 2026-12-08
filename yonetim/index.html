@@ -177,9 +177,16 @@
             <div class="panel-head compact">
               <div>
                 <h2>Cloudflare R2 Medya Kütüphanesi</h2>
-                <p>Görseller tarayıcıda otomatik WebP'ye dönüştürülüp küçültülerek yüklenir.</p>
+                <p>Görseller seçilen mimari HD formata otomatik kırpılıp WebP olarak R2'ye yüklenir.</p>
               </div>
               <div class="panel-controls">
+                <select id="mediaFormatSelect" class="input-sm" title="Standart HD Görsel Formatı">
+                  <option value="16x10">16:10 HD Vitrin / Proje (1600×1000)</option>
+                  <option value="3x2">3:2 Basın / Galeri (1440×960)</option>
+                  <option value="3x4">3:4 Sertifika Dikey (900×1200)</option>
+                  <option value="1x1">1:1 Kare Logo (800×800)</option>
+                  <option value="free">Orijinal Oran HD (max 1920px)</option>
+                </select>
                 <select id="mediaFolderSelect" class="input-sm">
                   <option value="projects">Projeler</option>
                   <option value="collections">Koleksiyonlar</option>

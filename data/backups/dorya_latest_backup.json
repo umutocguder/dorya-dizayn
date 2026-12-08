@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "studio": "Dorya Dizayn",
-  "timestamp": "2026-12-07T11:08:38.196Z",
+  "timestamp": "2026-12-08T11:35:58.190Z",
   "counts": {
     "projects": 21,
     "portfolioProjects": 21,
@@ -36,16 +36,16 @@
       "location": "Meram / Konya",
       "year": "2021",
       "summary": "Konfor, fonksiyonellik ve çağdaş estetiğin harmanlandığı lüks rezidans iç mimari uygulaması.",
-      "coverImage": "assets/images/projeler/yakapark-konutlari-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/yakapark-konutlari/1.webp",
       "images": [
-        "assets/images/projeler/yakapark-konutlari/1.jpg",
-        "assets/images/projeler/yakapark-konutlari/2.jpg",
-        "assets/images/projeler/yakapark-konutlari/3.jpg",
-        "assets/images/projeler/yakapark-konutlari/4.jpg",
-        "assets/images/projeler/yakapark-konutlari/5.jpg",
-        "assets/images/projeler/yakapark-konutlari/6.jpg",
-        "assets/images/projeler/yakapark-konutlari/7.jpg",
-        "assets/images/projeler/yakapark-konutlari/8.jpg"
+        "assets/images/projeler/yakapark-konutlari/1.webp",
+        "assets/images/projeler/yakapark-konutlari/2.webp",
+        "assets/images/projeler/yakapark-konutlari/3.webp",
+        "assets/images/projeler/yakapark-konutlari/4.webp",
+        "assets/images/projeler/yakapark-konutlari/5.webp",
+        "assets/images/projeler/yakapark-konutlari/6.webp",
+        "assets/images/projeler/yakapark-konutlari/7.webp",
+        "assets/images/projeler/yakapark-konutlari/8.webp"
       ]
     },
     {
@@ -56,14 +56,14 @@
       "location": "Konya",
       "year": "2020",
       "summary": "Geniş salon, galeri boşluğu ve özel üretim ahşap lambri detaylarıyla zenginleştirilmiş villa yaşam alanı.",
-      "coverImage": "assets/images/projeler/villa-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/villa-dekorasyonu-1/4.webp",
       "images": [
-        "assets/images/projeler/villa-dekorasyonu-1/1.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/2.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/3.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/4.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/5.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/6.jpg"
+        "assets/images/projeler/villa-dekorasyonu-1/1.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/2.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/3.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/4.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/5.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/6.webp"
       ]
     },
     {
@@ -74,14 +74,14 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Açık plan mutfak, ada tezgah entegrasyonu ve doğal taş yüzeylerin hakim olduğu modern villa dönüşümü.",
-      "coverImage": "assets/images/projeler/villa-dekorasyonu-3.jpg",
+      "coverImage": "assets/images/projeler/villa-dekorasyonu-2/1.webp",
       "images": [
-        "assets/images/projeler/villa-dekorasyonu-2/1.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/2.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/3.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/4.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/5.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/6.jpg"
+        "assets/images/projeler/villa-dekorasyonu-2/1.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/2.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/3.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/4.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/5.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/6.webp"
       ]
     },
     {
@@ -92,14 +92,14 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Gizli aydınlatma bantları, monolitik şömine tasarımı ve akustik ahşap kaplamalarla donatılmış elit yaşam alanı.",
-      "coverImage": "assets/images/projeler/villa-dekorasyonu-2.jpg",
+      "coverImage": "assets/images/projeler/villa-dekorasyonu-3/5.webp",
       "images": [
-        "assets/images/projeler/villa-dekorasyonu-3/1.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/2.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/3.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/4.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/5.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/6.jpg"
+        "assets/images/projeler/villa-dekorasyonu-3/5.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/2.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/3.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/4.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/6.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/1.webp"
       ]
     },
     {
@@ -110,12 +110,12 @@
       "location": "Meram / Konya",
       "year": "2020",
       "summary": "Simetrik mimari kurguyu kişiye özel zevklerle ayrıştıran çift konut iç tasarım ve anahtar teslim uygulaması.",
-      "coverImage": "assets/images/projeler/ikiz-villa-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/ikiz-villa-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/ikiz-villa-dekorasyonu/1.jpg",
-        "assets/images/projeler/ikiz-villa-dekorasyonu/2.jpg",
-        "assets/images/projeler/ikiz-villa-dekorasyonu/3.jpg",
-        "assets/images/projeler/ikiz-villa-dekorasyonu/4.jpg"
+        "assets/images/projeler/ikiz-villa-dekorasyonu/1.webp",
+        "assets/images/projeler/ikiz-villa-dekorasyonu/2.webp",
+        "assets/images/projeler/ikiz-villa-dekorasyonu/3.webp",
+        "assets/images/projeler/ikiz-villa-dekorasyonu/4.webp"
       ]
     },
     {
@@ -126,10 +126,10 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Alman Nolte Küchen mekanizmaları, mat lake kapaklar ve ergonomik depolama adasıyla donatılmış mutfak projesi.",
-      "coverImage": "assets/images/projeler/mutfak-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/mutfak-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/mutfak-dekorasyonu/1.jpg",
-        "assets/images/projeler/mutfak-dekorasyonu/2.jpg"
+        "assets/images/projeler/mutfak-dekorasyonu/1.webp",
+        "assets/images/projeler/mutfak-dekorasyonu/2.webp"
       ]
     },
     {
@@ -140,11 +140,11 @@
       "location": "Selçuklu / Konya",
       "year": "2020",
       "summary": "Konut satış ofisleri ve gayrimenkul projeleri için tasarlanan yüksek standartlı örnek daire projesi.",
-      "coverImage": "assets/images/projeler/numune-daire-dekorasyon.jpg",
+      "coverImage": "assets/images/projeler/numune-daire/1.webp",
       "images": [
-        "assets/images/projeler/numune-daire/1.jpg",
-        "assets/images/projeler/numune-daire/2.jpg",
-        "assets/images/projeler/numune-daire/3.jpg"
+        "assets/images/projeler/numune-daire/1.webp",
+        "assets/images/projeler/numune-daire/2.webp",
+        "assets/images/projeler/numune-daire/3.webp"
       ]
     },
     {
@@ -155,11 +155,11 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Ferah renk paleti, fonksiyonel giyinme odası ve özel banyo mobilyaları içeren mimari model daire.",
-      "coverImage": "assets/images/projeler/numune-daire-dekorasyon-3.jpg",
+      "coverImage": "assets/images/projeler/numune-daire-2/2.webp",
       "images": [
-        "assets/images/projeler/numune-daire-2/1.jpg",
-        "assets/images/projeler/numune-daire-2/2.jpg",
-        "assets/images/projeler/numune-daire-2/3.jpg"
+        "assets/images/projeler/numune-daire-2/2.webp",
+        "assets/images/projeler/numune-daire-2/3.webp",
+        "assets/images/projeler/numune-daire-2/1.webp"
       ]
     },
     {
@@ -170,11 +170,11 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Yalın çizgiler, gizli raylı kapak sistemleri ve estetik tavan aydınlatma kombinasyonu.",
-      "coverImage": "assets/images/projeler/numune-daire-dekorasyon-2.jpg",
+      "coverImage": "assets/images/projeler/numune-daire-3/1.webp",
       "images": [
-        "assets/images/projeler/numune-daire-3/1.jpg",
-        "assets/images/projeler/numune-daire-3/2.jpg",
-        "assets/images/projeler/numune-daire-3/3.jpg"
+        "assets/images/projeler/numune-daire-3/1.webp",
+        "assets/images/projeler/numune-daire-3/2.webp",
+        "assets/images/projeler/numune-daire-3/3.webp"
       ]
     },
     {
@@ -185,11 +185,11 @@
       "location": "Konya",
       "year": "2020",
       "summary": "Modern kent yaşamına uygun akılcı mekan bölüntüleri ve sıcak malzeme seçkisi.",
-      "coverImage": "assets/images/projeler/daire-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/daire-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/daire-dekorasyonu/1.jpg",
-        "assets/images/projeler/daire-dekorasyonu/2.jpg",
-        "assets/images/projeler/daire-dekorasyonu/3.jpg"
+        "assets/images/projeler/daire-dekorasyonu/1.webp",
+        "assets/images/projeler/daire-dekorasyonu/2.webp",
+        "assets/images/projeler/daire-dekorasyonu/3.webp"
       ]
     },
     {
@@ -200,11 +200,11 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Açık ton parkeler, brüt beton dokulu duvarlar ve minimalist mobilya uyumu.",
-      "coverImage": "assets/images/projeler/daire-dekorasyonu-3.jpg",
+      "coverImage": "assets/images/projeler/daire-dekorasyonu-2/1.webp",
       "images": [
-        "assets/images/projeler/daire-dekorasyonu-2/1.jpg",
-        "assets/images/projeler/daire-dekorasyonu-2/2.jpg",
-        "assets/images/projeler/daire-dekorasyonu-2/3.jpg"
+        "assets/images/projeler/daire-dekorasyonu-2/1.webp",
+        "assets/images/projeler/daire-dekorasyonu-2/2.webp",
+        "assets/images/projeler/daire-dekorasyonu-2/3.webp"
       ]
     },
     {
@@ -215,10 +215,10 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Ferah salon, özel çalışma köşesi ve tasarım kitaplık ünitesiyle tamamlanan konut.",
-      "coverImage": "assets/images/projeler/daire-dekorasyonu-2.jpg",
+      "coverImage": "assets/images/projeler/daire-dekorasyonu-3/2.webp",
       "images": [
-        "assets/images/projeler/daire-dekorasyonu-3/1.jpg",
-        "assets/images/projeler/daire-dekorasyonu-3/2.jpg"
+        "assets/images/projeler/daire-dekorasyonu-3/2.webp",
+        "assets/images/projeler/daire-dekorasyonu-3/1.webp"
       ]
     },
     {
@@ -229,12 +229,12 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Müşteri akışını yönlendiren vitrin kurgusu, özel aydınlatma senaryoları ve prestijli teşhir üniteleri.",
-      "coverImage": "assets/images/projeler/magaza-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/magaza-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/magaza-dekorasyonu/1.jpg",
-        "assets/images/projeler/magaza-dekorasyonu/2.jpg",
-        "assets/images/projeler/magaza-dekorasyonu/3.jpg",
-        "assets/images/projeler/magaza-dekorasyonu/4.jpg"
+        "assets/images/projeler/magaza-dekorasyonu/1.webp",
+        "assets/images/projeler/magaza-dekorasyonu/2.webp",
+        "assets/images/projeler/magaza-dekorasyonu/3.webp",
+        "assets/images/projeler/magaza-dekorasyonu/4.webp"
       ]
     },
     {
@@ -245,27 +245,29 @@
       "location": "Konya",
       "year": "2021",
       "summary": "Hijyenik yüzeyler, hızlı erişimli ilaç çekmece modülleri ve danışma bankosu entegrasyonu.",
-      "coverImage": "assets/images/projeler/eczane-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/eczane-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/eczane-dekorasyonu/1.jpg",
-        "assets/images/projeler/eczane-dekorasyonu/2.jpg",
-        "assets/images/projeler/eczane-dekorasyonu/3.jpg"
+        "assets/images/projeler/eczane-dekorasyonu/1.webp",
+        "assets/images/projeler/eczane-dekorasyonu/2.webp",
+        "assets/images/projeler/eczane-dekorasyonu/3.webp"
       ]
     },
     {
       "id": "kafe-dekorasyonu",
-      "title": "Kafe & Gastronomi Konsepti (Karakalem)",
+      "title": "Kafe & Gastronomi Konsepti (Karakalem & 3D)",
       "category": "commercial",
       "categoryLabel": "Ticari & Mağaza",
       "location": "Konya",
       "year": "2020",
       "summary": "Karakalem eskizlerden 3D modellemeye ve uygulamaya aktarılan samimi kafe ve bistro deneyimi.",
-      "coverImage": "assets/images/projeler/cafe-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/kafe-dekorasyonu/18.webp",
       "images": [
-        "assets/images/projeler/kafe-dekorasyonu/kafe-1.jpg",
-        "assets/images/projeler/kafe-dekorasyonu/kafe-2.jpg",
-        "assets/images/projeler/kafe-dekorasyonu/kafe-3.jpg",
-        "assets/images/projeler/kafe-dekorasyonu/kafe-4.jpg"
+        "assets/images/projeler/kafe-dekorasyonu/18.webp",
+        "assets/images/projeler/kafe-dekorasyonu/22.webp",
+        "assets/images/projeler/kafe-dekorasyonu/1.webp",
+        "assets/images/projeler/kafe-dekorasyonu/2.webp",
+        "assets/images/projeler/kafe-dekorasyonu/3.webp",
+        "assets/images/projeler/kafe-dekorasyonu/4.webp"
       ]
     },
     {
@@ -277,12 +279,13 @@
       "year": "2021",
       "isBeforeAfter": true,
       "summary": "Eski tip yazlık villanın açık plan Akdeniz stili ferah bir rezidansa tam dönüşümü.",
-      "coverImage": "assets/images/projeler/antalya-oncesi-sonrasi.jpg",
+      "coverImage": "assets/images/projeler/antalya-villa/4.webp",
       "images": [
-        "assets/images/projeler/antalya-villa/1.jpg",
-        "assets/images/projeler/antalya-villa/2.jpg",
-        "assets/images/projeler/antalya-villa/3.jpg",
-        "assets/images/projeler/antalya-villa/4.jpg"
+        "assets/images/projeler/antalya-villa/4.webp",
+        "assets/images/projeler/antalya-villa/6.webp",
+        "assets/images/projeler/antalya-villa/8.webp",
+        "assets/images/projeler/antalya-villa/2.webp",
+        "assets/images/projeler/antalya-villa/10.webp"
       ]
     },
     {
@@ -294,11 +297,13 @@
       "year": "2020",
       "isBeforeAfter": true,
       "summary": "Bahçe ile iç mekan sınırlarını kaldıran boydan cam cephe ve peyzaj entegrasyonu.",
-      "coverImage": "assets/images/projeler/garden-villalari-oncesi-sonrasi.jpg",
+      "coverImage": "assets/images/projeler/garden-villa/2.webp",
       "images": [
-        "assets/images/projeler/garden-villa/1.jpg",
-        "assets/images/projeler/garden-villa/2.jpg",
-        "assets/images/projeler/garden-villa/3.jpg"
+        "assets/images/projeler/garden-villa/2.webp",
+        "assets/images/projeler/garden-villa/4.webp",
+        "assets/images/projeler/garden-villa/6.webp",
+        "assets/images/projeler/garden-villa/1.webp",
+        "assets/images/projeler/garden-villa/3.webp"
       ]
     },
     {
@@ -310,11 +315,12 @@
       "year": "2020",
       "isBeforeAfter": true,
       "summary": "Akustik duvar panelleri, kademeli oturma düzeni ve görsel sunum altyapısıyla salon dönüşümü.",
-      "coverImage": "assets/images/projeler/seminer-salonu-oncesi-sonrasi.jpg",
+      "coverImage": "assets/images/projeler/seminer-salonu/2.webp",
       "images": [
-        "assets/images/projeler/seminer-salonu/1.jpg",
-        "assets/images/projeler/seminer-salonu/2.jpg",
-        "assets/images/projeler/seminer-salonu/3.jpg"
+        "assets/images/projeler/seminer-salonu/2.webp",
+        "assets/images/projeler/seminer-salonu/1.webp",
+        "assets/images/projeler/seminer-salonu/3.webp",
+        "assets/images/projeler/seminer-salonu/4.webp"
       ]
     },
     {
@@ -326,10 +332,10 @@
       "year": "2020",
       "isBeforeAfter": true,
       "summary": "Geleneksel yapı kabuğunun kompozit, kompakt laminant ve taş kaplamalarla modernize edilmesi.",
-      "coverImage": "assets/images/projeler/cephe-uygulamasi-oncesi-sonrasi.jpg",
+      "coverImage": "assets/images/projeler/cephe-uygulamasi/2.webp",
       "images": [
-        "assets/images/projeler/cephe-uygulamasi/1.jpg",
-        "assets/images/projeler/cephe-uygulamasi/2.jpg"
+        "assets/images/projeler/cephe-uygulamasi/2.webp",
+        "assets/images/projeler/cephe-uygulamasi/1.webp"
       ]
     },
     {
@@ -340,10 +346,12 @@
       "location": "Çankaya / Ankara",
       "year": "2021",
       "summary": "3D fotogerçekçi görselleştirmelerle modellenen mermer şömine, pirinç detaylı aydınlatma ve salon kurgusu.",
-      "coverImage": "assets/images/projeler/ankara-cankaya-salon-tasarimi.jpg",
+      "coverImage": "assets/images/projeler/ankara-cankaya/1.webp",
       "images": [
-        "assets/images/projeler/ankara-cankaya/1.jpg",
-        "assets/images/projeler/ankara-cankaya/2.jpg"
+        "assets/images/projeler/ankara-cankaya/1.webp",
+        "assets/images/projeler/ankara-cankaya/2.webp",
+        "assets/images/projeler/ankara-cankaya/3.webp",
+        "assets/images/projeler/ankara-cankaya/4.webp"
       ]
     },
     {
@@ -354,11 +362,12 @@
       "location": "Fransa",
       "year": "2021",
       "summary": "Uluslararası standartlarda neoklasik tavan alçıları, pirinç askılıklar ve özel podyum aydınlatması.",
-      "coverImage": "assets/images/projeler/fransa-salon-tasarimi.jpg",
+      "coverImage": "assets/images/projeler/fransa-salon-tasarimi/1.webp",
       "images": [
-        "assets/images/projeler/fransa-salon-tasarimi/1.jpg",
-        "assets/images/projeler/fransa-salon-tasarimi/2.jpg",
-        "assets/images/projeler/fransa-salon-tasarimi/3.jpg"
+        "assets/images/projeler/fransa-salon-tasarimi/1.webp",
+        "assets/images/projeler/fransa-salon-tasarimi/2.webp",
+        "assets/images/projeler/fransa-salon-tasarimi/3.webp",
+        "assets/images/projeler/fransa-salon-tasarimi/4.webp"
       ]
     }
   ],
@@ -379,16 +388,16 @@
       ],
       "style": "minimalist-modern",
       "summary": "Konfor, fonksiyonellik ve çağdaş estetiğin harmanlandığı lüks rezidans iç mimari uygulaması.",
-      "coverImage": "assets/images/projeler/yakapark-konutlari-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/yakapark-konutlari/1.webp",
       "images": [
-        "assets/images/projeler/yakapark-konutlari/1.jpg",
-        "assets/images/projeler/yakapark-konutlari/2.jpg",
-        "assets/images/projeler/yakapark-konutlari/3.jpg",
-        "assets/images/projeler/yakapark-konutlari/4.jpg",
-        "assets/images/projeler/yakapark-konutlari/5.jpg",
-        "assets/images/projeler/yakapark-konutlari/6.jpg",
-        "assets/images/projeler/yakapark-konutlari/7.jpg",
-        "assets/images/projeler/yakapark-konutlari/8.jpg"
+        "assets/images/projeler/yakapark-konutlari/1.webp",
+        "assets/images/projeler/yakapark-konutlari/2.webp",
+        "assets/images/projeler/yakapark-konutlari/3.webp",
+        "assets/images/projeler/yakapark-konutlari/4.webp",
+        "assets/images/projeler/yakapark-konutlari/5.webp",
+        "assets/images/projeler/yakapark-konutlari/6.webp",
+        "assets/images/projeler/yakapark-konutlari/7.webp",
+        "assets/images/projeler/yakapark-konutlari/8.webp"
       ],
       "isBeforeAfter": false
     },
@@ -408,14 +417,14 @@
       ],
       "style": "minimalist-modern",
       "summary": "Geniş salon, galeri boşluğu ve özel üretim ahşap lambri detaylarıyla zenginleştirilmiş villa yaşam alanı.",
-      "coverImage": "assets/images/projeler/villa-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/villa-dekorasyonu-1/4.webp",
       "images": [
-        "assets/images/projeler/villa-dekorasyonu-1/1.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/2.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/3.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/4.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/5.jpg",
-        "assets/images/projeler/villa-dekorasyonu-1/6.jpg"
+        "assets/images/projeler/villa-dekorasyonu-1/1.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/2.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/3.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/4.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/5.webp",
+        "assets/images/projeler/villa-dekorasyonu-1/6.webp"
       ],
       "isBeforeAfter": false
     },
@@ -435,14 +444,14 @@
       ],
       "style": "minimalist-modern",
       "summary": "Açık plan mutfak, ada tezgah entegrasyonu ve doğal taş yüzeylerin hakim olduğu modern villa dönüşümü.",
-      "coverImage": "assets/images/projeler/villa-dekorasyonu-3.jpg",
+      "coverImage": "assets/images/projeler/villa-dekorasyonu-2/1.webp",
       "images": [
-        "assets/images/projeler/villa-dekorasyonu-2/1.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/2.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/3.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/4.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/5.jpg",
-        "assets/images/projeler/villa-dekorasyonu-2/6.jpg"
+        "assets/images/projeler/villa-dekorasyonu-2/1.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/2.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/3.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/4.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/5.webp",
+        "assets/images/projeler/villa-dekorasyonu-2/6.webp"
       ],
       "isBeforeAfter": false
     },
@@ -462,14 +471,14 @@
       ],
       "style": "minimalist-modern",
       "summary": "Gizli aydınlatma bantları, monolitik şömine tasarımı ve akustik ahşap kaplamalarla donatılmış elit yaşam alanı.",
-      "coverImage": "assets/images/projeler/villa-dekorasyonu-2.jpg",
+      "coverImage": "assets/images/projeler/villa-dekorasyonu-3/5.webp",
       "images": [
-        "assets/images/projeler/villa-dekorasyonu-3/1.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/2.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/3.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/4.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/5.jpg",
-        "assets/images/projeler/villa-dekorasyonu-3/6.jpg"
+        "assets/images/projeler/villa-dekorasyonu-3/5.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/2.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/3.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/4.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/6.webp",
+        "assets/images/projeler/villa-dekorasyonu-3/1.webp"
       ],
       "isBeforeAfter": false
     },
@@ -489,12 +498,12 @@
       ],
       "style": "minimalist-modern",
       "summary": "Simetrik mimari kurguyu kişiye özel zevklerle ayrıştıran çift konut iç tasarım ve anahtar teslim uygulaması.",
-      "coverImage": "assets/images/projeler/ikiz-villa-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/ikiz-villa-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/ikiz-villa-dekorasyonu/1.jpg",
-        "assets/images/projeler/ikiz-villa-dekorasyonu/2.jpg",
-        "assets/images/projeler/ikiz-villa-dekorasyonu/3.jpg",
-        "assets/images/projeler/ikiz-villa-dekorasyonu/4.jpg"
+        "assets/images/projeler/ikiz-villa-dekorasyonu/1.webp",
+        "assets/images/projeler/ikiz-villa-dekorasyonu/2.webp",
+        "assets/images/projeler/ikiz-villa-dekorasyonu/3.webp",
+        "assets/images/projeler/ikiz-villa-dekorasyonu/4.webp"
       ],
       "isBeforeAfter": false
     },
@@ -514,10 +523,10 @@
       ],
       "style": "minimalist-modern",
       "summary": "Alman Nolte Küchen mekanizmaları, mat lake kapaklar ve ergonomik depolama adasıyla donatılmış mutfak projesi.",
-      "coverImage": "assets/images/projeler/mutfak-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/mutfak-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/mutfak-dekorasyonu/1.jpg",
-        "assets/images/projeler/mutfak-dekorasyonu/2.jpg"
+        "assets/images/projeler/mutfak-dekorasyonu/1.webp",
+        "assets/images/projeler/mutfak-dekorasyonu/2.webp"
       ],
       "isBeforeAfter": false
     },
@@ -537,11 +546,11 @@
       ],
       "style": "minimalist-modern",
       "summary": "Konut satış ofisleri ve gayrimenkul projeleri için tasarlanan yüksek standartlı örnek daire projesi.",
-      "coverImage": "assets/images/projeler/numune-daire-dekorasyon.jpg",
+      "coverImage": "assets/images/projeler/numune-daire/1.webp",
       "images": [
-        "assets/images/projeler/numune-daire/1.jpg",
-        "assets/images/projeler/numune-daire/2.jpg",
-        "assets/images/projeler/numune-daire/3.jpg"
+        "assets/images/projeler/numune-daire/1.webp",
+        "assets/images/projeler/numune-daire/2.webp",
+        "assets/images/projeler/numune-daire/3.webp"
       ],
       "isBeforeAfter": false
     },
@@ -561,11 +570,11 @@
       ],
       "style": "minimalist-modern",
       "summary": "Ferah renk paleti, fonksiyonel giyinme odası ve özel banyo mobilyaları içeren mimari model daire.",
-      "coverImage": "assets/images/projeler/numune-daire-dekorasyon-3.jpg",
+      "coverImage": "assets/images/projeler/numune-daire-2/2.webp",
       "images": [
-        "assets/images/projeler/numune-daire-2/1.jpg",
-        "assets/images/projeler/numune-daire-2/2.jpg",
-        "assets/images/projeler/numune-daire-2/3.jpg"
+        "assets/images/projeler/numune-daire-2/2.webp",
+        "assets/images/projeler/numune-daire-2/3.webp",
+        "assets/images/projeler/numune-daire-2/1.webp"
       ],
       "isBeforeAfter": false
     },
@@ -585,11 +594,11 @@
       ],
       "style": "minimalist-modern",
       "summary": "Yalın çizgiler, gizli raylı kapak sistemleri ve estetik tavan aydınlatma kombinasyonu.",
-      "coverImage": "assets/images/projeler/numune-daire-dekorasyon-2.jpg",
+      "coverImage": "assets/images/projeler/numune-daire-3/1.webp",
       "images": [
-        "assets/images/projeler/numune-daire-3/1.jpg",
-        "assets/images/projeler/numune-daire-3/2.jpg",
-        "assets/images/projeler/numune-daire-3/3.jpg"
+        "assets/images/projeler/numune-daire-3/1.webp",
+        "assets/images/projeler/numune-daire-3/2.webp",
+        "assets/images/projeler/numune-daire-3/3.webp"
       ],
       "isBeforeAfter": false
     },
@@ -609,11 +618,11 @@
       ],
       "style": "minimalist-modern",
       "summary": "Modern kent yaşamına uygun akılcı mekan bölüntüleri ve sıcak malzeme seçkisi.",
-      "coverImage": "assets/images/projeler/daire-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/daire-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/daire-dekorasyonu/1.jpg",
-        "assets/images/projeler/daire-dekorasyonu/2.jpg",
-        "assets/images/projeler/daire-dekorasyonu/3.jpg"
+        "assets/images/projeler/daire-dekorasyonu/1.webp",
+        "assets/images/projeler/daire-dekorasyonu/2.webp",
+        "assets/images/projeler/daire-dekorasyonu/3.webp"
       ],
       "isBeforeAfter": false
     },
@@ -633,11 +642,11 @@
       ],
       "style": "minimalist-modern",
       "summary": "Açık ton parkeler, brüt beton dokulu duvarlar ve minimalist mobilya uyumu.",
-      "coverImage": "assets/images/projeler/daire-dekorasyonu-3.jpg",
+      "coverImage": "assets/images/projeler/daire-dekorasyonu-2/1.webp",
       "images": [
-        "assets/images/projeler/daire-dekorasyonu-2/1.jpg",
-        "assets/images/projeler/daire-dekorasyonu-2/2.jpg",
-        "assets/images/projeler/daire-dekorasyonu-2/3.jpg"
+        "assets/images/projeler/daire-dekorasyonu-2/1.webp",
+        "assets/images/projeler/daire-dekorasyonu-2/2.webp",
+        "assets/images/projeler/daire-dekorasyonu-2/3.webp"
       ],
       "isBeforeAfter": false
     },
@@ -657,10 +666,10 @@
       ],
       "style": "minimalist-modern",
       "summary": "Ferah salon, özel çalışma köşesi ve tasarım kitaplık ünitesiyle tamamlanan konut.",
-      "coverImage": "assets/images/projeler/daire-dekorasyonu-2.jpg",
+      "coverImage": "assets/images/projeler/daire-dekorasyonu-3/2.webp",
       "images": [
-        "assets/images/projeler/daire-dekorasyonu-3/1.jpg",
-        "assets/images/projeler/daire-dekorasyonu-3/2.jpg"
+        "assets/images/projeler/daire-dekorasyonu-3/2.webp",
+        "assets/images/projeler/daire-dekorasyonu-3/1.webp"
       ],
       "isBeforeAfter": false
     },
@@ -679,12 +688,12 @@
       ],
       "style": "minimalist-modern",
       "summary": "Müşteri akışını yönlendiren vitrin kurgusu, özel aydınlatma senaryoları ve prestijli teşhir üniteleri.",
-      "coverImage": "assets/images/projeler/magaza-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/magaza-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/magaza-dekorasyonu/1.jpg",
-        "assets/images/projeler/magaza-dekorasyonu/2.jpg",
-        "assets/images/projeler/magaza-dekorasyonu/3.jpg",
-        "assets/images/projeler/magaza-dekorasyonu/4.jpg"
+        "assets/images/projeler/magaza-dekorasyonu/1.webp",
+        "assets/images/projeler/magaza-dekorasyonu/2.webp",
+        "assets/images/projeler/magaza-dekorasyonu/3.webp",
+        "assets/images/projeler/magaza-dekorasyonu/4.webp"
       ],
       "isBeforeAfter": false
     },
@@ -703,17 +712,17 @@
       ],
       "style": "minimalist-modern",
       "summary": "Hijyenik yüzeyler, hızlı erişimli ilaç çekmece modülleri ve danışma bankosu entegrasyonu.",
-      "coverImage": "assets/images/projeler/eczane-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/eczane-dekorasyonu/1.webp",
       "images": [
-        "assets/images/projeler/eczane-dekorasyonu/1.jpg",
-        "assets/images/projeler/eczane-dekorasyonu/2.jpg",
-        "assets/images/projeler/eczane-dekorasyonu/3.jpg"
+        "assets/images/projeler/eczane-dekorasyonu/1.webp",
+        "assets/images/projeler/eczane-dekorasyonu/2.webp",
+        "assets/images/projeler/eczane-dekorasyonu/3.webp"
       ],
       "isBeforeAfter": false
     },
     {
       "id": "kafe-dekorasyonu",
-      "title": "Kafe & Gastronomi Konsepti (Karakalem)",
+      "title": "Kafe & Gastronomi Konsepti (Karakalem & 3D)",
       "category": "commercial",
       "categoryLabel": "Ticari & Mağaza",
       "location": "Konya",
@@ -726,12 +735,14 @@
       ],
       "style": "minimalist-modern",
       "summary": "Karakalem eskizlerden 3D modellemeye ve uygulamaya aktarılan samimi kafe ve bistro deneyimi.",
-      "coverImage": "assets/images/projeler/cafe-dekorasyonu.jpg",
+      "coverImage": "assets/images/projeler/kafe-dekorasyonu/18.webp",
       "images": [
-        "assets/images/projeler/kafe-dekorasyonu/kafe-1.jpg",
-        "assets/images/projeler/kafe-dekorasyonu/kafe-2.jpg",
-        "assets/images/projeler/kafe-dekorasyonu/kafe-3.jpg",
-        "assets/images/projeler/kafe-dekorasyonu/kafe-4.jpg"
+        "assets/images/projeler/kafe-dekorasyonu/18.webp",
+        "assets/images/projeler/kafe-dekorasyonu/22.webp",
+        "assets/images/projeler/kafe-dekorasyonu/1.webp",
+        "assets/images/projeler/kafe-dekorasyonu/2.webp",
+        "assets/images/projeler/kafe-dekorasyonu/3.webp",
+        "assets/images/projeler/kafe-dekorasyonu/4.webp"
       ],
       "isBeforeAfter": false
     },
@@ -750,12 +761,13 @@
       ],
       "style": "minimalist-modern",
       "summary": "Eski tip yazlık villanın açık plan Akdeniz stili ferah bir rezidansa tam dönüşümü.",
-      "coverImage": "assets/images/projeler/antalya-oncesi-sonrasi.jpg",
+      "coverImage": "assets/images/projeler/antalya-villa/4.webp",
       "images": [
-        "assets/images/projeler/antalya-villa/1.jpg",
-        "assets/images/projeler/antalya-villa/2.jpg",
-        "assets/images/projeler/antalya-villa/3.jpg",
-        "assets/images/projeler/antalya-villa/4.jpg"
+        "assets/images/projeler/antalya-villa/4.webp",
+        "assets/images/projeler/antalya-villa/6.webp",
+        "assets/images/projeler/antalya-villa/8.webp",
+        "assets/images/projeler/antalya-villa/2.webp",
+        "assets/images/projeler/antalya-villa/10.webp"
       ],
       "isBeforeAfter": true
     },
@@ -774,11 +786,13 @@
       ],
       "style": "minimalist-modern",
       "summary": "Bahçe ile iç mekan sınırlarını kaldıran boydan cam cephe ve peyzaj entegrasyonu.",
-      "coverImage": "assets/images/projeler/garden-villalari-oncesi-sonrasi.jpg",
+      "coverImage": "assets/images/projeler/garden-villa/2.webp",
       "images": [
-        "assets/images/projeler/garden-villa/1.jpg",
-        "assets/images/projeler/garden-villa/2.jpg",
-        "assets/images/projeler/garden-villa/3.jpg"
+        "assets/images/projeler/garden-villa/2.webp",
+        "assets/images/projeler/garden-villa/4.webp",
+        "assets/images/projeler/garden-villa/6.webp",
+        "assets/images/projeler/garden-villa/1.webp",
+        "assets/images/projeler/garden-villa/3.webp"
       ],
       "isBeforeAfter": true
     },
@@ -797,11 +811,12 @@
       ],
       "style": "minimalist-modern",
       "summary": "Akustik duvar panelleri, kademeli oturma düzeni ve görsel sunum altyapısıyla salon dönüşümü.",
-      "coverImage": "assets/images/projeler/seminer-salonu-oncesi-sonrasi.jpg",
+      "coverImage": "assets/images/projeler/seminer-salonu/2.webp",
       "images": [
-        "assets/images/projeler/seminer-salonu/1.jpg",
-        "assets/images/projeler/seminer-salonu/2.jpg",
-        "assets/images/projeler/seminer-salonu/3.jpg"
+        "assets/images/projeler/seminer-salonu/2.webp",
+        "assets/images/projeler/seminer-salonu/1.webp",
+        "assets/images/projeler/seminer-salonu/3.webp",
+        "assets/images/projeler/seminer-salonu/4.webp"
       ],
       "isBeforeAfter": true
     },
@@ -820,10 +835,10 @@
       ],
       "style": "minimalist-modern",
       "summary": "Geleneksel yapı kabuğunun kompozit, kompakt laminant ve taş kaplamalarla modernize edilmesi.",
-      "coverImage": "assets/images/projeler/cephe-uygulamasi-oncesi-sonrasi.jpg",
+      "coverImage": "assets/images/projeler/cephe-uygulamasi/2.webp",
       "images": [
-        "assets/images/projeler/cephe-uygulamasi/1.jpg",
-        "assets/images/projeler/cephe-uygulamasi/2.jpg"
+        "assets/images/projeler/cephe-uygulamasi/2.webp",
+        "assets/images/projeler/cephe-uygulamasi/1.webp"
       ],
       "isBeforeAfter": true
     },
@@ -842,10 +857,12 @@
       ],
       "style": "minimalist-modern",
       "summary": "3D fotogerçekçi görselleştirmelerle modellenen mermer şömine, pirinç detaylı aydınlatma ve salon kurgusu.",
-      "coverImage": "assets/images/projeler/ankara-cankaya-salon-tasarimi.jpg",
+      "coverImage": "assets/images/projeler/ankara-cankaya/1.webp",
       "images": [
-        "assets/images/projeler/ankara-cankaya/1.jpg",
-        "assets/images/projeler/ankara-cankaya/2.jpg"
+        "assets/images/projeler/ankara-cankaya/1.webp",
+        "assets/images/projeler/ankara-cankaya/2.webp",
+        "assets/images/projeler/ankara-cankaya/3.webp",
+        "assets/images/projeler/ankara-cankaya/4.webp"
       ],
       "isBeforeAfter": false
     },
@@ -864,11 +881,12 @@
       ],
       "style": "minimalist-modern",
       "summary": "Uluslararası standartlarda neoklasik tavan alçıları, pirinç askılıklar ve özel podyum aydınlatması.",
-      "coverImage": "assets/images/projeler/fransa-salon-tasarimi.jpg",
+      "coverImage": "assets/images/projeler/fransa-salon-tasarimi/1.webp",
       "images": [
-        "assets/images/projeler/fransa-salon-tasarimi/1.jpg",
-        "assets/images/projeler/fransa-salon-tasarimi/2.jpg",
-        "assets/images/projeler/fransa-salon-tasarimi/3.jpg"
+        "assets/images/projeler/fransa-salon-tasarimi/1.webp",
+        "assets/images/projeler/fransa-salon-tasarimi/2.webp",
+        "assets/images/projeler/fransa-salon-tasarimi/3.webp",
+        "assets/images/projeler/fransa-salon-tasarimi/4.webp"
       ],
       "isBeforeAfter": false
     }
@@ -880,7 +898,7 @@
       "origin": "Almanya",
       "tagline": "Alman Mutfak Mühendisliği & Kusursuz Detaylar",
       "description": "Nolte Küchen, Almanya'nın en prestijli mutfak üreticisi olarak sessiz çekmece mekanizmaları, parmak izi bırakmayan mat lake yüzeyler ve özel depolama çözümleri sunar.",
-      "image": "assets/images/urunler/nolte-windsor.jpg",
+      "image": "assets/images/urunler/nolte-windsor.webp",
       "subcategories": [
         {
           "name": "Klasik Çerçeveli Kapaklar",
@@ -916,7 +934,7 @@
       "origin": "Almanya",
       "tagline": "Gardırop, Giyinme Odası ve Yatak Odası Sistemleri",
       "description": "Alman modüler gardırop mühendisliği. Akıllı iç aydınlatmalar, yavaşlatıcılı sürgü kapaklar ve kişiselleştirilebilir lüks giyinme odaları.",
-      "image": "assets/images/urunler/mobel-horizont.jpg",
+      "image": "assets/images/urunler/nolte-mobel.webp",
       "subcategories": [
         {
           "name": "Premium Dolap Serileri",
@@ -934,7 +952,7 @@
       "origin": "Almanya",
       "tagline": "Genç, Dinamik ve Yenilikçi Yaşam Alanları",
       "description": "Şehir hayatının hızına uyum sağlayan, dayanıklı ve şık yüzey alternatifleriyle modern mutfak tasarımları.",
-      "image": "assets/images/urunler/trend-atlanta.jpg",
+      "image": "assets/images/urunler/trend-atlanta.webp",
       "subcategories": [
         {
           "name": "Tasarım Modelleri",
@@ -959,7 +977,7 @@
       "origin": "İtalya & Almanya Tasarım",
       "tagline": "İkonik Yemek Odası, Sandalye ve Sehpa Seçkisi",
       "description": "Ödüllü tasarımcıların elinden çıkan deri ve nubuk sandalyeler, açılabilir mekanizmalı seramik tablalı masalar ve heykelsi sehpalar.",
-      "image": "assets/images/urunler/sandalye-apelle.jpg",
+      "image": "assets/images/urunler/masa-sandalye.webp",
       "subcategories": [
         {
           "name": "Masa Koleksiyonu",
