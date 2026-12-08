@@ -116,7 +116,14 @@ test('All site pages expose secure /yonetim/ Admin Panel entry links and Admin h
   for (const page of pages) {
     const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
     assert.ok(html.includes('href="/yonetim/"'), `Missing /yonetim/ link on ${page}`);
+    assert.ok(html.includes('<script type="importmap">'), `Missing importmap cache-buster on ${page}`);
+    assert.ok(html.includes('/src/doryaData.js?v='), `Importmap must version doryaData.js on ${page}`);
   }
+
+  const headers = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
+  assert.ok(headers.includes('Cache-Control: no-cache, must-revalidate'), 'Root _headers must enforce immediate revalidation');
+  assert.ok(!headers.includes('/*.html'), 'Cloudflare _headers must not contain invalid middle-splat /*.html');
+  assert.ok(!headers.includes('/assets/*.js'), 'Cloudflare _headers must not contain invalid middle-splat /assets/*.js');
 
   const adminHtml = fs.readFileSync(path.join(ROOT, 'yonetim/index.html'), 'utf8');
   assert.ok(adminHtml.includes('id="loginForm"'), 'Admin login gate must be present');

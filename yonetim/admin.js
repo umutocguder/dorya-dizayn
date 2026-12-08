@@ -54,8 +54,13 @@ function showToast(msg, isError = false) {
 }
 
 async function api(url, opts = {}) {
-  const res = await fetch(url, {
+  const method = String(opts.method || 'GET').toUpperCase();
+  const requestUrl = method === 'GET'
+    ? `${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}`
+    : url;
+  const res = await fetch(requestUrl, {
     credentials: 'same-origin',
+    cache: 'no-store',
     ...opts
   });
   const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));

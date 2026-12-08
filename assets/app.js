@@ -122,6 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   hydrateSiteCms(ctx);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) hydrateSiteCms(ctx);
+  });
 });
 
 async function hydrateSiteCms(ctx) {
@@ -160,7 +163,9 @@ async function hydrateSiteCms(ctx) {
 
 function initThemeSupport() {
   const THEME_KEY = 'dorya_theme_mode';
-  const LOGO_KEY = 'dorya_logo_variant';
+  try {
+    window.localStorage.removeItem('dorya_logo_variant');
+  } catch (_) {}
   const root = document.documentElement;
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 

@@ -172,7 +172,13 @@ export function applyBrandTheme(theme = {}) {
   if (theme.phone) STUDIO_METRICS.studioPhone = String(theme.phone);
   if (mobile) STUDIO_METRICS.studioMobile = String(mobile);
   if (theme.email) STUDIO_METRICS.studioEmail = String(theme.email);
-  if (theme.address) STUDIO_METRICS.studioAddress = String(theme.address);
+  if (theme.address) {
+    STUDIO_METRICS.studioAddress = String(theme.address);
+    const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(String(theme.address))}`;
+    document.querySelectorAll('.js-address-link').forEach(link => {
+      link.setAttribute('href', mapsUrl);
+    });
+  }
 
   const heroImgEl = document.getElementById('heroShowcaseImage') || document.querySelector('.hero-image-frame img');
   const safeHeroImg = sanitizePublicUrl(theme.heroImage);
@@ -193,6 +199,12 @@ export function applyBrandTheme(theme = {}) {
     document.querySelectorAll('.js-phone-text').forEach(el => {
       el.textContent = cleanPhoneText;
     });
+    const phoneDigits = cleanPhoneText.replace(/\D/g, '');
+    if (phoneDigits) {
+      document.querySelectorAll('.js-phone-link').forEach(link => {
+        link.setAttribute('href', `tel:${phoneDigits}`);
+      });
+    }
   }
 
   if (theme.email) {
@@ -307,7 +319,7 @@ export function mergeCmsCollections(staticCollections = [], cmsCollections = [])
 export async function fetchSiteConfig() {
   if (typeof fetch !== 'function') return null;
   try {
-    const res = await fetch('/api/site-config', { cache: 'no-store' });
+    const res = await fetch(`/api/site-config?_=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) return null;
     const data = await res.json();
     return data && data.ok ? data : null;

@@ -1,5 +1,31 @@
 # Dorya Dizayn Worklog & AI Context Handoff
 
+### [2026-12-09 02:50] İletişim ve Adres Alanlarının Tıklanabilir Bağlantılara Dönüştürülmesi
+- **Görev ve Amaç**:
+  - Kullanıcının "iletişim ve adres tıklanabilir değil bunları ve buna benzerleri tıklanabilir yap" talebi doğrultusunda site genelindeki tüm sabit adres, telefon, e-posta ve WhatsApp bilgilerinin doğrudan etkileşimli bağlantılara (`tel:`, `mailto:`, Google Haritalar ve `wa.me`) dönüştürülmesi.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Ana Sayfa (`index.html`)**:
+     - Footer iletişim sütunundaki adres Google Haritalar'a, telefon numarası `tel:03323200007` bağlantısına dönüştürüldü; tıklanabilir `mailto:info@doryamimarlik.com.tr` ve WhatsApp bağlantıları eklendi.
+     - Mobil çekmece (drawer) alt adres metni, Hero coğrafi koordinat etiketi (`heroGeoTag`), Hero yüzer showroom kartı (`hero-floating-card`) ve Hakkımızda rozeti (`about-badge`) tıklanabilir Google Haritalar bağlantısı yapıldı.
+  2. **İletişim, Hakkımızda ve KVKK Sayfaları (`iletisim/index.html`, `hakkimizda/index.html`, `legal/kvkk.html`)**:
+     - İletişim sayfasındaki showroom adres metninin kendisi de doğrudan Google Haritalar bağlantısına çevrildi.
+     - Hakkımızda sayfasındaki showroom rozeti tıklanabilir yapıldı.
+     - KVKK Aydınlatma Metni içindeki `info@doryamimarlik.com.tr` adresi `mailto:` bağlantısına dönüştürüldü.
+  3. **CMS Dinamik Bağlantı Senkronizasyonu (`src/siteCms.js`) & Stil (`assets/style.css`)**:
+     - Yönetim panelinden adres veya telefon güncellendiğinde `.js-address-link` (`Google Maps`) ve `.js-phone-link` (`tel:`) hedeflerinin de otomatik güncellenmesi sağlandı.
+     - Tüm yeni bağlantılar için stüdyo temasına uygun zarif hover geçişleri eklendi.
+  4. **Otomatik Doğrulama (`tests/contactLinks.test.js`)**:
+     - İletişim ve adres bağlantılarının varlığını doğrulayan birim testleri eklendi; 68/68 test (%100) başarıyla geçti.
+- **Etkilenen Dosyalar**:
+  - [index.html](file:///Users/umut/mycodespaces/dorya-dizayn/index.html)
+  - [iletisim/index.html](file:///Users/umut/mycodespaces/dorya-dizayn/iletisim/index.html)
+  - [hakkimizda/index.html](file:///Users/umut/mycodespaces/dorya-dizayn/hakkimizda/index.html)
+  - [legal/kvkk.html](file:///Users/umut/mycodespaces/dorya-dizayn/legal/kvkk.html)
+  - [src/siteCms.js](file:///Users/umut/mycodespaces/dorya-dizayn/src/siteCms.js)
+  - [assets/style.css](file:///Users/umut/mycodespaces/dorya-dizayn/assets/style.css)
+  - [tests/contactLinks.test.js](file:///Users/umut/mycodespaces/dorya-dizayn/tests/contactLinks.test.js)
+  - [WORKLOG.md](file:///Users/umut/mycodespaces/dorya-dizayn/WORKLOG.md)
+
 ### [2026-11-02 09:48] Mimarlık Ofisi İçin Modern & Anıtsal Logo Kimliği Tasarımı ve Kural 13 Tam Senkronizasyonu
 - **Görev ve Amaç**:
   - Kullanıcının talebiyle ("güzel bir logo çıkartsana modern olsun. mimarlık ofisi bu") eski kalabalık ve küçük metin içeren logonun yerine, dünya standartlarında lüks mimarlık ofisleri estetiğinde (Mies van der Rohe / Studio KO / Minotti ilhamlı) modern, anıtsal ve zamansız bir marka amblemi tasarlandı.
