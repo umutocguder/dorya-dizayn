@@ -548,7 +548,7 @@ function initMediaTabs() {
   if (pressGrid) {
     pressGrid.innerHTML = PRESS_FEATURES.map(item => `
       <div class="media-card" data-img="${resolveAssetUrl(item.image)}" data-title="${item.title}" data-desc="${item.source}">
-        <div class="media-thumb">
+        <div class="media-thumb media-thumb--press">
           <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
         </div>
         <div class="media-caption">
@@ -566,7 +566,7 @@ function initMediaTabs() {
     const descAttr = isEn ? 'Dorya Authorized Dealership & Registry Document' : 'Dorya Dizayn Yetkili Tescil Belgesi';
     certsGrid.innerHTML = CERTIFICATES.map(item => `
       <div class="media-card" data-img="${resolveAssetUrl(item.image)}" data-title="${item.title}" data-desc="${descAttr}">
-        <div class="media-thumb">
+        <div class="media-thumb media-thumb--cert">
           <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
         </div>
         <div class="media-caption">
@@ -620,7 +620,7 @@ function initReferences() {
     const imgIndex = (idx % 31) + 1;
     return `
       <div class="ref-card" title="${firm}">
-        <img src="/assets/images/referanslar/${imgIndex}.jpg" alt="${firm}" loading="lazy" onerror="this.style.display='none'">
+        <img src="/assets/images/referanslar/${imgIndex}.webp" alt="${firm}" loading="lazy" onerror="this.style.display='none'">
         <span>${firm}</span>
       </div>
     `;

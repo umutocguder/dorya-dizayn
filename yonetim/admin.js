@@ -132,24 +132,56 @@ function openMediaPicker(onSelectUrl) {
   });
 }
 
-/* ==================== WEBP RESIZER ==================== */
-async function convertFileToWebP(file, maxSide = 1920, quality = 0.86) {
+/* ==================== WEBP RESIZER (HD STANDARD FORMATS) ==================== */
+const MEDIA_FORMAT_PRESETS = {
+  '16x10': { width: 1600, height: 1000, thumbWidth: 640, thumbHeight: 400 },
+  '3x2': { width: 1440, height: 960, thumbWidth: 600, thumbHeight: 400 },
+  '3x4': { width: 900, height: 1200, thumbWidth: 450, thumbHeight: 600 },
+  '1x1': { width: 800, height: 800, thumbWidth: 400, thumbHeight: 400 },
+  free: { maxSide: 1920, thumbMaxSide: 640 }
+};
+
+async function convertFileToWebP(file, options = {}) {
+  const { targetWidth = 0, targetHeight = 0, maxSide = 1920, quality = 0.88 } = options;
   return new Promise((resolve, reject) => {
     const img = new Image();
     const objectUrl = URL.createObjectURL(file);
     img.onload = () => {
       URL.revokeObjectURL(objectUrl);
-      let { width, height } = img;
-      if (width > maxSide || height > maxSide) {
+      const srcW = img.naturalWidth || img.width;
+      const srcH = img.naturalHeight || img.height;
+      let width = srcW;
+      let height = srcH;
+      let sx = 0;
+      let sy = 0;
+      let sWidth = srcW;
+      let sHeight = srcH;
+
+      if (targetWidth > 0 && targetHeight > 0) {
+        width = targetWidth;
+        height = targetHeight;
+        const targetRatio = targetWidth / targetHeight;
+        const srcRatio = srcW / srcH;
+        if (srcRatio > targetRatio) {
+          sWidth = Math.max(1, Math.round(srcH * targetRatio));
+          sx = Math.max(0, Math.round((srcW - sWidth) / 2));
+        } else {
+          sHeight = Math.max(1, Math.round(srcW / targetRatio));
+          sy = Math.max(0, Math.round((srcH - sHeight) / 2));
+        }
+      } else if (width > maxSide || height > maxSide) {
         const scale = Math.min(maxSide / width, maxSide / height);
         width = Math.max(1, Math.round(width * scale));
         height = Math.max(1, Math.round(height * scale));
       }
+
       const canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, width, height);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, width, height);
       canvas.toBlob(blob => {
         if (!blob) return reject(new Error('WebP conversion failed'));
         resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.webp'), { type: 'image/webp' }));
@@ -1245,13 +1277,25 @@ async function init() {
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
     const folder = document.getElementById('mediaFolderSelect').value;
+    const formatKey = document.getElementById('mediaFormatSelect')?.value || '16x10';
+    const preset = MEDIA_FORMAT_PRESETS[formatKey] || MEDIA_FORMAT_PRESETS['16x10'];
 
     for (const file of files) {
       try {
-        showToast(`${file.name} optimize ediliyor...`);
+        showToast(`${file.name} HD WebP formatına dönüştürülüyor...`);
         const [webpMain, webpThumb] = await Promise.all([
-          convertFileToWebP(file, 1920, 0.86),
-          convertFileToWebP(file, 540, 0.8)
+          convertFileToWebP(file, {
+            targetWidth: preset.width || 0,
+            targetHeight: preset.height || 0,
+            maxSide: preset.maxSide || 1920,
+            quality: 0.88
+          }),
+          convertFileToWebP(file, {
+            targetWidth: preset.thumbWidth || 0,
+            targetHeight: preset.thumbHeight || 0,
+            maxSide: preset.thumbMaxSide || 640,
+            quality: 0.82
+          })
         ]);
         const form = new FormData();
         form.append('folder', folder);
@@ -1262,7 +1306,7 @@ async function init() {
         if (!res.ok) {
           showToast(res.error || `${file.name} yüklenemedi`, true);
         } else {
-          showToast(`${file.name} WebP olarak R2'ye yüklendi`);
+          showToast(`${file.name} HD WebP olarak R2'ye yüklendi`);
         }
       } catch (err) {
         showToast(err.message || 'Yükleme hatası', true);
