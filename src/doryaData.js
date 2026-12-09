@@ -11,7 +11,7 @@ export const STUDIO_PROFILE = {
   officialTitle: "DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ.",
   founder: "Mimar Aysun Özçelik",
   founderTitle: "Kurucu & Baş Mimar",
-  experienceYears: 16,
+  experienceYears: 25,
   city: "Konya",
   district: "Meram",
   address: "Şeyh Sadrettin Mah. Ferit Paşa Cad. 42040 Meram / KONYA",
@@ -26,10 +26,10 @@ export const STUDIO_PROFILE = {
 };
 
 export const STUDIO_METRICS = [
-  { value: "16+", label: "Yıllık Tecrübe", note: "Eurodecor'dan Nolte'ye uzanan köklü birikim" },
+  { value: "25+", label: "Yıllık Tecrübe", note: "Konya ve Türkiye genelinde çeyrek asırlık mimari birikim" },
   { value: "21+", label: "İkonik Proje", note: "Villa, rezidans, ticari ve konsept yapılar" },
   { value: "28+", label: "Kurumsal Referans", note: "Konya'nın lider inşaat ve gayrimenkul markaları" },
-  { value: "%100", label: "Alman Standartları", note: "Nolte Küchen & Möbel mühendislik güvencesi" }
+  { value: "%100", label: "Özel Üretim", note: "Anahtar teslim şantiye ve atölye işçiliği" }
 ];
 
 export const PROJECT_CATEGORIES = [

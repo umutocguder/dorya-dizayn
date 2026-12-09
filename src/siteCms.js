@@ -215,16 +215,19 @@ export function applyBrandTheme(theme = {}) {
   }
 
   if (theme.statExp) {
-    const el = document.querySelector('[data-stat="exp"]');
-    if (el) el.textContent = String(theme.statExp);
+    document.querySelectorAll('[data-stat="exp"]').forEach(el => {
+      el.textContent = String(theme.statExp);
+    });
   }
   if (theme.statProjects) {
-    const el = document.querySelector('[data-stat="projects"]');
-    if (el) el.textContent = String(theme.statProjects);
+    document.querySelectorAll('[data-stat="projects"]').forEach(el => {
+      el.textContent = String(theme.statProjects);
+    });
   }
   if (theme.statRefs) {
-    const el = document.querySelector('[data-stat="refs"]');
-    if (el) el.textContent = String(theme.statRefs);
+    document.querySelectorAll('[data-stat="refs"]').forEach(el => {
+      el.textContent = String(theme.statRefs);
+    });
   }
 }
 
@@ -314,6 +317,26 @@ export function mergeCmsCollections(staticCollections = [], cmsCollections = [])
   const merged = Array.from(map.values()).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
   staticCollections.splice(0, staticCollections.length, ...merged);
   return staticCollections;
+}
+
+export function mergeCmsReferences(staticRefs = [], cmsRefs = []) {
+  const source = Array.isArray(cmsRefs) && cmsRefs.length > 0 ? cmsRefs : staticRefs;
+  return source
+    .map((item, idx) => {
+      if (typeof item === 'string') {
+        const imgIndex = (idx % 31) + 1;
+        return { name: item, image: `/assets/images/referanslar/${imgIndex}.webp` };
+      }
+      if (item && typeof item === 'object' && item.name) {
+        const imgIndex = (idx % 31) + 1;
+        return {
+          name: String(item.name),
+          image: sanitizePublicUrl(item.image) || `/assets/images/referanslar/${imgIndex}.webp`
+        };
+      }
+      return null;
+    })
+    .filter(Boolean);
 }
 
 export async function fetchSiteConfig() {

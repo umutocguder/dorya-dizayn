@@ -4,7 +4,7 @@
  * Licensed under 11Hopem Proprietary License.
  */
 
-import { PROJECTS, PRODUCT_COLLECTIONS, STUDIO_PROFILE } from '/src/doryaData.js';
+import { PROJECTS, PRODUCT_COLLECTIONS, STUDIO_PROFILE, REFERENCES } from '/src/doryaData.js';
 import { FURNITURE_CATALOG } from '/src/roomPlannerEngine.js';
 import { TRANSLATIONS } from '/src/i18n.js';
 import {
@@ -20,7 +20,8 @@ const state = {
   siteConfig: {
     layout: { sections: [], customSections: [] },
     texts: {},
-    brandTheme: {}
+    brandTheme: {},
+    references: []
   },
   dbProjects: [],
   dbCollections: [],
@@ -268,7 +269,8 @@ async function loadAllData() {
     state.siteConfig = {
       layout: cfgRes.layout || { sections: [], customSections: [] },
       texts: cfgRes.texts || {},
-      brandTheme: cfgRes.brandTheme || {}
+      brandTheme: cfgRes.brandTheme || {},
+      references: Array.isArray(cfgRes.references) ? cfgRes.references : []
     };
   }
   if (projRes.ok) state.dbProjects = projRes.projects || [];
@@ -288,6 +290,7 @@ function renderAll() {
   renderStudioItems();
   renderLayoutList();
   renderThemeForm();
+  renderReferencesAdmin();
   renderTextGroups();
   renderMediaGrid();
   renderSecurityStatus();
@@ -1027,7 +1030,8 @@ function renderThemeForm() {
     <div class="field"><label>WhatsApp Hattı</label><input type="text" id="btWhatsapp" value="${esc(th.whatsappPhone || STUDIO_PROFILE.whatsapp || '')}"></div>
     <div class="field"><label>Sabit Telefon</label><input type="text" id="btPhone" value="${esc(th.phone || STUDIO_PROFILE.phone || '')}"></div>
     <div class="field"><label>E-Posta</label><input type="text" id="btEmail" value="${esc(th.email || STUDIO_PROFILE.email || '')}"></div>
-    <div class="field"><label>Yıllık Deneyim Sayaç</label><input type="text" id="btStatExp" value="${esc(th.statExp || '16+')}"></div>
+    <div class="field"><label>Showroom Adresi</label><input type="text" id="btAddress" value="${esc(th.address || STUDIO_PROFILE.address || '')}"></div>
+    <div class="field"><label>Yıllık Deneyim Sayaç</label><input type="text" id="btStatExp" value="${esc(th.statExp || '25+')}"></div>
     <div class="field"><label>İmzalı Proje Sayaç</label><input type="text" id="btStatProj" value="${esc(th.statProjects || '21+')}"></div>
     <div class="field"><label>Kurumsal Referans Sayaç</label><input type="text" id="btStatRefs" value="${esc(th.statRefs || '28+')}"></div>
   `;
@@ -1037,6 +1041,63 @@ function renderThemeForm() {
   });
   container.querySelector('#btPickAbout').addEventListener('click', () => {
     openMediaPicker(url => { container.querySelector('#btAboutImg').value = url; });
+  });
+}
+
+function getWorkingReferences() {
+  if (Array.isArray(state.siteConfig.references) && state.siteConfig.references.length > 0) {
+    return state.siteConfig.references.map(r => ({ ...r }));
+  }
+  return REFERENCES.map((name, idx) => ({
+    name,
+    image: `/assets/images/referanslar/${(idx % 31) + 1}.webp`
+  }));
+}
+
+function renderReferencesAdmin() {
+  const list = document.getElementById('referencesAdminList');
+  if (!list) return;
+  const items = getWorkingReferences();
+  state.siteConfig.references = items;
+
+  list.innerHTML = items.map((ref, idx) => `
+    <div class="layout-row js-ref-row" data-ref-idx="${idx}" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:8px 10px;">
+      <input type="text" class="js-ref-name" value="${esc(ref.name)}" placeholder="Firma Adı">
+      <div style="display:flex;gap:6px;">
+        <input type="text" class="js-ref-img" value="${esc(ref.image || '')}" placeholder="/assets/images/referanslar/1.webp">
+        <button type="button" class="btn btn-outline btn-sm js-ref-pick">Seç</button>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <button type="button" class="btn btn-outline btn-sm js-ref-up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+        <button type="button" class="btn btn-danger btn-sm js-ref-del">×</button>
+      </div>
+    </div>
+  `).join('');
+
+  list.querySelectorAll('.js-ref-row').forEach(row => {
+    const idx = Number(row.dataset.refIdx);
+    row.querySelector('.js-ref-name').addEventListener('input', (e) => {
+      state.siteConfig.references[idx].name = e.target.value;
+    });
+    row.querySelector('.js-ref-img').addEventListener('input', (e) => {
+      state.siteConfig.references[idx].image = e.target.value;
+    });
+    row.querySelector('.js-ref-pick').addEventListener('click', () => {
+      openMediaPicker(url => {
+        state.siteConfig.references[idx].image = url;
+        row.querySelector('.js-ref-img').value = url;
+      });
+    });
+    row.querySelector('.js-ref-up').addEventListener('click', () => {
+      if (idx <= 0) return;
+      const arr = state.siteConfig.references;
+      [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+      renderReferencesAdmin();
+    });
+    row.querySelector('.js-ref-del').addEventListener('click', () => {
+      state.siteConfig.references.splice(idx, 1);
+      renderReferencesAdmin();
+    });
   });
 }
 
@@ -1222,6 +1283,7 @@ async function init() {
       whatsappPhone: document.getElementById('btWhatsapp').value.trim(),
       phone: document.getElementById('btPhone').value.trim(),
       email: document.getElementById('btEmail').value.trim(),
+      address: document.getElementById('btAddress').value.trim(),
       statExp: document.getElementById('btStatExp').value.trim(),
       statProjects: document.getElementById('btStatProj').value.trim(),
       statRefs: document.getElementById('btStatRefs').value.trim()
@@ -1244,6 +1306,38 @@ async function init() {
       body: JSON.stringify({ action: 'reset_theme' })
     });
     showToast('Tema sıfırlandı');
+    loadAllData();
+  });
+
+  document.getElementById('addRefBtn')?.addEventListener('click', () => {
+    const arr = getWorkingReferences();
+    arr.unshift({ name: 'Yeni Kurumsal İş Ortağı', image: '/assets/images/referanslar/1.webp' });
+    state.siteConfig.references = arr;
+    renderReferencesAdmin();
+  });
+
+  document.getElementById('saveRefsBtn')?.addEventListener('click', async () => {
+    const cleaned = getWorkingReferences()
+      .map(r => ({ name: String(r.name || '').trim(), image: String(r.image || '').trim() }))
+      .filter(r => r.name);
+    const res = await api('/api/admin/site-config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ references: cleaned })
+    });
+    if (!res.ok) return showToast(res.error || 'Referanslar kaydedilemedi', true);
+    showToast('Kurumsal referanslar güncellendi');
+    loadAllData();
+  });
+
+  document.getElementById('resetRefsBtn')?.addEventListener('click', async () => {
+    if (!confirm('Kurumsal referans listesi varsayılana sıfırlansın mı?')) return;
+    await api('/api/admin/site-config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'reset_references' })
+    });
+    showToast('Referanslar sıfırlandı');
     loadAllData();
   });
 

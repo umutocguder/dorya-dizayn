@@ -1341,7 +1341,7 @@ button, input, select, textarea {
 }
 
 .ref-card {
-  background: var(--bg-surface);
+  background: var(--bg-card);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-xs);
   padding: 18px 12px;
@@ -1352,6 +1352,21 @@ button, input, select, textarea {
   text-align: center;
   height: 120px;
   transition: all 0.3s var(--ease-cinematic);
+}
+
+.ref-card:hover {
+  border-color: var(--gold-primary);
+  transform: translateY(-3px);
+}
+
+.hero-stat-link {
+  text-decoration: none;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.hero-stat-link:hover {
+  transform: translateY(-2px);
 }
 
 .ref-card:hover {
