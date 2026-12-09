@@ -24,12 +24,14 @@ import {
   sanitizeCustomSection,
   normalizeTextOverrides,
   normalizeBrandTheme,
+  normalizeReferences,
   buildPublicCmsPayload
 } from '../functions/_lib/doryaCmsUtils.js';
 
 import {
   mergeCatalogItems,
   mergeCmsProjects,
+  mergeCmsReferences,
   sanitizePublicUrl
 } from '../src/siteCms.js';
 
@@ -150,4 +152,15 @@ test('Client SiteCMS helpers: sanitizePublicUrl & catalog/project merging', () =
   mergeCmsProjects(projects, [{ id: 'p1', isDeleted: true }]);
   assert.equal(projects.length, 1);
   assert.equal(projects[0].id, 'p2');
+
+  const refs = normalizeReferences([
+    { name: 'Tepekent Mimarlık', image: '/assets/images/referanslar/1.webp' },
+    { name: 'Bad Ref', image: 'javascript:alert(1)' }
+  ]);
+  assert.equal(refs.length, 2);
+  assert.equal(refs[1].image, '');
+
+  const mergedRefs = mergeCmsReferences(['Fallback Co'], refs);
+  assert.equal(mergedRefs[0].name, 'Tepekent Mimarlık');
+  assert.equal(mergedRefs[1].image, '/assets/images/referanslar/2.webp');
 });

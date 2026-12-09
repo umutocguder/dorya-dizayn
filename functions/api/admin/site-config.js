@@ -10,6 +10,7 @@ import {
   ensureDoryaCmsSchema,
   normalizeBrandTheme,
   normalizeLayoutConfig,
+  normalizeReferences,
   normalizeTextOverrides
 } from '../../_lib/doryaCmsUtils.js';
 
@@ -46,6 +47,8 @@ export async function onRequestPost(context) {
     await env.DB.prepare('DELETE FROM site_settings WHERE key = ?').bind('texts').run();
   } else if (body?.action === 'reset_theme') {
     await env.DB.prepare('DELETE FROM site_settings WHERE key = ?').bind('brand_theme').run();
+  } else if (body?.action === 'reset_references') {
+    await env.DB.prepare('DELETE FROM site_settings WHERE key = ?').bind('references').run();
   } else {
     const upsertSetting = async (key, value) => {
       await env.DB.prepare(`
@@ -68,6 +71,10 @@ export async function onRequestPost(context) {
     if (body?.brandTheme && typeof body.brandTheme === 'object') {
       const cleanTheme = normalizeBrandTheme(body.brandTheme);
       await upsertSetting('brand_theme', cleanTheme);
+    }
+    if (Array.isArray(body?.references)) {
+      const cleanRefs = normalizeReferences(body.references);
+      await upsertSetting('references', cleanRefs);
     }
   }
 

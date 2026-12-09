@@ -8,15 +8,11 @@ import { slugify } from './doryaAdminUtils.js';
 
 export const DEFAULT_SECTIONS = [
   { id: 'hero', label: 'Hero & Vitrin Girişi', visible: true },
-  { id: 'hakkimizda', label: 'Hakkımızda & Dorya Standartları', visible: true },
-  { id: 'tasarim-studyosu', label: '3D Oda & Mutfak Tasarım Stüdyosu', visible: true },
-  { id: 'projeler', label: 'İmzalı Tasarım Projeleri', visible: true },
-  { id: 'oncesi-sonrasi', label: 'Öncesi & Sonrası Karşılaştırması', visible: true },
-  { id: 'koleksiyonlar', label: 'Nolte Mutfak & Yaşam Koleksiyonları', visible: true },
-  { id: 'basin-sertifika', label: 'Basında Biz & Sertifikalar', visible: true },
-  { id: 'referanslar', label: 'Kurumsal Referanslar', visible: true },
-  { id: 'kesif-sihirbazi', label: 'Tasarım Keşif Sihirbazı', visible: true },
-  { id: 'iletisim', label: 'Showroom & İletişim', visible: true }
+  { id: 'referanslar', label: 'Kurumsal Referanslar Vitrini', visible: true },
+  { id: 'tasarim-studyosu-ozet', label: '3D Ev & Mekan Tasarım Stüdyosu', visible: true },
+  { id: 'projeler', label: 'Seçili Tasarım Projeleri', visible: true },
+  { id: 'hakkimizda', label: 'Kurumsal Vizyon & Hakkımızda', visible: true },
+  { id: 'iletisim', label: 'Showroom & Keşif Randevusu', visible: true }
 ];
 
 const DEFAULT_SECTION_MAP = new Map(DEFAULT_SECTIONS.map((s) => [s.id, s]));
@@ -339,6 +335,23 @@ export function rowToStudioItem(row) {
   };
 }
 
+export function normalizeReferences(rawRefs) {
+  if (!Array.isArray(rawRefs)) return [];
+  const out = [];
+  for (let i = 0; i < Math.min(rawRefs.length, 60); i++) {
+    const item = rawRefs[i];
+    if (typeof item === 'string') {
+      const name = item.trim().slice(0, 120);
+      if (name) out.push({ name, image: '' });
+    } else if (item && typeof item === 'object') {
+      const name = String(item.name || '').trim().slice(0, 120);
+      const image = sanitizeImagePath(item.image || '');
+      if (name) out.push({ name, image });
+    }
+  }
+  return out;
+}
+
 export function buildPublicCmsPayload({ settingRows = [], projectRows = [], collectionRows = [], studioRows = [] }) {
   const rowMap = new Map();
   for (const row of settingRows) {
@@ -356,6 +369,7 @@ export function buildPublicCmsPayload({ settingRows = [], projectRows = [], coll
     layout: normalizeLayoutConfig(rowMap.get('layout') || {}),
     texts: normalizeTextOverrides(rowMap.get('texts') || {}),
     brandTheme: normalizeBrandTheme(rowMap.get('brand_theme') || {}),
+    references: normalizeReferences(rowMap.get('references')),
     projects: projectRows.map(mapTombstone(rowToProject)),
     collections: collectionRows.map(mapTombstone(rowToCollection)),
     studioItems: studioRows.map(mapTombstone(rowToStudioItem))

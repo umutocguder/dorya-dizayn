@@ -35,7 +35,7 @@ test('Studio metrics validate professional standing and project scale', () => {
   assert.ok(STUDIO_METRICS.length >= 4);
   const years = STUDIO_METRICS.find(m => m.label.includes('Yıllık'));
   assert.ok(years);
-  assert.equal(years.value, '16+');
+  assert.equal(years.value, '25+');
 });
 
 test('Projects array contains exactly 21 real completed architectural projects', () => {

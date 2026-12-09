@@ -51,6 +51,7 @@ import {
   mergeCatalogItems,
   mergeCmsProjects,
   mergeCmsCollections,
+  mergeCmsReferences,
   submitInquiryRecord
 } from '../src/siteCms.js';
 
@@ -101,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBeforeAfterShowcase();
   const collectionsCtrl = initCollectionsSection();
   initMediaTabs();
-  initReferences();
+  const referencesCtrl = initReferences();
   initConsultationWizard();
   initContactForm();
   initPhoneHotlines();
@@ -109,7 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const ctx = {
     get studioCtrl() { return studioCtrl; },
     projectsCtrl,
-    collectionsCtrl
+    collectionsCtrl,
+    referencesCtrl
   };
 
   if (document.getElementById('tasarim-studyosu')) {
@@ -128,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 async function hydrateSiteCms(ctx) {
-  const { projectsCtrl, collectionsCtrl } = ctx;
+  const { projectsCtrl, collectionsCtrl, referencesCtrl } = ctx;
   const cfg = await fetchSiteConfig();
   if (!cfg) return;
   loadedSiteConfig = cfg;
@@ -150,6 +152,9 @@ async function hydrateSiteCms(ctx) {
   if (Array.isArray(cfg.collections) && cfg.collections.length > 0) {
     mergeCmsCollections(PRODUCT_COLLECTIONS, cfg.collections);
     collectionsCtrl?.refresh?.();
+  }
+  if (Array.isArray(cfg.references) && cfg.references.length > 0) {
+    referencesCtrl?.refresh?.(cfg.references);
   }
   if (Array.isArray(cfg.studioItems) && cfg.studioItems.length > 0) {
     mergeCatalogItems(FURNITURE_CATALOG, cfg.studioItems);
@@ -604,17 +609,23 @@ function initMediaTabs() {
 
 function initReferences() {
   const refGrid = document.getElementById('referencesGrid');
-  if (!refGrid) return;
+  if (!refGrid) return null;
 
-  refGrid.innerHTML = REFERENCES.map((firm, idx) => {
-    const imgIndex = (idx % 31) + 1;
-    return `
-      <div class="ref-card" title="${firm}">
-        <img src="/assets/images/referanslar/${imgIndex}.webp" alt="${firm}" loading="lazy" onerror="this.style.display='none'">
-        <span>${firm}</span>
+  const limit = Number(refGrid.getAttribute('data-limit')) || 0;
+
+  function render(cmsRefs = []) {
+    const items = mergeCmsReferences(REFERENCES, cmsRefs);
+    const visible = limit > 0 ? items.slice(0, limit) : items;
+    refGrid.innerHTML = visible.map((ref) => `
+      <div class="ref-card" title="${ref.name}">
+        <img src="${resolveAssetUrl(ref.image)}" alt="${ref.name}" loading="lazy" onerror="this.style.display='none'">
+        <span>${ref.name}</span>
       </div>
-    `;
-  }).join('');
+    `).join('');
+  }
+
+  render();
+  return { refresh: render };
 }
 
 function initConsultationWizard() {
