@@ -1,6 +1,6 @@
 {
   "name": "dorya-dizayn",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Dorya Dizayn - Lüks İç Mimari, Tasarım, Anahtar Teslim Konut & Mutfak Yaşam Tasarımı",
   "main": "src/portfolioData.js",
   "type": "module",
