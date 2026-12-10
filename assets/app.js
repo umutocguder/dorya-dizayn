@@ -96,8 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initLanguageSupport();
   initThemeSupport();
   initNavigation();
-  initHeroCrossfade();
-  initScrollChoreography();
 
   let studioCtrl = null;
   const projectsCtrl = initProjectsSection();
@@ -358,17 +356,19 @@ function initProjectsSection() {
       const viewText = isEn ? 'View Project' : 'Projeyi İncele';
 
       return `
-        <article class="project-card" data-id="${p.id}" data-reveal-item>
+        <article class="project-card" data-id="${p.id}">
           <div class="project-thumbnail">
-            <img src="${resolveAssetUrl(p.coverImage)}" width="1600" height="1000" alt="${p.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
+            <img src="${resolveAssetUrl(p.coverImage)}" alt="${p.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
+            <span class="project-category-pill">${catLabel}</span>
+            <span class="project-count-pill">${p.images.length || 1} ${photosText}</span>
           </div>
           <div class="project-info">
             <div class="project-meta-row">
               <span class="project-loc-tag">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                ${p.location} · ${p.year}
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                ${p.location}
               </span>
-              <span>${catLabel} · ${p.images.length || 1} ${photosText}</span>
+              <span>${p.year}</span>
             </div>
             <h3 class="project-name">${p.title}</h3>
             <p class="project-desc">${p.summary}</p>
@@ -612,37 +612,10 @@ function initReferences() {
   if (!refGrid) return null;
 
   const limit = Number(refGrid.getAttribute('data-limit')) || 0;
-  const variant = refGrid.getAttribute('data-variant') || 'grid';
-  let pulseTimer = null;
 
   function render(cmsRefs = []) {
     const items = mergeCmsReferences(REFERENCES, cmsRefs);
     const visible = limit > 0 ? items.slice(0, limit) : items;
-    if (pulseTimer) {
-      clearInterval(pulseTimer);
-      pulseTimer = null;
-    }
-
-    if (variant === 'statement') {
-      refGrid.innerHTML = visible.map((ref, idx) => {
-        const sep = idx < visible.length - 1 ? ',' : '.';
-        return `<span class="ref-token${idx === 0 ? ' is-lit' : ''}" data-ref-idx="${idx}">${ref.name}${sep}</span>`;
-      }).join(' ');
-
-      const tokens = [...refGrid.querySelectorAll('.ref-token')];
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduced && tokens.length > 1) {
-        let activeIdx = 0;
-        pulseTimer = setInterval(() => {
-          if (document.hidden) return;
-          tokens[activeIdx]?.classList.remove('is-lit');
-          activeIdx = (activeIdx + 1) % tokens.length;
-          tokens[activeIdx]?.classList.add('is-lit');
-        }, 2000);
-      }
-      return;
-    }
-
     refGrid.innerHTML = visible.map((ref) => `
       <div class="ref-card" title="${ref.name}">
         <img src="${resolveAssetUrl(ref.image)}" alt="${ref.name}" loading="lazy" onerror="this.style.display='none'">
@@ -653,72 +626,6 @@ function initReferences() {
 
   render();
   return { refresh: render };
-}
-
-function initHeroCrossfade() {
-  const stage = document.querySelector('[data-crossfade-stage]');
-  if (!stage) return;
-  const slides = [...stage.querySelectorAll('.hero-slide')];
-  if (slides.length < 2) return;
-
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) return;
-
-  let active = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    slides[active].classList.remove('is-active');
-    active = (active + 1) % slides.length;
-    slides[active].classList.add('is-active');
-  }, 5500);
-}
-
-function initScrollChoreography() {
-  const quickBar = document.getElementById('mobileQuickBar');
-  const syncQuickBar = () => {
-    if (!quickBar) return;
-    quickBar.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.55);
-  };
-  if (quickBar) {
-    window.addEventListener('scroll', syncQuickBar, { passive: true });
-    syncQuickBar();
-  }
-
-  const noPref = !window.matchMedia || window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  const groups = [...document.querySelectorAll('[data-reveal="group"]')];
-  if (!groups.length || !noPref || !('IntersectionObserver' in window)) {
-    document.querySelectorAll('[data-reveal-item]').forEach(el => el.classList.add('is-revealed'));
-    return;
-  }
-
-  document.documentElement.classList.add('motion-ready');
-
-  const revealGroup = (group) => {
-    if (group.dataset.revealed === '1') return;
-    group.dataset.revealed = '1';
-    const items = [...group.querySelectorAll('[data-reveal-item]')];
-    items.forEach((el, idx) => {
-      el.style.transitionDelay = `${Math.min(idx * 70, 350)}ms`;
-      requestAnimationFrame(() => el.classList.add('is-revealed'));
-    });
-  };
-
-  const heroGroup = document.querySelector('#hero [data-reveal="group"]');
-  document.querySelectorAll('#hero [data-reveal="group"]').forEach(g => revealGroup(g));
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        revealGroup(entry.target);
-        io.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
-  groups.forEach((group) => {
-    if (group.closest('#hero') || group === heroGroup) return;
-    io.observe(group);
-  });
 }
 
 function initConsultationWizard() {
