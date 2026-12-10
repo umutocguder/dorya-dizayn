@@ -83,7 +83,11 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="/assets/style.css?v=3.4.0">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=4.0.0">
   <meta name="google-site-verification" content="gDRdDHSSNPNIurjTAFlvg4R4-66AzqbBPH0dDWSJ5xc">
 </head>
 <body>
@@ -248,61 +252,45 @@
     </div>
   </div>
 
-  <div class="mobile-quick-bar" id="mobileQuickBar">
-    <div class="mobile-quick-actions">
-      <a href="tel:03323200007" class="quick-action-btn call js-phone-link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span data-i18n="barCall">Ara</span>
-      </a>
-      <a href="https://wa.me/905354031363" class="quick-action-btn whatsapp" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span data-i18n="barWhatsapp">WhatsApp</span>
-      </a>
-      <a href="/3d-studyo/" class="quick-action-btn cta">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12"/><path d="M9 18v-4h6v4"/></svg>
-        <span data-i18n="navStudio3d">3D Stüdyo</span>
-      </a>
-    </div>
-  </div>
-
   <main>
-    <!-- 1. HERO VİTRİN -->
-    <section class="hero-section" id="hero">
+    <!-- 1. HERO EXHIBITION -->
+    <section class="hero-section hero-exhibition" id="hero">
       <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-meta-eyebrow">
-            <span class="hero-badge" data-i18n="heroBadge">Dorya Dizayn • 25+ Yıllık Mimari Birikim</span>
-            <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="hero-geo-tag js-address-link" data-i18n="heroGeoTag">37°52'N 32°29'E • KONYA MERAM</a>
-          </div>
-          <h1 class="hero-title" data-i18n="heroTitle">Mekanlara Ruh, Yaşama <em>Sanat</em> Katıyoruz.</h1>
-          <p class="hero-description" data-i18n="heroDescription">
+        <div class="hero-content" data-reveal="group">
+          <h1 class="hero-title" data-i18n="heroTitle" data-reveal-item>Mekana Ruh, Yaşamda Sanat.</h1>
+          <p class="hero-description" data-i18n="heroDescription" data-reveal-item>
             Dorya Dizayn; 25 yılı aşkın köklü mimari birikimiyle Konya ve Türkiye genelinde lüks konut, müstakil villa ve seçkin ticari mekanlara özgün iç mimari kimlik kazandırıyor. Konsept tasarımdan anahtar teslim uygulamaya, özel üretim mobilyadan ince işçilik detaylarına kadar mekanları sanatsal bir titizlikle dönüştürüyoruz.
           </p>
 
-          <div class="hero-cta-group">
+          <div class="hero-cta-group" data-reveal-item>
             <a href="/3d-studyo/" class="btn btn-primary" data-i18n="sub3dHome">3D Evinizi Düzenleyin</a>
-            <a href="/projeler/" class="btn btn-outline" data-i18n="btnExploreProjects">Projelerimizi İnceleyin</a>
+            <a href="/projeler/" class="hero-inline-link" data-i18n="btnExploreProjects">Projelerimizi İnceleyin →</a>
           </div>
 
-          <div class="hero-stats">
+          <div class="hero-stats" data-reveal-item>
             <div class="hero-stat-item">
-              <h4 data-stat="exp">25+</h4>
+              <strong class="hero-stat-num tnum" data-stat="exp">25+</strong>
               <p data-i18n="statExpLabel">Yıllık Deneyim</p>
             </div>
             <div class="hero-stat-item">
-              <h4 data-stat="projects">21+</h4>
+              <strong class="hero-stat-num tnum" data-stat="projects">21+</strong>
               <p data-i18n="statProjLabel">İmzalı Proje</p>
             </div>
             <a href="#referanslar" class="hero-stat-item hero-stat-link">
-              <h4 data-stat="refs">28+</h4>
+              <strong class="hero-stat-num tnum" data-stat="refs">28+</strong>
               <p data-i18n="statRefLabel">Kurumsal Referans</p>
             </a>
           </div>
+          <p class="hero-location-row" data-reveal-item>
+            <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="hero-geo-tag js-address-link" data-i18n="drawerAddress">Şeyh Sadrettin Mah. Ferit Paşa Cad. Meram / KONYA</a>
+          </p>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-image-frame">
-            <img id="heroShowcaseImage" src="/assets/images/hero-showcase.webp" alt="Dorya Dizayn — Lüks İç Mimari Tasarım & Uygulama" onerror="this.src='/assets/images/hakkimizda.webp'">
+        <div class="hero-visual" data-reveal="group">
+          <div class="hero-image-frame hero-crossfade-stage" data-crossfade-stage>
+            <img id="heroShowcaseImage" class="hero-slide is-active" src="/assets/images/hero-showcase.webp" width="1600" height="1000" alt="Dorya Dizayn — Lüks İç Mimari Tasarım & Uygulama" onerror="this.src='/assets/images/hakkimizda.webp'">
+            <img class="hero-slide" src="/assets/images/projeler/yakapark-konutlari/9.webp" width="1600" height="1000" alt="Dorya Dizayn — Yakapark Lüks Rezidans İç Mekanı">
+            <img class="hero-slide" src="/assets/images/projeler/villa-dekorasyonu-2/cover.webp" width="1600" height="1000" alt="Dorya Dizayn — Özel Villa Salonu ve Doğal Taş Detayı">
           </div>
           <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="hero-floating-card js-address-link">
             <span data-i18n="heroShowroomBadge">Showroom & Stüdyo</span>
@@ -312,139 +300,124 @@
       </div>
     </section>
 
-    <!-- 2. KURUMSAL REFERANSLAR VİTRİNİ -->
-    <section class="section-block" id="referanslar" style="background: var(--bg-surface);">
-      <div class="container">
-        <div class="section-header center">
-          <span class="section-eyebrow" data-i18n="refEyebrow">İş Ortaklarımız</span>
+    <!-- 2. KURUMSAL REFERANSLAR (TYPOGRAPHIC PARTNER WALL) -->
+    <section class="section-block section-proof" id="referanslar">
+      <div class="container" data-reveal="group">
+        <div class="proof-statement-header" data-reveal-item>
           <h2 class="section-title" data-i18n="refTitle">Kurumsal Referanslarımız</h2>
-          <p class="section-subtitle" data-i18n="refSubtitle">Konya'nın lider inşaat ve gayrimenkul geliştiricileri, prestij villa ve konut projelerinin iç tasarım ve dizayn uygulamalarında Dorya Dizayn kalitesini tercih ediyor.</p>
+          <a href="/hakkimizda/#referanslar" class="inline-action-link" data-i18n="homeRefAllBtn">Tüm 30+ Kurumsal Referansı Gör →</a>
         </div>
-        <div class="references-grid" id="referencesGrid" data-limit="12"></div>
-        <div class="section-cta-center">
-          <a href="/hakkimizda/#referanslar" class="btn btn-outline" data-i18n="homeRefAllBtn">Tüm 30+ Kurumsal Referansı Gör →</a>
-        </div>
+        <p class="section-subtitle proof-subtitle" data-i18n="refSubtitle" data-reveal-item>Konya'nın lider inşaat ve gayrimenkul geliştiricileri, prestij villa ve konut projelerinin iç tasarım ve dizayn uygulamalarında Dorya Dizayn kalitesini tercih ediyor.</p>
+        <div class="references-statement" id="referencesGrid" data-limit="16" data-variant="statement" data-reveal-item></div>
       </div>
     </section>
 
-    <!-- 3. 3D EVİNİZİ DÜZENLEYİN DAVETİ -->
-    <section class="section-block" id="tasarim-studyosu-ozet">
-      <div class="container studio-spotlight-grid">
-        <div>
-          <span class="section-eyebrow" data-i18n="homeStudioEyebrow">İnteraktif 3D Ev & Mekan Deneyimi</span>
-          <h2 class="section-title" data-i18n="homeStudioTitle">3D Evinizi & Mutfağınızı Düzenleyin</h2>
-          <p class="section-subtitle" data-i18n="homeStudioDesc" style="margin-bottom: 32px;">
+    <!-- 3. 3D EVİNİZİ DÜZENLEYİN (BAND OF UNEQUAL ROOM PANELS) -->
+    <section class="section-block section-showcase" id="tasarim-studyosu-ozet">
+      <div class="container" data-reveal="group">
+        <div class="showcase-intro" data-reveal-item>
+          <h2 class="section-title" data-i18n="homeStudioTitle">3D Evinizi Düzenleyin</h2>
+          <p class="section-subtitle" data-i18n="homeStudioDesc">
             Yeni evinizi veya renovasyon alanınızı gerçek santimetre ölçüleriyle tanımlayın; özel üretim mutfak modüllerini ve Dorya tasarım mobilyalarını sahneye yerleştirip 360° gezin.
           </p>
           <a href="/3d-studyo/" class="btn btn-primary" data-i18n="homeStudioLaunchBtn">3D Tasarım Stüdyosunu Aç →</a>
         </div>
+      </div>
 
-        <div class="studio-room-tiles">
-          <a href="/3d-studyo/?room=kitchen" class="studio-room-tile">
-            <div>
-              <div class="studio-tile-top">
-                <span class="studio-tile-index">01 · MUTFAK</span>
-                <span class="studio-tile-arrow">↗</span>
-              </div>
-              <h3 data-i18n="homeStudioTile1Title">Özel Ada Mutfak</h3>
-              <p data-i18n="homeStudioTile1Sub">Ankastre, lake kapak & doğal mermer</p>
-            </div>
-          </a>
-          <a href="/3d-studyo/?room=open-plan" class="studio-room-tile">
-            <div>
-              <div class="studio-tile-top">
-                <span class="studio-tile-index">02 · AÇIK PLAN</span>
-                <span class="studio-tile-arrow">↗</span>
-              </div>
-              <h3 data-i18n="homeStudioTile2Title">Açık Plan Ev</h3>
-              <p data-i18n="homeStudioTile2Sub">Salon, yemek alanı & ada mutfak</p>
-            </div>
-          </a>
-          <a href="/3d-studyo/?room=villa-floor" class="studio-room-tile">
-            <div>
-              <div class="studio-tile-top">
-                <span class="studio-tile-index">03 · VİLLA KAT</span>
-                <span class="studio-tile-arrow">↗</span>
-              </div>
-              <h3 data-i18n="homeStudioTile3Title">Villa Tam Kat</h3>
-              <p data-i18n="homeStudioTile3Sub">Bütünlüklü konut yerleşim planı</p>
-            </div>
-          </a>
-          <a href="/3d-studyo/?room=bedroom" class="studio-room-tile">
-            <div>
-              <div class="studio-tile-top">
-                <span class="studio-tile-index">04 · GİYİNME</span>
-                <span class="studio-tile-arrow">↗</span>
-              </div>
-              <h3 data-i18n="homeStudioTile4Title">Yatak & Giyinme</h3>
-              <p data-i18n="homeStudioTile4Sub">Giyinme odası sistem & karyola</p>
-            </div>
-          </a>
-        </div>
+      <div class="studio-strip" aria-label="3D Mekan ve Oda Planlayıcı Şeridi" data-reveal="group">
+        <a href="/3d-studyo/?room=kitchen" class="studio-panel" data-reveal-item>
+          <img src="/assets/images/hero-showcase.webp" width="1600" height="1000" loading="lazy" alt="Özel Ada Mutfak 3D Planlayıcı">
+          <div class="studio-panel-caption">
+            <h3 data-i18n="homeStudioTile1Title">Özel Ada Mutfak</h3>
+            <p data-i18n="homeStudioTile1Sub">Ankastre, lake kapak & doğal mermer</p>
+          </div>
+        </a>
+        <a href="/3d-studyo/?room=open-plan" class="studio-panel" data-reveal-item>
+          <img src="/assets/images/projeler/yakapark-konutlari/9.webp" width="1600" height="1000" loading="lazy" alt="Açık Plan Ev 3D Planlayıcı">
+          <div class="studio-panel-caption">
+            <h3 data-i18n="homeStudioTile2Title">Açık Plan Ev</h3>
+            <p data-i18n="homeStudioTile2Sub">Salon, yemek alanı & ada mutfak</p>
+          </div>
+        </a>
+        <a href="/3d-studyo/?room=villa-floor" class="studio-panel" data-reveal-item>
+          <img src="/assets/images/projeler/villa-dekorasyonu-2/cover.webp" width="1600" height="1000" loading="lazy" alt="Villa Tam Kat 3D Planlayıcı">
+          <div class="studio-panel-caption">
+            <h3 data-i18n="homeStudioTile3Title">Villa Tam Kat</h3>
+            <p data-i18n="homeStudioTile3Sub">Bütünlüklü konut yerleşim planı</p>
+          </div>
+        </a>
+        <a href="/3d-studyo/?room=bedroom" class="studio-panel" data-reveal-item>
+          <img src="/assets/images/urunler/nolte-mobel.webp" width="1600" height="1000" loading="lazy" alt="Yatak Odası & Giyinme 3D Planlayıcı">
+          <div class="studio-panel-caption">
+            <h3 data-i18n="homeStudioTile4Title">Yatak & Giyinme</h3>
+            <p data-i18n="homeStudioTile4Sub">Giyinme odası sistem & karyola</p>
+          </div>
+        </a>
       </div>
     </section>
 
     <!-- 4. SEÇİLİ ESERLER (YALNIZCA 4 İMZA PROJE) -->
-    <section class="section-block" id="projeler" style="background: var(--bg-surface);">
-      <div class="container">
-        <div class="section-header center">
-          <span class="section-eyebrow" data-i18n="homeProjEyebrow">Seçili Eserler</span>
-          <h2 class="section-title" data-i18n="homeProjTitle">İmzalı Projelerden Seçkiler</h2>
+    <section class="section-block section-work" id="projeler">
+      <div class="container" data-reveal="group">
+        <div class="section-header" data-reveal-item>
+          <h2 class="section-title" data-i18n="homeProjTitle">İmzalı Projeler</h2>
           <p class="section-subtitle" data-i18n="homeProjDesc">
             Her yapı bulunduğu arsanın ışığına, müşterisinin yaşam ritmine ve zamansız malzeme dengesine göre sıfırdan tasarlanır.
           </p>
         </div>
 
-        <div class="projects-masonry" id="projectsMasonry" data-limit="4"></div>
+        <div class="projects-masonry projects-editorial" id="projectsMasonry" data-limit="4"></div>
 
-        <div class="section-cta-center">
+        <div class="section-cta-left" data-reveal-item>
           <a href="/projeler/" class="btn btn-outline" data-i18n="homeProjAllBtn">Tüm 21 Projeyi & Dönüşümleri Gör →</a>
         </div>
       </div>
     </section>
 
     <!-- 5. MİMARİ MANİFESTO & HAKKIMIZDA ÖZETİ -->
-    <section class="section-block" id="hakkimizda">
-      <div class="container">
+    <section class="section-block section-about" id="hakkimizda">
+      <div class="container" data-reveal="group">
         <div class="about-grid">
-          <div class="about-image-wrap">
-            <img id="aboutShowcaseImage" src="/assets/images/hakkimizda.webp" alt="Dorya Dizayn Meram Showroom & Stüdyo" onerror="this.src='/assets/images/projeler/villa-dekorasyonu-1/4.webp'">
-            <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="about-badge js-address-link" data-i18n="aboutBadge">Meram / Konya Showroom</a>
+          <div class="about-media-col" data-reveal-item>
+            <div class="about-image-wrap">
+              <img id="aboutShowcaseImage" src="/assets/images/hakkimizda.webp" width="1600" height="1000" loading="lazy" alt="Dorya Dizayn Meram Showroom & Stüdyo" onerror="this.src='/assets/images/projeler/villa-dekorasyonu-1/4.webp'">
+            </div>
           </div>
 
-          <div class="about-body">
-            <span class="section-eyebrow" data-i18n="aboutEyebrow">Kurumsal Kimlik & Tasarım Vizyonu</span>
-            <h2 class="section-title" data-i18n="aboutTitle">25 Yıllık Tasarım, Mimari Uygulama & Üretim Yolculuğu</h2>
+          <div class="about-body" data-reveal-item>
+            <h2 class="section-title" data-i18n="aboutTitle">25 Yıllık Tasarım Yolculuğu</h2>
             <blockquote class="about-quote" data-i18n="aboutQuote">
               "Yaşam alanlarında estetiği ön plana çıkartıp, projelerimize sanatımızı yansıtıyoruz. Altına imzamızı attığımız işler ticari boyutun yanı sıra bize yeni heyecanlar ve tecrübeler katmaktadır."
             </blockquote>
-            <p data-i18n="aboutP1">
+            <p class="about-narrative" data-i18n="aboutP1">
               25 yılı aşkın süredir Konya ve Türkiye'nin prestijli noktalarında lüks konut, müstakil villa ve seçkin ticari mekan projelerine imza atan Dorya Dizayn; kurucusu Mimar Aysun Özçelik ve deneyimli ekibiyle zamansız, özgün ve kişiye özel iç dizayn çözümleri sunmaktadır.
             </p>
-            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;">
+            <div class="about-actions">
               <a href="/hakkimizda/" class="btn btn-primary" data-i18n="homeAboutMoreBtn">Stüdyo & 28+ Kurumsal Referans →</a>
-              <a href="/koleksiyonlar/" class="btn btn-outline" data-i18n="homeCollBtn">Tüm Mutfak & Yaşam Koleksiyonları</a>
+              <a href="/koleksiyonlar/" class="inline-action-link" data-i18n="homeCollBtn">Tüm Mutfak & Yaşam Koleksiyonları →</a>
+              <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="about-badge js-address-link" data-i18n="aboutBadge">Meram / Konya Showroom</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. MİNİMAL MERAM SHOWROOM & KEŞİF DAVETİ -->
-    <section class="section-block" id="iletisim" style="background: var(--bg-surface);">
-      <div class="container">
-        <div class="concierge-banner">
-          <div style="max-width:620px;">
-            <span class="section-eyebrow" data-i18n="homeConciergeEyebrow">Meram Showroom • Mimari Randevu</span>
-            <h2 class="section-title" style="margin-bottom:12px;" data-i18n="homeConciergeTitle">Projenizi Uzman Mimari Ekibimizle Planlayın</h2>
-            <p style="color:var(--text-muted);" data-i18n="homeConciergeDesc">
-              Ölçü ve bütçe önizlemeli keşif sihirbazını kullanın veya Meram showroomumuzda malzeme örneklerini birlikte inceleyelim.
-            </p>
+    <!-- 6. MERAM SHOWROOM & KEŞİF ZİYARET KARTI -->
+    <section class="section-block section-contact-stage" id="iletisim">
+      <img class="contact-stage-backdrop" src="/assets/images/projeler/villa-dekorasyonu-1/4.webp" width="1600" height="1000" loading="lazy" alt="Dorya Dizayn Meram Villa Uygulaması">
+      <div class="contact-stage-scrim"></div>
+      <div class="container contact-stage-inner" data-reveal="group">
+        <div class="visit-card" data-reveal-item>
+          <h2 class="section-title" data-i18n="homeConciergeTitle">Meram Showroom</h2>
+          <p class="visit-card-desc" data-i18n="homeConciergeDesc">
+            Ölçü ve bütçe önizlemeli keşif sihirbazını kullanın veya Meram showroomumuzda malzeme örneklerini birlikte inceleyelim.
+          </p>
+          <div class="visit-details">
+            <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="js-address-link visit-link" data-i18n="drawerAddress">Şeyh Sadrettin Mah. Ferit Paşa Cad. Meram / KONYA</a>
+            <p class="visit-hours tnum" data-i18n="homeConciergeHours">Pazartesi – Cumartesi · 09:00 – 19:00</p>
+            <a href="tel:03323200007" class="js-phone-link js-phone-text tnum visit-phone">(0332) 320 00 07</a>
           </div>
-          <div class="concierge-banner-actions">
-            <a href="/iletisim/#kesif-sihirbazi" class="btn btn-primary" data-i18n="homeConciergeBtn">Keşif Sihirbazına Git →</a>
-            <a href="tel:03323200007" class="btn btn-outline js-phone-link js-phone-text tnum">(0332) 320 00 07</a>
-          </div>
+          <a href="/iletisim/#kesif-sihirbazi" class="btn btn-primary btn-full" data-i18n="homeConciergeBtn">Keşif Sihirbazına Git →</a>
         </div>
       </div>
     </section>
@@ -507,10 +480,11 @@
         </div>
       </div>
 
+      <div class="footer-monument" aria-hidden="true">DORYA DİZAYN</div>
       <div class="footer-bottom">
         <p data-i18n="footerCopyright">© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.</p>
-        <p><a href="/kurumsal-kimlik/" data-i18n="footerBrandIdentity" style="color: var(--gold-primary); font-weight: 600; text-decoration: none;">Kurumsal Kimlik & Logolar</a> · <a href="/yonetim/" data-i18n="footerAdminLink" style="color: var(--text-muted); text-decoration: none;">Yönetim Paneli</a></p>
-        <p data-i18n="footerDevBy">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">11Hopem</a></p>
+        <p><a href="/kurumsal-kimlik/" data-i18n="footerBrandIdentity">Kurumsal Kimlik & Logolar</a> · <a href="/yonetim/" data-i18n="footerAdminLink">Yönetim Paneli</a></p>
+        <p data-i18n="footerDevBy">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">11Hopem</a></p>
       </div>
     </div>
   </footer>
@@ -541,6 +515,6 @@
   </div>
 
   <div id="siteToast" class="site-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="/assets/app.js?v=3.4.0"></script>
+  <script type="module" src="/assets/app.js?v=4.0.0"></script>
 </body>
 </html>
