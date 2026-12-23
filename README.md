@@ -21,8 +21,6 @@ npm start
 ```
 
 ## 🌐 Canlı Dağıtım & Depo
-- **Canlı Web:** [https://dorya.11hopem.com](https://dorya.11hopem.com) (Vercel CI/CD)
+- **Canlı Web:** [https://dorya.11hopem.com](https://dorya.11hopem.com)
 - **GitHub Deposu:** [https://github.com/umutocguder/dorya-dizayn](https://github.com/umutocguder/dorya-dizayn) (Private)
 - **Referans İçerik Kaynağı:** [https://doryamimarlik.com.tr](https://doryamimarlik.com.tr) & [https://nolte.11hopem.com](https://nolte.11hopem.com)
-- **Yerel Çalışma Alanı:** `/Users/umut/Documents/antigravity/jolly-salk`
-- **Geliştirici:** 11Hopem
