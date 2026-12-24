@@ -2159,6 +2159,10 @@ a.about-badge:hover {
   color: #9e2222;
 }
 
+:root[data-theme="light"] .brand-logo {
+  box-shadow: 0 2px 10px rgba(18, 20, 26, 0.08);
+}
+
 :root[data-theme="light"] .hero-floating-card,
 :root[data-theme="light"] .mobile-quick-bar {
   background: var(--floating-bg);
