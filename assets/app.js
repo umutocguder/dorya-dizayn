@@ -61,7 +61,7 @@ let loadedSiteConfig = null;
 
 function resolveAssetUrl(url) {
   const s = String(url || '').trim();
-  if (!s) return '/assets/images/logo.png';
+  if (!s) return '/favicon.svg?v=4.1.0';
   if (/^(https?:|data:|\/)/i.test(s)) return s;
   return `/${s.replace(/^\.?\//, '')}`;
 }
@@ -175,10 +175,16 @@ function initThemeSupport() {
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
   function applyBrandLogoVariant(theme) {
-    const src = theme === 'light' ? '/assets/icons/logo-alt-pylon-light.svg' : '/favicon.svg';
+    const src = theme === 'light'
+      ? '/assets/icons/logo-alt-pylon-light.svg?v=4.1.0'
+      : '/favicon.svg?v=4.1.0';
     document.querySelectorAll('.brand-logo, .mobile-drawer-logo, .site-footer .footer-top img').forEach(img => {
       img.src = src;
     });
+    const svgFavicon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+    if (svgFavicon) {
+      svgFavicon.setAttribute('href', src);
+    }
   }
 
   function applyThemeMode(theme, persist = false) {
@@ -358,7 +364,7 @@ function initProjectsSection() {
       return `
         <article class="project-card" data-id="${p.id}">
           <div class="project-thumbnail">
-            <img src="${resolveAssetUrl(p.coverImage)}" alt="${p.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
+            <img src="${resolveAssetUrl(p.coverImage)}" alt="${p.title}" loading="lazy" onerror="this.src='/favicon.svg?v=4.1.0'">
             <span class="project-category-pill">${catLabel}</span>
             <span class="project-count-pill">${p.images.length || 1} ${photosText}</span>
           </div>
@@ -544,7 +550,7 @@ function initMediaTabs() {
     pressGrid.innerHTML = PRESS_FEATURES.map(item => `
       <div class="media-card" data-img="${resolveAssetUrl(item.image)}" data-title="${item.title}" data-desc="${item.source}">
         <div class="media-thumb media-thumb--press">
-          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
+          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/favicon.svg?v=4.1.0'">
         </div>
         <div class="media-caption">
           <span>${item.source}</span>
@@ -562,7 +568,7 @@ function initMediaTabs() {
     certsGrid.innerHTML = CERTIFICATES.map(item => `
       <div class="media-card" data-img="${resolveAssetUrl(item.image)}" data-title="${item.title}" data-desc="${descAttr}">
         <div class="media-thumb media-thumb--cert">
-          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
+          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/favicon.svg?v=4.1.0'">
         </div>
         <div class="media-caption">
           <span>${subLabel}</span>
