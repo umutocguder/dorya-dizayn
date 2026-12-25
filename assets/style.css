@@ -2045,6 +2045,11 @@ a.about-badge:hover {
     padding-bottom: max(6px, env(safe-area-inset-bottom));
   }
 
+  /* keep the last footer line clear of the fixed bar */
+  .mobile-quick-bar ~ .site-footer {
+    padding-bottom: 140px;
+  }
+
   body {
     padding-bottom: 70px;
   }
@@ -3787,3 +3792,10 @@ a.about-badge:hover {
 
 
 
+
+/* 11Hopem logo in the footer, one drawing per theme */
+.hopem-on-dark, .hopem-on-light { vertical-align: middle; margin-left: .35em; }
+.hopem-on-dark { display: inline-block; }
+.hopem-on-light { display: none; }
+:root[data-theme="light"] .hopem-on-dark { display: none; }
+:root[data-theme="light"] .hopem-on-light { display: inline-block; }
