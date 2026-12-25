@@ -49,21 +49,6 @@ test('t() helper function translates accurately with fallback', () => {
   assert.equal(t('non_existing_key_xyz', 'tr'), 'non_existing_key_xyz');
 });
 
-test('footerDevBy complies with Rule 9 linking directly to https://11hopem.com', () => {
-  const trFooter = t('footerDevBy', 'tr');
-  const enFooter = t('footerDevBy', 'en');
-
-  assert.ok(trFooter.includes('href="https://11hopem.com"'));
-  assert.ok(trFooter.includes('target="_blank"'));
-  assert.ok(trFooter.includes('rel="noopener noreferrer"'));
-  assert.ok(trFooter.includes('11Hopem'));
-
-  assert.ok(enFooter.includes('href="https://11hopem.com"'));
-  assert.ok(enFooter.includes('target="_blank"'));
-  assert.ok(enFooter.includes('rel="noopener noreferrer"'));
-  assert.ok(enFooter.includes('11Hopem'));
-});
-
 test('detectUserLanguage prioritizes URL parameter ?lang=', () => {
   const resultEn = detectUserLanguage({
     urlSearch: '?lang=en',

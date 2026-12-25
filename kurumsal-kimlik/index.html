@@ -274,6 +274,9 @@
       .mat-strip { grid-template-columns: 1fr; }
       .mat-strip div + div { border-left: none; border-top: 1.5px solid var(--rule); }
     }
+    .hopem-on-dark, .hopem-on-light { vertical-align: middle; margin-left: .35em; }
+    .hopem-on-light, :root[data-theme="light"] .hopem-on-dark { display: none; }
+    :root[data-theme="light"] .hopem-on-light { display: inline-block; }
   </style>
 </head>
 <body>
@@ -632,7 +635,7 @@
   <footer>
     <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
       <span class="mono">DORYA MİMARLIK KURUMSAL KİMLİK KILAVUZU · 2026</span>
-      <span class="mono">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">11Hopem</a></span>
+      <span class="mono">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;"><img data-signature src="../assets/11hopem-on-dark.svg" alt="11Hopem" width="116" height="24" class="hopem-on-dark"><img data-signature src="../assets/11hopem-on-light.svg" alt="11Hopem" width="116" height="24" class="hopem-on-light"></a></span>
     </div>
   </footer>
 
@@ -847,5 +850,6 @@
       applyLang(lang);
     })();
   </script>
+  <script type="module" src="../assets/signature.js"></script>
 </body>
 </html>
