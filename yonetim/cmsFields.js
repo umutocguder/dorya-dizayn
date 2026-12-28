@@ -72,7 +72,18 @@ export const CMS_TEXT_GROUPS = [
       { key: 'btnExploreProjects', label: 'Projeler Buton Metni' },
       { key: 'btnPlanDiscovery', label: 'Keşif Planla Buton Metni' },
       { key: 'heroShowroomBadge', label: 'Vitrin Kartı Üst Etiket' },
-      { key: 'heroShowroomLoc', label: 'Vitrin Kartı Konum' }
+      { key: 'heroShowroomLoc', label: 'Vitrin Kartı Konum' },
+      { key: 'dustHint', label: 'Açılış Kaydırma Notu' },
+      { key: 'dustPlanTitle', label: 'Açılış 2. Sahne Başlığı' },
+      { key: 'dustPlanText', label: 'Açılış 2. Sahne Metni' },
+      { key: 'dustBuildTitle', label: 'Açılış 3. Sahne Başlığı' },
+      { key: 'dustBuildText', label: 'Açılış 3. Sahne Metni' },
+      { key: 'dustKitchenTitle', label: 'Açılış 4. Sahne Başlığı' },
+      { key: 'dustKitchenText', label: 'Açılış 4. Sahne Metni' },
+      { key: 'dustNolteTitle', label: 'Açılış Son Sahne Başlığı' },
+      { key: 'dustNolteText', label: 'Açılış Son Sahne Metni' },
+      { key: 'dustNolteLink', label: 'Açılış Son Sahne Butonu' },
+      { key: 'dustSkip', label: 'Animasyonu Geç Bağlantısı' }
     ]
   },
   {

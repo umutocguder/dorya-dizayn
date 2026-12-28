@@ -108,9 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initConsultationWizard();
   initContactForm();
   initPhoneHotlines();
-  if (document.getElementById('heroShowcaseImage')) {
-    import('../src/heroXray.js').then(({ initHeroXray }) => initHeroXray());
-  }
+  if (document.getElementById('heroDust')) import('../src/heroDust.js');
 
   const ctx = {
     get studioCtrl() { return studioCtrl; },

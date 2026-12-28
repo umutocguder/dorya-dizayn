@@ -79,7 +79,9 @@
       "/src/room2dBlueprint.js": "/src/room2dBlueprint.js?v=4.2.0",
       "/src/room3dViewport.js": "/src/room3dViewport.js?v=4.2.0",
       "/src/telemetry/firebaseConfig.js": "/src/telemetry/firebaseConfig.js?v=4.2.0",
-      "/src/heroXray.js": "/src/heroXray.js?v=4.2.0",
+      "/src/heroDust.js": "/src/heroDust.js?v=4.2.0",
+      "/src/heroShapes.js": "/src/heroShapes.js?v=4.2.0",
+      "/src/scrollScene.js": "/src/scrollScene.js?v=4.2.0",
       "/src/telemetry/logger.js": "/src/telemetry/logger.js?v=4.2.0"
     }
   }
@@ -272,22 +274,55 @@
   <main>
     <!-- 1. HERO VİTRİN -->
     <section class="hero-section" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
+      <div class="dust-scene" id="heroDust">
+        <div class="dust-stage">
+          <img id="heroShowcaseImage" class="dust-photo" src="/assets/images/urunler/nolte-nova.webp" srcset="/assets/images/hero-nolte-m.webp 960w, /assets/images/urunler/nolte-nova.webp 1600w" sizes="max(100vw, 160vh)" width="1600" height="1000" fetchpriority="low" decoding="async" alt="Nolte Nova Lack ada mutfak">
+          <canvas id="heroDustCanvas" aria-hidden="true"></canvas>
+          <div class="dust-shade" aria-hidden="true"></div>
+          <div class="container dust-copies">
+            <div class="dust-copy" data-copy>
           <div class="hero-meta-eyebrow">
             <span class="hero-badge" data-i18n="heroBadge">Dorya Dizayn • 25+ Yıllık Mimari Birikim</span>
             <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="hero-geo-tag js-address-link" data-i18n="heroGeoTag">37°52'N 32°29'E • KONYA MERAM</a>
           </div>
           <h1 class="hero-title" data-i18n="heroTitle">Mekanlara Ruh, Yaşama <em>Sanat</em> Katıyoruz.</h1>
-          <p class="hero-description" data-i18n="heroDescription">
-            Dorya Dizayn; 25 yılı aşkın köklü mimari birikimiyle Konya ve Türkiye genelinde lüks konut, müstakil villa ve seçkin ticari mekanlara özgün iç mimari kimlik kazandırıyor. Konsept tasarımdan anahtar teslim uygulamaya, özel üretim mobilyadan ince işçilik detaylarına kadar mekanları sanatsal bir titizlikle dönüştürüyoruz.
-          </p>
-
+              <p data-i18n="dustHint">Kaydırın, mutfağınız tozdan kurulsun.</p>
           <div class="hero-cta-group">
             <a href="/3d-studyo/" class="btn btn-primary" data-i18n="sub3dHome">3D Evinizi Düzenleyin</a>
             <a href="/projeler/" class="btn btn-outline" data-i18n="btnExploreProjects">Projelerimizi İnceleyin</a>
           </div>
-
+            </div>
+            <div class="dust-copy" data-copy>
+              <h2 data-i18n="dustPlanTitle">Önce plan.</h2>
+              <p data-i18n="dustPlanText">Odalar, geçişler ve gün ışığı yerini alır.</p>
+            </div>
+            <div class="dust-copy" data-copy>
+              <h2 data-i18n="dustBuildTitle">Sonra yapı.</h2>
+              <p data-i18n="dustBuildText">Duvarlar yükselir, ev bulunduğu yere oturur.</p>
+            </div>
+            <div class="dust-copy" data-copy>
+              <h2 data-i18n="dustKitchenTitle">Evin kalbi mutfak.</h2>
+              <p data-i18n="dustKitchenText">Ada, dolaplar ve ışık aynı ölçüyle konuşur.</p>
+            </div>
+            <div class="dust-copy" data-copy>
+              <h2 data-i18n="dustNolteTitle">Ve Nolte ile tamamlanır.</h2>
+              <p data-i18n="dustNolteText">Alman Nolte Küchen mutfaklar Meram showroomumuzda.</p>
+              <a href="/koleksiyonlar/?brand=nolte-kuchen" class="btn btn-primary" data-i18n="dustNolteLink">Nolte mutfaklarını görün</a>
+            </div>
+          </div>
+          <a href="#heroFacts" class="dust-skip" data-i18n="dustSkip">Animasyonu geç</a>
+        </div>
+      </div>
+      <div class="container hero-facts" id="heroFacts">
+        <div>
+          <p class="hero-description" data-i18n="heroDescription">
+            Dorya Dizayn; 25 yılı aşkın köklü mimari birikimiyle Konya ve Türkiye genelinde lüks konut, müstakil villa ve seçkin ticari mekanlara özgün iç mimari kimlik kazandırıyor. Konsept tasarımdan anahtar teslim uygulamaya, özel üretim mobilyadan ince işçilik detaylarına kadar mekanları sanatsal bir titizlikle dönüştürüyoruz.
+          </p>
+          <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="hero-floating-card js-address-link">
+            <span data-i18n="heroShowroomBadge">Showroom & Stüdyo</span>
+            <strong data-i18n="heroShowroomLoc">Dorya Dizayn • Meram / KONYA</strong>
+          </a>
+        </div>
           <div class="hero-stats">
             <div class="hero-stat-item">
               <h4 data-stat="exp">25+</h4>
@@ -302,17 +337,6 @@
               <p data-i18n="statRefLabel">Kurumsal Referans</p>
             </a>
           </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-image-frame">
-            <img id="heroShowcaseImage" src="/assets/images/hero-showcase.webp" srcset="/assets/images/hero-showcase-m.webp 960w, /assets/images/hero-showcase.webp 1600w" sizes="(max-width: 1040px) 100vw, 580px" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Dorya Dizayn — Lüks İç Mimari Tasarım & Uygulama" onerror="this.src='/assets/images/hakkimizda.webp'">
-          </div>
-          <a href="https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya" target="_blank" rel="noopener noreferrer" class="hero-floating-card js-address-link">
-            <span data-i18n="heroShowroomBadge">Showroom & Stüdyo</span>
-            <strong data-i18n="heroShowroomLoc">Dorya Dizayn • Meram / KONYA</strong>
-          </a>
-        </div>
       </div>
     </section>
 

@@ -1,4 +1,9 @@
-/* Created by 11Hopem */
+/**
+ * Created by 11Hopem
+ * Copyright (c) 2026 11hopem. All rights reserved.
+ * Licensed under 11Hopem Proprietary License.
+ */
+
 export function seededRandom(seed) {
   let state = seed >>> 0;
   return () => {
@@ -77,13 +82,26 @@ export function villaShape(count, random) {
   return sampleBoxes(parts, count, random, 0.62);
 }
 
+function ring(x, y, z, radius, thickness, height) {
+  return Array.from({ length: 16 }, (_, i) => {
+    const angle = (i / 16) * Math.PI * 2;
+    return box(x + Math.cos(angle) * radius, y, z + Math.sin(angle) * radius, thickness, height, thickness);
+  });
+}
+
 export function kitchenShape(count, random) {
-  const parts = [box(0, -1.2, 0.5, 2.9, 0.78, 0.9), box(0, -0.42, 0.5, 3.2, 0.08, 1.1)];
-  for (let i = 0; i < 6; i += 1) parts.push(box(-2.2 + i * 0.88, -1.2, -1.4, 0.84, i < 2 || i > 4 ? 2.5 : 0.85, 0.55));
-  for (let i = 0; i < 3; i += 1) {
-    parts.push(box(0.44 + i * 0.88 - 0.88, 0.45, -1.5, 0.84, 0.85, 0.35));
-    parts.push(box(-0.95 + i * 0.95, 0.55, 0.5, 0.28, 0.22, 0.28), box(-0.95 + i * 0.95, 0.77, 0.5, 0.02, 0.7, 0.02));
-    parts.push(box(-0.95 + i * 0.95, -0.72, 1.4, 0.42, 0.06, 0.38), box(-0.95 + i * 0.95, -1.2, 1.4, 0.05, 0.48, 0.05));
+  const parts = [
+    box(-0.3, -1.2, 0.3, 2.7, 0.36, 0.95), box(-0.3, -0.8, 0.3, 2.7, 0.36, 0.95), box(-0.3, -0.42, 0.3, 2.85, 0.06, 1.08),
+    box(1.5, -1.2, 1.5, 0.06, 0.7, 0.06), ...ring(1.5, -0.5, 1.5, 0.48, 0.12, 0.04),
+    ...ring(0.6, 0.75, 0.4, 0.2, 0.05, 0.05), ...ring(0.6, 0.6, 0.4, 0.12, 0.04, 0.04), ...ring(0.6, 0.9, 0.4, 0.12, 0.04, 0.04),
+    box(0.6, 0.95, 0.4, 0.02, 0.55, 0.02)
+  ];
+  for (const x of [-2.75, -0.95, 0.85]) {
+    for (let shelf = 0; shelf < 6; shelf += 1) parts.push(box(x, -1.2 + shelf * 0.4, -1.7, 0.3, 0.4, 0.5));
+  }
+  for (const x of [-2.2, -1.5, -0.4, 0.3]) parts.push(box(x, -1.2, -1.7, 0.7, 2.4, 0.5));
+  for (let i = 0; i < 4; i += 1) {
+    parts.push(box(2.4, -1.2, -1.2 + i * 0.75, 0.6, 0.85, 0.73), box(2.5, 0.3, -1.2 + i * 0.75, 0.4, 0.6, 0.73));
   }
   return sampleBoxes(parts, count, random, 0.66);
 }

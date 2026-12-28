@@ -197,12 +197,11 @@ export function applyBrandTheme(theme = {}) {
     });
   }
 
-  const heroImgEl = document.getElementById('heroShowcaseImage') || document.querySelector('.hero-image-frame img');
+  const heroImgEl = document.getElementById('heroShowcaseImage');
   const safeHeroImg = sanitizePublicUrl(theme.heroImage);
   if (heroImgEl && safeHeroImg) {
     heroImgEl.removeAttribute('srcset');
     heroImgEl.src = safeHeroImg;
-    heroImgEl.closest('.hero-image-frame')?.classList.add('is-custom-image');
   }
 
   const aboutImgEl = document.getElementById('aboutShowcaseImage') || document.querySelector('.about-image-wrap img');

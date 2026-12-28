@@ -1,21 +1,26 @@
-/* Created by 11Hopem */
-import { runScene, stageBlend, drawCopy, mix, range } from '/src/scrollScene.js?v=4.2.0';
-import { seededRandom, logoShape, planShape, villaShape, kitchenShape } from '/konsept/toz/shapes.js?v=4.2.0';
+/**
+ * Created by 11Hopem
+ * Copyright (c) 2026 11hopem. All rights reserved.
+ * Licensed under 11Hopem Proprietary License.
+ */
 
-const section = document.getElementById('scene');
-const canvas = document.getElementById('dust');
-const photo = document.getElementById('photo');
+import { runScene, stageBlend, drawCopy, mix, range } from '/src/scrollScene.js';
+import { seededRandom, logoShape, planShape, villaShape, kitchenShape } from '/src/heroShapes.js';
+
+const section = document.getElementById('heroDust');
+const canvas = document.getElementById('heroDustCanvas');
+const photo = document.getElementById('heroShowcaseImage');
 const copy = [...section.querySelectorAll('[data-copy]')];
 const small = innerWidth < 720;
 const COLUMNS = small ? 168 : 256;
 const ROWS = small ? 105 : 160;
 const COUNT = COLUMNS * ROWS;
 const VIEWS = [
-  { turn: -0.35, tilt: 0.08, size: 0.88 },
-  { turn: 0.55, tilt: 0.98, size: 0.84 },
-  { turn: -0.62, tilt: 0.24, size: 0.8 },
-  { turn: 0.42, tilt: 0.2, size: 0.94 },
-  { turn: 0, tilt: 0, size: 1 }
+  { turn: -0.35, tilt: 0.08, size: 0.88, shift: 0.44, lift: 0.46 },
+  { turn: 0.55, tilt: 0.98, size: 0.84, shift: 0.28, lift: 0.24 },
+  { turn: -0.62, tilt: 0.24, size: 0.8, shift: 0.28, lift: 0.24 },
+  { turn: 0.42, tilt: 0.2, size: 0.84, shift: 0.25, lift: 0.24 },
+  { turn: 0, tilt: 0, size: 1, shift: 0, lift: 0 }
 ];
 
 const VERTEX = `
@@ -64,14 +69,12 @@ function compile(gl, type, source) {
 }
 
 async function readTints(order) {
-  const image = new Image();
-  image.src = '/assets/images/hero-showcase-m.webp';
-  await image.decode();
+  await photo.decode();
   const surface = document.createElement('canvas');
   surface.width = COLUMNS;
   surface.height = ROWS;
   const context = surface.getContext('2d', { willReadFrequently: true });
-  context.drawImage(image, 0, 0, COLUMNS, ROWS);
+  context.drawImage(photo, 0, 0, COLUMNS, ROWS);
   const pixels = context.getImageData(0, 0, COLUMNS, ROWS).data;
   const tints = new Float32Array(COUNT * 3);
   order.forEach((source, i) => {
@@ -111,8 +114,19 @@ function createRenderer() {
     }
   });
 
-  const shapes = [logoShape, planShape, villaShape, kitchenShape].map(shape => buffer(shape(COUNT, random)));
-  shapes.push(shapes[3]);
+  const builders = [logoShape, planShape, villaShape, kitchenShape];
+  const shapes = [];
+  const shapeAt = (index) => {
+    const slot = Math.min(index, builders.length - 1);
+    shapes[slot] ??= buffer(builders[slot](COUNT, random));
+    return shapes[slot];
+  };
+  const whenIdle = window.requestIdleCallback || ((task) => setTimeout(task, 200));
+  const prepare = (index) => whenIdle(() => {
+    shapeAt(index);
+    if (index < builders.length - 1) prepare(index + 1);
+  });
+  prepare(1);
   const order = Array.from({ length: COUNT }, (_, i) => i);
   for (let i = COUNT - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));
@@ -126,7 +140,9 @@ function createRenderer() {
   bind('cell', buffer(cells), 2);
   bind('seed', buffer(Float32Array.from({ length: COUNT }, random)), 1);
   bind('tint', buffer(new Float32Array(COUNT * 3).fill(0.6)), 3);
-  readTints(order).then(tints => bind('tint', buffer(tints), 3)).catch(() => {});
+  const updateTints = () => readTints(order).then(tints => bind('tint', buffer(tints), 3)).catch(() => {});
+  updateTints();
+  photo.addEventListener('load', updateTints);
 
   return (index, blend, now, reduced) => {
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
@@ -138,24 +154,26 @@ function createRenderer() {
     }
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    const last = index === shapes.length - 2;
-    const cover = Math.max(width / 1600, height / 1000);
+    const last = index === VIEWS.length - 2;
+    const photoWidth = photo.naturalWidth || 1600;
+    const photoHeight = photo.naturalHeight || 1000;
+    const cover = Math.max(width / photoWidth, height / photoHeight);
     const a = VIEWS[index];
     const b = VIEWS[last ? index : index + 1];
     const sway = reduced ? 0 : Math.sin(now / 4200) * 0.09;
     const portrait = height > width;
 
-    bind('from', shapes[index], 3);
-    bind('to', shapes[index + 1], 3);
+    bind('from', shapeAt(index), 3);
+    bind('to', shapeAt(index + 1), 3);
     gl.uniform1f(uniforms.blend, blend);
     gl.uniform1f(uniforms.time, now / 1000);
     gl.uniform1f(uniforms.drift, reduced ? 0 : 1);
     gl.uniform1f(uniforms.picture, last ? 1 : 0);
     gl.uniform1f(uniforms.unit, portrait ? width / 6.6 : Math.min(width / 8.4, height / 5.2));
-    gl.uniform1f(uniforms.cellSize, (1600 * cover) / COLUMNS + 1);
+    gl.uniform1f(uniforms.cellSize, Math.max((photoWidth * cover) / COLUMNS, (photoHeight * cover) / ROWS) + 1);
     gl.uniform2f(uniforms.resolution, width, height);
-    gl.uniform2f(uniforms.cover, (1600 * cover) / width, (1000 * cover) / height);
-    gl.uniform2f(uniforms.offset, portrait ? 0 : 0.28, portrait ? 0.24 : 0.1);
+    gl.uniform2f(uniforms.cover, (photoWidth * cover) / width, (photoHeight * cover) / height);
+    gl.uniform2f(uniforms.offset, portrait ? 0 : mix(a.shift, b.shift, blend), portrait ? mix(a.lift, b.lift, blend) : 0.1);
     gl.uniform3f(uniforms.view, mix(a.turn, b.turn, blend) + sway, mix(a.tilt, b.tilt, blend), mix(a.size, b.size, blend));
     gl.drawArrays(gl.POINTS, 0, COUNT);
   };
@@ -171,8 +189,6 @@ canvas.addEventListener('webglcontextlost', () => {
   render = null;
   canvas.style.opacity = 0;
 });
-photo.decode().catch(() => {});
-
 runScene(section, (progress, { now, reduced }) => {
   const { index, blend } = stageBlend(progress, VIEWS.length, 0.36);
   const amount = reduced ? Math.round(blend) : blend;

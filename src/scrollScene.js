@@ -29,6 +29,7 @@ export function runScene(section, draw, { continuous = false } = {}) {
   let frame = 0;
   let visible = false;
   let last = 0;
+  let drawn = 0;
 
   function tick(now) {
     frame = 0;
@@ -40,7 +41,10 @@ export function runScene(section, draw, { continuous = false } = {}) {
     else current += (target - current) * (1 - Math.exp(-delta * 9));
     const settled = Math.abs(target - current) < 0.0002;
     if (settled) current = target;
-    draw(current, { now, reduced: reduced.matches });
+    if (!settled || !continuous || now - drawn > 30) {
+      drawn = now;
+      draw(current, { now, reduced: reduced.matches });
+    }
     if (visible && !document.hidden && (!settled || (continuous && !reduced.matches))) wake();
   }
 

@@ -10,8 +10,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { sceneProgress, stageBlend, copyOpacity } from '../src/scrollScene.js';
 import { normalizeProduct, thumbnailUrl } from '../src/siteCms.js';
 import { sanitizeSubcategories } from '../functions/_lib/doryaCmsUtils.js';
+import { TRANSLATIONS } from '../src/i18n.js';
 import { PROJECTS, PRODUCT_COLLECTIONS } from '../src/doryaData.js';
-import { seededRandom, logoShape, planShape, villaShape, kitchenShape } from '../konsept/toz/shapes.js';
+import { seededRandom, logoShape, planShape, villaShape, kitchenShape } from '../src/heroShapes.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -48,8 +49,20 @@ test('every default cover and product photo has a thumbnail file', () => {
   for (const image of images) assert.ok(existsSync(new URL(`..${thumbnailUrl(image)}`, import.meta.url)), image);
 });
 
-test('studies are not indexed and private folders are redirected', () => {
-  for (const page of ['', 'eskizden-eve/', 'toz/', 'kapi/']) assert.match(read(`konsept/${page}index.html`), /noindex/);
+test('home opening ends in a Nolte kitchen and stays editable from the panel', () => {
+  const home = read('index.html');
+  const photo = home.match(/<img id="heroShowcaseImage"[^>]*>/)[0];
+  assert.match(photo, /nolte/);
+  for (const [, file] of photo.matchAll(/(\/assets[^ ",]+)/g)) assert.ok(existsSync(new URL(`..${file}`, import.meta.url)), file);
+  assert.equal(home.match(/data-copy/g).length, 5);
+  const fields = read('yonetim/cmsFields.js');
+  for (const [, key] of home.matchAll(/data-i18n="(dust\w+)"/g)) {
+    assert.ok(TRANSLATIONS.tr[key] && TRANSLATIONS.en[key], key);
+    assert.ok(fields.includes(`'${key}'`), key);
+  }
+});
+
+test('private folders are redirected', () => {
   assert.match(read('_redirects'), /\/data\/\*/);
   assert.match(read('_redirects'), /\/migrations\/\*/);
 });
