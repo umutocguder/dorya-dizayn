@@ -11,7 +11,7 @@ coverage/
 .vercel
 
 # Backups
-data/backups/*_backup_*.json
+data/backups/
 
 # 11Hopem Security & Secrets Shield
 .env.*
@@ -42,3 +42,8 @@ GEMINI.md
 WORKLOG.md
 .cursorrules
 .clinerules
+
+# Local tooling
+.claude/
+.wrangler/
+.dev.vars

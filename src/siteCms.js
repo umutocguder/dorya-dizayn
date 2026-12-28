@@ -7,8 +7,8 @@
 import { STUDIO_METRICS } from './portfolioData.js';
 import { setRuntimeTextOverrides, applyTranslations, getLanguage } from './i18n.js';
 
-function escapeHtml(text) {
-  return String(text || '')
+export function escapeHtml(text) {
+  return String(text ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -29,6 +29,23 @@ export function sanitizePublicUrl(rawUrl) {
     return s;
   }
   return '';
+}
+
+export function normalizeProduct(model) {
+  if (typeof model === 'string') return { name: model, image: '', note: '' };
+  return {
+    name: String(model?.name || ''),
+    image: String(model?.image || ''),
+    note: String(model?.note || '')
+  };
+}
+
+export function thumbnailUrl(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  const local = url.match(/^\/?assets\/images\/(projeler|urunler)\/(.+)\.webp$/);
+  if (local) return `/assets/images/thumbs/${local[1]}/${local[2].replace(/\//g, '-')}.webp`;
+  if (/^\/api\/media\/.+\.webp$/.test(url) && !/-t\.webp$/.test(url)) return url.replace(/\.webp$/, '-t.webp');
+  return url;
 }
 
 function pickBiText(val, lang) {
@@ -182,11 +199,18 @@ export function applyBrandTheme(theme = {}) {
 
   const heroImgEl = document.getElementById('heroShowcaseImage') || document.querySelector('.hero-image-frame img');
   const safeHeroImg = sanitizePublicUrl(theme.heroImage);
-  if (heroImgEl && safeHeroImg) heroImgEl.src = safeHeroImg;
+  if (heroImgEl && safeHeroImg) {
+    heroImgEl.removeAttribute('srcset');
+    heroImgEl.src = safeHeroImg;
+    heroImgEl.closest('.hero-image-frame')?.classList.add('is-custom-image');
+  }
 
   const aboutImgEl = document.getElementById('aboutShowcaseImage') || document.querySelector('.about-image-wrap img');
   const safeAboutImg = sanitizePublicUrl(theme.aboutImage);
-  if (aboutImgEl && safeAboutImg) aboutImgEl.src = safeAboutImg;
+  if (aboutImgEl && safeAboutImg) {
+    aboutImgEl.removeAttribute('srcset');
+    aboutImgEl.src = safeAboutImg;
+  }
 
   const waDigits = String(STUDIO_METRICS.studioMobile || '05354031363').replace(/\D/g, '');
   const waIntl = waDigits.startsWith('0') ? `9${waDigits}` : (waDigits.startsWith('90') ? waDigits : `90${waDigits}`);

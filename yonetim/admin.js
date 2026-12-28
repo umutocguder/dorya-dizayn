@@ -7,6 +7,7 @@
 import { PROJECTS, PRODUCT_COLLECTIONS, STUDIO_PROFILE, REFERENCES } from '/src/doryaData.js';
 import { FURNITURE_CATALOG } from '/src/roomPlannerEngine.js';
 import { TRANSLATIONS } from '/src/i18n.js';
+import { normalizeProduct } from '/src/siteCms.js';
 import {
   CMS_DEFAULT_SECTIONS,
   CMS_TEXT_GROUPS,
@@ -32,6 +33,12 @@ const state = {
 };
 
 let toastTimer = null;
+
+function imageSrc(url) {
+  const value = String(url || '');
+  if (!value) return '/favicon.svg';
+  return /^(https?:|\/)/.test(value) ? value : `/${value}`;
+}
 
 function esc(v) {
   return String(v ?? '')
@@ -199,6 +206,31 @@ async function convertFileToWebP(file, options = {}) {
     };
     img.src = objectUrl;
   });
+}
+
+async function uploadImage(file, preset, folder) {
+  const [main, thumb] = await Promise.all([
+    convertFileToWebP(file, {
+      targetWidth: preset.width || 0,
+      targetHeight: preset.height || 0,
+      maxSide: preset.maxSide || 1920,
+      quality: 0.88
+    }),
+    convertFileToWebP(file, {
+      targetWidth: preset.thumbWidth || 0,
+      targetHeight: preset.thumbHeight || 0,
+      maxSide: preset.thumbMaxSide || 640,
+      quality: 0.82
+    })
+  ]);
+  const form = new FormData();
+  form.append('folder', folder);
+  form.append('file', main);
+  form.append('thumb', thumb);
+  const res = await api('/api/admin/media', { method: 'POST', body: form });
+  if (!res.ok) throw new Error(res.error || `${file.name} yüklenemedi`);
+  state.media.unshift({ key: res.key, url: res.url, filename: res.filename });
+  return res;
 }
 
 /* ==================== MERGED VIEW HELPERS ==================== */
@@ -379,7 +411,7 @@ function renderProjects() {
   listEl.innerHTML = projects.map(p => `
     <div class="cms-card ${p.isHidden ? 'is-hidden' : ''} ${p.isDeleted ? 'is-deleted' : ''}" data-proj-id="${esc(p.id)}">
       <div class="cms-card-thumb">
-        <img src="${esc(p.coverImage || '/assets/images/logo.png')}" alt="${esc(p.title)}">
+        <img src="${esc(imageSrc(p.coverImage))}" alt="${esc(p.title)}">
       </div>
       <div class="cms-card-body">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -540,7 +572,7 @@ function renderCollections() {
   listEl.innerHTML = cols.map(c => `
     <div class="cms-card ${c.isHidden ? 'is-hidden' : ''} ${c.isDeleted ? 'is-deleted' : ''}" data-coll-id="${esc(c.id)}">
       <div class="cms-card-thumb">
-        <img src="${esc(c.image || '/assets/images/logo.png')}" alt="${esc(c.brand)}">
+        <img src="${esc(imageSrc(c.image))}" alt="${esc(c.brand)}">
       </div>
       <div class="cms-card-body">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -590,6 +622,111 @@ function renderCollections() {
   });
 }
 
+function mountSeriesEditor(host, subcategories = []) {
+  let uploads = 0;
+  const series = (subcategories || []).map(sub => ({
+    name: String(sub?.name || ''),
+    products: (sub?.models || []).map(normalizeProduct)
+  }));
+
+  function productRow(product, si, pi, count) {
+    const src = product.image ? imageSrc(product.image) : '';
+    return `
+      <div class="product-row" data-si="${si}" data-pi="${pi}">
+        <label class="product-photo" title="Fotoğraf yükle">
+          ${src ? `<img src="${esc(src)}" alt="">` : '<span>Fotoğraf</span>'}
+          <input type="file" accept="image/*" data-act="photo" aria-label="${esc(product.name || 'Ürün')} fotoğrafı">
+        </label>
+        <div class="product-fields">
+          <input type="text" data-field="name" value="${esc(product.name)}" placeholder="Ürün adı" maxlength="160" aria-label="Ürün adı">
+          <input type="text" data-field="note" value="${esc(product.note)}" placeholder="Kısa açıklama (isteğe bağlı)" maxlength="400" aria-label="Kısa açıklama">
+        </div>
+        <div class="product-actions">
+          <button type="button" class="btn-text" data-act="up" ${pi === 0 ? 'disabled' : ''}>Yukarı</button>
+          <button type="button" class="btn-text" data-act="down" ${pi === count - 1 ? 'disabled' : ''}>Aşağı</button>
+          ${product.image ? '<button type="button" class="btn-text" data-act="clear-photo">Fotoğrafı kaldır</button>' : ''}
+          <button type="button" class="btn-text btn-text-danger" data-act="remove">Sil</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function render() {
+    host.innerHTML = series.map((entry, si) => `
+      <fieldset class="series-block" data-series="${si}">
+        <div class="series-head">
+          <input type="text" data-series-name value="${esc(entry.name)}" placeholder="Seri adı" maxlength="160" aria-label="Seri adı">
+          <button type="button" class="btn-text btn-text-danger" data-act="remove-series">Seriyi sil</button>
+        </div>
+        ${entry.products.map((product, pi) => productRow(product, si, pi, entry.products.length)).join('')}
+        <button type="button" class="btn btn-outline btn-sm" data-act="add-product">+ Ürün Ekle</button>
+      </fieldset>
+    `).join('');
+  }
+
+  host.addEventListener('input', (event) => {
+    const si = Number(event.target.closest('[data-series]')?.dataset.series);
+    if (event.target.matches('[data-series-name]')) series[si].name = event.target.value;
+    const row = event.target.closest('.product-row');
+    if (row && event.target.dataset.field) {
+      series[si].products[Number(row.dataset.pi)][event.target.dataset.field] = event.target.value;
+    }
+  });
+
+  host.addEventListener('click', (event) => {
+    const act = event.target.closest('button[data-act]')?.dataset.act;
+    if (!act) return;
+    const si = Number(event.target.closest('[data-series]').dataset.series);
+    const products = series[si].products;
+    const pi = Number(event.target.closest('.product-row')?.dataset.pi);
+    if (act === 'remove-series') {
+      if (products.length && !confirm(`"${series[si].name}" serisi ve içindeki ${products.length} ürün listeden çıkarılsın mı?`)) return;
+      series.splice(si, 1);
+    }
+    if (act === 'add-product') products.push({ name: '', image: '', note: '' });
+    if (act === 'remove') products.splice(pi, 1);
+    if (act === 'clear-photo') products[pi].image = '';
+    if (act === 'up') products.splice(pi - 1, 0, products.splice(pi, 1)[0]);
+    if (act === 'down') products.splice(pi + 1, 0, products.splice(pi, 1)[0]);
+    render();
+    if (act === 'add-product') {
+      host.querySelector(`.product-row[data-si="${si}"][data-pi="${products.length - 1}"] [data-field="name"]`)?.focus();
+    }
+  });
+
+  host.addEventListener('change', async (event) => {
+    if (event.target.dataset.act !== 'photo') return;
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const row = event.target.closest('.product-row');
+    const product = series[Number(row.dataset.si)].products[Number(row.dataset.pi)];
+    uploads += 1;
+    row.classList.add('is-uploading');
+    try {
+      const asset = await uploadImage(file, MEDIA_FORMAT_PRESETS['16x10'], 'collections');
+      product.image = asset.url;
+      showToast('Fotoğraf yüklendi. Sitede görünmesi için Kaydet’e basın.');
+    } catch (err) {
+      showToast(err.message || 'Fotoğraf yüklenemedi', true);
+    } finally {
+      uploads -= 1;
+      render();
+    }
+  });
+
+  render();
+  return {
+    addSeries() {
+      series.push({ name: '', products: [] });
+      render();
+      host.querySelector('.series-block:last-child [data-series-name]')?.focus();
+    },
+    isUploading: () => uploads > 0,
+    hasUnnamed: () => series.some(s => !s.name.trim() || s.products.some(p => !p.name.trim())),
+    read: () => series.map(s => ({ name: s.name, models: s.products }))
+  };
+}
+
 function openCollectionModal(item = null) {
   const c = item || {
     id: '',
@@ -602,10 +739,6 @@ function openCollectionModal(item = null) {
     sortOrder: 0,
     isHidden: false
   };
-  const subLines = (c.subcategories || [])
-    .map(s => `${s.name}: ${(s.models || []).join(', ')}`)
-    .join('\n');
-
   openModal(item ? `Koleksiyon Düzenle: ${c.brand}` : 'Yeni Koleksiyon Ekle', `
     <form id="collModalForm">
       <div class="form-grid">
@@ -622,8 +755,10 @@ function openCollectionModal(item = null) {
         </div>
       </div>
       <div class="field">
-        <label>Alt Seriler & Modeller (Her satıra: "Başlık: Model 1, Model 2")</label>
-        <textarea id="cmSubs" rows="4" placeholder="Nolte Neo: Neo Lodge, Neo Loft">${esc(subLines)}</textarea>
+        <label>Seriler ve Ürünler</label>
+        <p class="field-hint">Fotoğraf eklenen ürün sitede kart olarak, fotoğrafsız ürün yalnızca ad olarak görünür.</p>
+        <div id="cmSeries" class="series-editor"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="cmAddSeries">+ Seri Ekle</button>
       </div>
       <div class="form-grid">
         <div class="field"><label>Sıra</label><input type="number" id="cmSort" value="${esc(c.sortOrder ?? 0)}"></div>
@@ -642,17 +777,13 @@ function openCollectionModal(item = null) {
     root.querySelector('#cmPickImg').addEventListener('click', () => {
       openMediaPicker(url => { root.querySelector('#cmImg').value = url; });
     });
+    const seriesEditor = mountSeriesEditor(root.querySelector('#cmSeries'), c.subcategories);
+    root.querySelector('#cmAddSeries').addEventListener('click', seriesEditor.addSeries);
     root.querySelector('#collModalForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const subcategories = root.querySelector('#cmSubs').value
-        .split(/\n+/)
-        .map(line => {
-          const [namePart, ...rest] = line.split(':');
-          const name = (namePart || '').trim();
-          const models = rest.join(':').split(',').map(m => m.trim()).filter(Boolean);
-          return name ? { name, models } : null;
-        })
-        .filter(Boolean);
+      if (seriesEditor.isUploading()) return showToast('Fotoğraf yükleniyor, birkaç saniye sonra kaydedin', true);
+      if (seriesEditor.hasUnnamed()) return showToast('Adı boş olan seri veya ürün var. Ad yazın ya da silin.', true);
+      const subcategories = seriesEditor.read();
 
       const res = await api('/api/admin/collections', {
         method: 'POST',
@@ -1382,31 +1513,8 @@ async function init() {
     for (const file of files) {
       try {
         showToast(`${file.name} HD WebP formatına dönüştürülüyor...`);
-        const [webpMain, webpThumb] = await Promise.all([
-          convertFileToWebP(file, {
-            targetWidth: preset.width || 0,
-            targetHeight: preset.height || 0,
-            maxSide: preset.maxSide || 1920,
-            quality: 0.88
-          }),
-          convertFileToWebP(file, {
-            targetWidth: preset.thumbWidth || 0,
-            targetHeight: preset.thumbHeight || 0,
-            maxSide: preset.thumbMaxSide || 640,
-            quality: 0.82
-          })
-        ]);
-        const form = new FormData();
-        form.append('folder', folder);
-        form.append('file', webpMain);
-        form.append('thumb', webpThumb);
-
-        const res = await api('/api/admin/media', { method: 'POST', body: form });
-        if (!res.ok) {
-          showToast(res.error || `${file.name} yüklenemedi`, true);
-        } else {
-          showToast(`${file.name} HD WebP olarak R2'ye yüklendi`);
-        }
+        await uploadImage(file, preset, folder);
+        showToast(`${file.name} HD WebP olarak R2'ye yüklendi`);
       } catch (err) {
         showToast(err.message || 'Yükleme hatası', true);
       }

@@ -399,11 +399,11 @@ export const PRODUCT_COLLECTIONS = [
     subcategories: [
       {
         name: "Klasik Çerçeveli Kapaklar",
-        models: ["Venta", "Windsor Lack", "Carisma Lack", "Frame Lack", "Elegance"]
+        models: ["Venta", { name: "Windsor Lack", image: "assets/images/urunler/nolte-windsor.webp", note: "" }, "Carisma Lack", "Frame Lack", "Elegance"]
       },
       {
         name: "Modern Düz Kapaklar",
-        models: ["Trend Lack", "Nova Lack", "Portland", "Manhattan", "Artwood", "Stone", "Feel", "Tavola", "Legno", "Glas Tec Plus", "Glas Tec Satin"]
+        models: ["Trend Lack", { name: "Nova Lack", image: "assets/images/urunler/nolte-nova.webp", note: "" }, { name: "Portland", image: "assets/images/urunler/nolte-portland.webp", note: "" }, "Manhattan", "Artwood", "Stone", "Feel", "Tavola", "Legno", "Glas Tec Plus", "Glas Tec Satin"]
       }
     ]
   },
@@ -431,7 +431,7 @@ export const PRODUCT_COLLECTIONS = [
     subcategories: [
       {
         name: "Tasarım Modelleri",
-        models: ["Atlanta", "Madeira", "Milano", "Turin", "Florenz", "Lyon", "Modena", "Valencia", "Seattle", "Savona"]
+        models: [{ name: "Atlanta", image: "assets/images/urunler/trend-atlanta.webp", note: "" }, "Madeira", "Milano", "Turin", "Florenz", "Lyon", "Modena", "Valencia", "Seattle", "Savona"]
       }
     ]
   },

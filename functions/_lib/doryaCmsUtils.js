@@ -152,6 +152,23 @@ export function sanitizeImagePath(raw) {
   return '';
 }
 
+export function sanitizeSubcategories(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.slice(0, 40).map((sub) => {
+    const name = String(sub?.name || '').trim().slice(0, 160);
+    if (!name) return null;
+    const models = (Array.isArray(sub.models) ? sub.models : []).slice(0, 200).map((model) => {
+      const isText = typeof model === 'string';
+      const modelName = String(isText ? model : model?.name || '').trim().slice(0, 160);
+      if (!modelName) return null;
+      const image = isText ? '' : sanitizeImagePath(model.image);
+      const note = isText ? '' : String(model.note || '').trim().slice(0, 400);
+      return image || note ? { name: modelName, image, note } : modelName;
+    }).filter(Boolean);
+    return { name, models };
+  }).filter(Boolean);
+}
+
 export function sanitizeCustomSection(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const title = cleanBiText(raw.title, 240);

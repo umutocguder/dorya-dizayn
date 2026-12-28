@@ -69,8 +69,8 @@ test('Product collections include Nolte Küchen, Nolte Möbel, Trend and Table-C
   const kuchen = PRODUCT_COLLECTIONS.find(p => p.id === 'nolte-kuchen');
   assert.ok(kuchen);
   assert.equal(kuchen.origin, 'Almanya');
-  assert.ok(kuchen.subcategories.some(s => s.models.includes('Windsor Lack')));
-  assert.ok(kuchen.subcategories.some(s => s.models.includes('Portland')));
+  assert.ok(kuchen.subcategories.some(s => s.models.some(m => m.name === 'Windsor Lack' && m.image)));
+  assert.ok(kuchen.subcategories.some(s => s.models.some(m => m.name === 'Portland' && m.image)));
 
   const mobel = PRODUCT_COLLECTIONS.find(p => p.id === 'nolte-mobel');
   assert.ok(mobel);

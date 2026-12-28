@@ -35,6 +35,8 @@ export async function onRequestPost(context) {
   const now = new Date().toISOString();
 
   if (body?.action === 'restore' && body?.id) {
+    await env.DB.prepare("DELETE FROM cms_studio_items WHERE id = ? AND is_deleted = 1 AND name_tr = id AND name_en = '' AND spec_tr = ''")
+      .bind(String(body.id)).run();
     await env.DB.prepare('UPDATE cms_studio_items SET is_deleted = 0, updated_at = ? WHERE id = ?')
       .bind(now, String(body.id)).run();
     return jsonResponse({ ok: true }, 200);
