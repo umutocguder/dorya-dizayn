@@ -817,7 +817,7 @@ function renderStudioItems() {
     <div class="cms-card ${it.isHidden ? 'is-hidden' : ''} ${it.isDeleted ? 'is-deleted' : ''}" data-studio-id="${esc(it.id)}">
       <div class="cms-card-body">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="pill">${it.brandLine === 'nolte' ? 'NOLTE' : 'DORYA'}</span>
+          <span class="pill">${it.brandLine === 'nolte' ? 'MODÜLER' : 'DORYA'}</span>
           <span class="pill">${esc(it.category)}</span>
           ${it.inDb ? '<span class="pill pill-ok">CMS Kayıtlı</span>' : '<span class="pill">Varsayılan</span>'}
           ${it.isHidden ? '<span class="pill pill-warn">Gizli</span>' : ''}
@@ -891,7 +891,7 @@ function openStudioModal(item = null) {
           <label>Marka Hattı</label>
           <select id="smBrand">
             <option value="dorya" ${it.brandLine === 'dorya' ? 'selected' : ''}>Dorya Özel Üretim</option>
-            <option value="nolte" ${it.brandLine === 'nolte' ? 'selected' : ''}>Nolte Küchen / Möbel</option>
+            <option value="nolte" ${it.brandLine === 'nolte' ? 'selected' : ''}>Modüler mutfak / gardırop</option>
           </select>
         </div>
         <div class="field">

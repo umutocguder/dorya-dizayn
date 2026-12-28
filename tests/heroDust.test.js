@@ -49,7 +49,7 @@ test('every default cover and product photo has a thumbnail file', () => {
   for (const image of images) assert.ok(existsSync(new URL(`..${thumbnailUrl(image)}`, import.meta.url)), image);
 });
 
-test('home opening ends in a Nolte kitchen and stays editable from the panel', () => {
+test('home opening ends in a kitchen photo and stays editable from the panel', () => {
   const home = read('index.html');
   const photo = home.match(/<img id="heroShowcaseImage"[^>]*>/)[0];
   assert.match(photo, /nolte/);

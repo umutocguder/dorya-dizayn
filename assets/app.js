@@ -475,11 +475,13 @@ function initCollectionsSection() {
     }
   } catch (_) {}
 
+  const collectionName = c => (getLanguage() === 'en' && c.brandEn) || c.brand;
+
   function renderTabs() {
     if (!navContainer) return;
     navContainer.innerHTML = PRODUCT_COLLECTIONS.map(c => `
       <button class="collection-tab-btn ${c.id === activeCollectionId ? 'active' : ''}" data-id="${esc(c.id)}">
-        ${esc(c.brand)}
+        ${esc(collectionName(c))}
       </button>
     `).join('');
   }
@@ -497,11 +499,11 @@ function initCollectionsSection() {
     displayContainer.innerHTML = `
       <div class="collection-detail-card">
         <div class="collection-img-wrap">
-          <img src="${esc(resolveAssetUrl(col.image))}" alt="${esc(col.brand)}" width="1600" height="1000" decoding="async" onerror="this.src='/assets/images/logo.png'">
+          <img src="${esc(resolveAssetUrl(col.image))}" alt="${esc(collectionName(col))}" width="1600" height="1000" decoding="async" onerror="this.src='/assets/images/logo.png'">
         </div>
         <div class="collection-info-wrap">
           <span class="collection-brand-pill">${esc(originPill)}</span>
-          <h3 class="collection-name">${esc(col.brand)}</h3>
+          <h3 class="collection-name">${esc(collectionName(col))}</h3>
           <p class="collection-tagline">${esc(col.tagline)}</p>
           <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.7;">${esc(col.description)}</p>
           <div class="subcategories-list">
@@ -531,6 +533,7 @@ function initCollectionsSection() {
   });
 
   window.addEventListener('languageChanged', () => {
+    renderTabs();
     renderCollection(activeCollectionId);
   });
 
@@ -678,7 +681,7 @@ function initConsultationWizard() {
       const notesEl = document.getElementById('notesInput');
       if (notesEl && pf.notes) notesEl.value = pf.notes;
       const typeEl = document.getElementById('projectTypeSelect');
-      if (typeEl && pf.roomType === 'kitchen') typeEl.value = 'Nolte Mutfak Renovasyonu';
+      if (typeEl && pf.roomType === 'kitchen') typeEl.value = 'Mutfak Renovasyonu';
       window.sessionStorage.removeItem('dorya_wizard_prefill');
     }
   } catch (_) {}

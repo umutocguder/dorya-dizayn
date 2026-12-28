@@ -331,6 +331,7 @@ export function mergeCmsCollections(staticCollections = [], cmsCollections = [])
     map.set(item.id, {
       ...prev,
       ...item,
+      brandEn: item.brand && item.brand !== prev.brand ? undefined : prev.brandEn,
       subcategories: Array.isArray(item.subcategories) && item.subcategories.length > 0
         ? item.subcategories
         : (prev.subcategories || [])

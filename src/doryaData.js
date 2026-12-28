@@ -20,9 +20,9 @@ export const STUDIO_PROFILE = {
   whatsapp: "905354031363",
   email: "info@doryamimarlik.com.tr",
   googleMapsUrl: "https://maps.google.com/?q=Şeyh+Sadrettin+Mah.+Ferit+Paşa+Cad.+42040+Meram+Konya",
-  dealership: "Nolte Küchen & Nolte Möbel Yetkili Bayi",
+  dealership: "Alman Mutfak & Gardırop Sistemleri Yetkili Bayi",
   philosophy: "Yaşam alanlarında estetiği ön plana çıkartıp, projelerimize sanatımızı yansıtıyoruz. Altına imzamızı attığımız her proje ticari boyutun ötesinde mekan ruhu ve yeni bir heyecan taşır.",
-  history: "Bugünkü başarılı ve öncü tasarım vizyonunun temeli Dorya Dizayn – Eurodecor işbirliği ile atıldı. Yaklaşık 12 yıl süren başarılı birlikteliğin ardından, Dorya Dizayn kendi özgün tasarımları ve Alman Nolte Küchen & Nolte Möbel ortaklığıyla Konya ve Türkiye genelinde seçkin mekanlara imza atmaya devam etmektedir."
+  history: "Bugünkü başarılı ve öncü tasarım vizyonunun temeli Dorya Dizayn – Eurodecor işbirliği ile atıldı. Yaklaşık 12 yıl süren başarılı birlikteliğin ardından, Dorya Dizayn kendi özgün tasarımları ve Alman mutfak ve gardırop sistemleriyle Konya ve Türkiye genelinde seçkin mekanlara imza atmaya devam etmektedir."
 };
 
 export const STUDIO_METRICS = [
@@ -133,12 +133,12 @@ export const PROJECTS = [
   },
   {
     id: "mutfak-dekorasyonu",
-    title: "Nolte Konsept Mutfak Yaşam Alanı",
+    title: "Konsept Mutfak Yaşam Alanı",
     category: "residential",
     categoryLabel: "Villa & Konut",
     location: "Konya",
     year: "2021",
-    summary: "Alman Nolte Küchen mekanizmaları, mat lake kapaklar ve ergonomik depolama adasıyla donatılmış mutfak projesi.",
+    summary: "Alman mutfak mekanizmaları, mat lake kapaklar ve ergonomik depolama adasıyla donatılmış mutfak projesi.",
     coverImage: "assets/images/projeler/mutfak-dekorasyonu/1.webp",
     images: [
       "assets/images/projeler/mutfak-dekorasyonu/1.webp",
@@ -391,10 +391,11 @@ export const PROJECTS = [
 export const PRODUCT_COLLECTIONS = [
   {
     id: "nolte-kuchen",
-    brand: "Nolte Küchen",
+    brand: "Alman Mutfak Sistemleri",
+    brandEn: "German Kitchen Systems",
     origin: "Almanya",
     tagline: "Alman Mutfak Mühendisliği & Kusursuz Detaylar",
-    description: "Nolte Küchen, Almanya'nın en prestijli mutfak üreticisi olarak sessiz çekmece mekanizmaları, parmak izi bırakmayan mat lake yüzeyler ve özel depolama çözümleri sunar.",
+    description: "Alman üretimi mutfak sistemleri; sessiz çekmece mekanizmaları, parmak izi bırakmayan mat lake yüzeyler ve özel depolama çözümleri sunar.",
     image: "assets/images/urunler/nolte-windsor.webp",
     subcategories: [
       {
@@ -409,7 +410,8 @@ export const PRODUCT_COLLECTIONS = [
   },
   {
     id: "nolte-mobel",
-    brand: "Nolte Möbel",
+    brand: "Alman Gardırop Sistemleri",
+    brandEn: "German Wardrobe Systems",
     origin: "Almanya",
     tagline: "Gardırop, Giyinme Odası ve Yatak Odası Sistemleri",
     description: "Alman modüler gardırop mühendisliği. Akıllı iç aydınlatmalar, yavaşlatıcılı sürgü kapaklar ve kişiselleştirilebilir lüks giyinme odaları.",
@@ -438,6 +440,7 @@ export const PRODUCT_COLLECTIONS = [
   {
     id: "masa-sandalye",
     brand: "Tasarım Masa & Sandalye Grubu",
+    brandEn: "Designer Tables & Chairs",
     origin: "İtalya & Almanya Tasarım",
     tagline: "İkonik Yemek Odası, Sandalye ve Sehpa Seçkisi",
     description: "Ödüllü tasarımcıların elinden çıkan deri ve nubuk sandalyeler, açılabilir mekanizmalı seramik tablalı masalar ve heykelsi sehpalar.",
@@ -460,7 +463,7 @@ export const PRODUCT_COLLECTIONS = [
 ];
 
 export const CERTIFICATES = [
-  { id: 1, title: "Nolte Küchen Yetkili Bayilik Sertifikası", image: "assets/images/sertifikalar/1.webp" },
+  { id: 1, title: "Yetkili Bayilik Sertifikası", image: "assets/images/sertifikalar/1.webp" },
   { id: 2, title: "TSE ve Kalite Standartları Tescili", image: "assets/images/sertifikalar/2.webp" },
   { id: 3, title: "İç Mimari Mesleki Yeterlilik Belgesi", image: "assets/images/sertifikalar/3.webp" },
   { id: 4, title: "Uluslararası Tasarım ve Ürün Sertifikası", image: "assets/images/sertifikalar/4.webp" },
@@ -472,7 +475,7 @@ export const CERTIFICATES = [
 export const PRESS_FEATURES = [
   { id: 1, title: "Dorya Dizayn ile Mekanlara Sanatsal Dokunuş", source: "Yerel & Ulusal Basın", image: "assets/images/basinda-biz/1.webp" },
   { id: 2, title: "Mimar Aysun Özçelik: Başarı ve Cesaret Dolu Bir Kariyer", source: "İş Dünyası Dergisi", image: "assets/images/basinda-biz/2.webp" },
-  { id: 3, title: "Konya'da Alman Nolte Küchen İmzası", source: "Tasarım & Dizayn", image: "assets/images/basinda-biz/3.webp" },
+  { id: 3, title: "Banyo Mutfak Dergisi, Aralık 2013 – Ocak 2014", source: "Banyo Mutfak", image: "assets/images/basinda-biz/3.webp" },
   { id: 4, title: "Lüks Konutlarda Fonksiyonel Mutfak Çözümleri", source: "Yaşam Dergisi", image: "assets/images/basinda-biz/4.webp" },
   { id: 5, title: "Dorya Dizayn Meram Showroom Açılışı", source: "Haber Bülteni", image: "assets/images/basinda-biz/5.webp" },
   { id: 6, title: "Yenilikçi İç Mimari Akımlar ve Villa Uygulamaları", source: "Tasarım Vizyonu", image: "assets/images/basinda-biz/6.webp" },
@@ -526,7 +529,7 @@ export const BEFORE_AFTER_SHOWCASE = [
   {
     id: "garden-villa-kitchen",
     title: "Garden Villaları Mutfak & Ada Dönüşümü",
-    subtitle: "Şantiyeden Mermer Tezgahlı Nolte Mutfağa",
+    subtitle: "Şantiyeden Mermer Tezgahlı Mutfağa",
     location: "Meram / Konya",
     beforeImage: "assets/images/projeler/garden-villa/3.webp",
     afterImage: "assets/images/projeler/garden-villa/4.webp"

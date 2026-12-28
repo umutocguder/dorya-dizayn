@@ -49,8 +49,8 @@ export function buildWhatsAppConsultationUrl(inquiry = {}) {
   }
 
   lines.push(isEn ?
-    `I would like to discuss German Nolte kitchen & living space integration, interior design solutions, and schedule a consultation at your Meram showroom.` :
-    `Alman Nolte mutfak & yaşam alanı entegrasyonu, iç mekan dizaynı ve Meram showroomumuzda keşif randevusu için görüşmek istiyorum.`
+    `I would like to discuss German kitchen & living space integration, interior design solutions, and schedule a consultation at your Meram showroom.` :
+    `Alman mutfak & yaşam alanı entegrasyonu, iç mekan dizaynı ve Meram showroomumuzda keşif randevusu için görüşmek istiyorum.`
   );
 
   const messageText = lines.join('\n');
@@ -70,7 +70,7 @@ export function buildRoomDesignWhatsAppUrl(summary = {}, lang = 'tr') {
     : `🏛️ *DORYA DİZAYN — 3D STÜDYO ODA TASARIMIM*`;
   const footer = isEn
     ? `I configured this 3D layout on your website and would like to get a quote and 3D render review from Architect Aysun Özçelik.`
-    : `Web sitenizdeki 3D Tasarım Stüdyosu üzerinden hazırladığım bu oda planı için Mimar Aysun Özçelik'ten üretim & Nolte teklifi almak istiyorum.`;
+    : `Web sitenizdeki 3D Tasarım Stüdyosu üzerinden hazırladığım bu oda planı için Mimar Aysun Özçelik'ten üretim & mutfak teklifi almak istiyorum.`;
 
   const body = summary.summaryText || '';
   const text = `${header}\n━━━━━━━━━━━━━━━━━━━━━━\n${body}\n━━━━━━━━━━━━━━━━━━━━━━\n${footer}`;

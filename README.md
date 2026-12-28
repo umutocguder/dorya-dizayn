@@ -1,11 +1,11 @@
 <!-- Created by 11Hopem -->
-# Dorya Dizayn — Lüks İç Mimarlık, Tasarım & Nolte Küchen Yetkili Bayi
+# Dorya Dizayn — Lüks İç Mimarlık, Tasarım & Alman Mutfak Sistemleri
 
-Dorya Dizayn, Mimar Aysun Özçelik liderliğinde 16 yılı aşkın tecrübesiyle Konya Meram merkezli lüks iç mimarlık, anahtar teslim konut/villa tasarımı ve Alman **Nolte Küchen & Nolte Möbel** resmi yetkili bayiliğini sunan mimari tasarım stüdyosudur. Bu projenin içeriği şimdilik Dorya Mimarlık (`https://doryamimarlik.com.tr`) sitesinin zengin mimari portföyü ve kurumsal verileriyle birebir aynı tutulmaktadır.
+Dorya Dizayn, Mimar Aysun Özçelik liderliğinde 16 yılı aşkın tecrübesiyle Konya Meram merkezli lüks iç mimarlık, anahtar teslim konut/villa tasarımı ve Alman **mutfak ve gardırop sistemleri** resmi yetkili bayiliğini sunan mimari tasarım stüdyosudur. Bu projenin içeriği şimdilik Dorya Mimarlık (`https://doryamimarlik.com.tr`) sitesinin zengin mimari portföyü ve kurumsal verileriyle birebir aynı tutulmaktadır.
 
 ## 🌟 Temel Değerler ve Kapsam
 1. **Lüks Konut & Villa Tasarımı:** Konya, Ankara Çankaya, Antalya ve yurt dışında 21 tamamlanmış ikonik proje.
-2. **Alman Nolte Küchen & Möbel Bayiliği:** Klasik çerçeveli ve modern düz kapak serileri, 10 yıl gövde güvencesi, sessiz fren mekanizmaları.
+2. **Alman Mutfak & Gardırop Sistemleri:** Klasik çerçeveli ve modern düz kapak serileri, 10 yıl gövde güvencesi, sessiz fren mekanizmaları.
 3. **Öncesi / Sonrası Dönüşüm:** Eski ve yıpranmış yapıların tam teşekküllü modern mimari yapılara dönüştürülmesi.
 4. **Tasarım Masa & Sandalye Grubu:** İtalyan ve Alman tasarım yemek masaları, ergonomik sandalyeler, koltuk ve sehpalar.
 5. **28+ Kurumsal İnşaat Referansı:** Konya'nın önde gelen inşaat ve müteahhitlik şirketleri ile çözüm ortaklıkları.

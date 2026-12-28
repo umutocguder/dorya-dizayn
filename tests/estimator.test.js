@@ -34,7 +34,7 @@ test('Calculates realistic project timelines based on area and service scope', (
 
   const largeTurnkey = calculateProjectTimeline(450, 'turnkey');
   assert.equal(largeTurnkey.estimatedWeeks, 16);
-  assert.ok(largeTurnkey.phases.some(p => p.title.includes('Nolte Montajı')));
+  assert.ok(largeTurnkey.phases.some(p => p.title.includes('Mutfak Montajı')));
 });
 
 test('Validates a complete architectural inquiry successfully', () => {

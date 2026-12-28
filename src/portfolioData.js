@@ -19,7 +19,7 @@ export const STUDIO_METRICS = {
   yearsExperience: STUDIO_PROFILE.experienceYears,
   completedProjects: DORYA_PROJECTS.length,
   satisfactionRate: "%99.6",
-  germanEngineeringGuarantee: "Nolte Küchen & Möbel Güvencesi",
+  germanEngineeringGuarantee: "Alman Mühendisliği Güvencesi",
   studioPhone: STUDIO_PROFILE.phone,
   studioMobile: STUDIO_PROFILE.whatsapp,
   studioEmail: STUDIO_PROFILE.email,
@@ -43,8 +43,8 @@ export const DESIGN_STYLES = [
   },
   {
     id: "timeless-classic",
-    name: "Zamansız Klasik & Nolte Çerçeveli",
-    nameEn: "Timeless Classic & Nolte Framed",
+    name: "Zamansız Klasik & Çerçeveli",
+    nameEn: "Timeless Classic & Framed",
     description: "Windsor ve Carisma serisi çerçeveli lake kapaklar, pirinç kulplar ve mermer detaylar.",
     descriptionEn: "Windsor and Carisma framed lacquer fronts, brass accents, and marble detailing.",
     badge: "Zarif & Prestijli"
@@ -84,10 +84,10 @@ export const SERVICE_PACKAGES = [
   },
   {
     id: "turnkey",
-    name: "Anahtar Teslim İnşaat, Uygulama & Nolte Montajı",
-    nameEn: "Turnkey Contracting, Execution & Nolte Assembly",
-    description: "Kırım ve yapı işlerinden Alman Nolte mutfak montajına kadar eksiksiz teslim.",
-    descriptionEn: "Complete delivery from structural contracting to official German Nolte kitchen assembly."
+    name: "Anahtar Teslim İnşaat, Uygulama & Mutfak Montajı",
+    nameEn: "Turnkey Contracting, Execution & Kitchen Assembly",
+    description: "Kırım ve yapı işlerinden Alman mutfak montajına kadar eksiksiz teslim.",
+    descriptionEn: "Complete delivery from structural contracting to German kitchen assembly."
   },
   {
     id: "consulting",
@@ -100,7 +100,7 @@ export const SERVICE_PACKAGES = [
 
 export const MATERIAL_EXCELLENCE = [
   {
-    title: "Alman Nolte Mühendisliği",
+    title: "Alman Mutfak Mühendisliği",
     detail: "Sessiz Blum çekmece rayları, parmak izi bırakmayan mat yüzeyler ve 10 yıl gövde garantisi."
   },
   {
@@ -122,7 +122,7 @@ export const PORTFOLIO_PROJECTS = DORYA_PROJECTS.map(proj => ({
   year: proj.year,
   area: proj.category === 'residential' ? 260 : 180,
   materials: proj.category === 'residential' 
-    ? ["Nolte Küchen", "Doğal Meşe", "Mat Lake", "Pirinç"]
+    ? ["Alman Mutfak Sistemi", "Doğal Meşe", "Mat Lake", "Pirinç"]
     : ["Özel Teşhir Ünitesi", "Akustik Panel", "Gizli Aydınlatma"],
   style: "minimalist-modern",
   summary: proj.summary,

@@ -80,9 +80,9 @@ export const CMS_TEXT_GROUPS = [
       { key: 'dustBuildText', label: 'Açılış 3. Sahne Metni' },
       { key: 'dustKitchenTitle', label: 'Açılış 4. Sahne Başlığı' },
       { key: 'dustKitchenText', label: 'Açılış 4. Sahne Metni' },
-      { key: 'dustNolteTitle', label: 'Açılış Son Sahne Başlığı' },
-      { key: 'dustNolteText', label: 'Açılış Son Sahne Metni' },
-      { key: 'dustNolteLink', label: 'Açılış Son Sahne Butonu' },
+      { key: 'dustFinalTitle', label: 'Açılış Son Sahne Başlığı' },
+      { key: 'dustFinalText', label: 'Açılış Son Sahne Metni' },
+      { key: 'dustFinalLink', label: 'Açılış Son Sahne Butonu' },
       { key: 'dustSkip', label: 'Animasyonu Geç Bağlantısı' }
     ]
   },

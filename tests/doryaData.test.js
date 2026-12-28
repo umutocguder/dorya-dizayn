@@ -28,7 +28,7 @@ test('Studio profile contains accurate Dorya Dizayn and Dorya Mimarlik corporate
   assert.equal(STUDIO_PROFILE.phone, '0332 320 00 07');
   assert.equal(STUDIO_PROFILE.email, 'info@doryamimarlik.com.tr');
   assert.ok(STUDIO_PROFILE.address.includes('Meram'));
-  assert.ok(STUDIO_PROFILE.dealership.includes('Nolte'));
+  assert.ok(STUDIO_PROFILE.dealership.includes('Yetkili Bayi'));
 });
 
 test('Studio metrics validate professional standing and project scale', () => {
@@ -64,7 +64,7 @@ test('Project categories cover residential, before-after, commercial, and concep
   assert.ok(ids.includes('concept'));
 });
 
-test('Product collections include Nolte Küchen, Nolte Möbel, Trend and Table-Chairs', () => {
+test('Product collections include kitchens, wardrobes, Trend and Table-Chairs', () => {
   assert.equal(PRODUCT_COLLECTIONS.length, 4);
   const kuchen = PRODUCT_COLLECTIONS.find(p => p.id === 'nolte-kuchen');
   assert.ok(kuchen);
