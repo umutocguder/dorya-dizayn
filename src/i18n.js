@@ -38,7 +38,7 @@ export const TRANSLATIONS = {
     subCollTrend: "Trend Küchen",
     subCollTable: "Masa & Sandalye Grubu",
     subAboutManifesto: "Stüdyo & Manifesto",
-    subAboutPress: "Basında Biz & Sertifikalar",
+    subAboutPress: "Dergiler & Sertifikalar",
     subAboutRefs: "Kurumsal Referanslar (28+)",
     subContactWizard: "Keşif Sihirbazı",
     subContactShowroom: "Meram Showroom & Harita",
@@ -135,11 +135,11 @@ export const TRANSLATIONS = {
     collTitle: "Mutfak & Yaşam Alanı Koleksiyonları",
     collSubtitle: "Dorya Dizayn projelerinde kullandığımız ve Meram showroomumuzda yetkili satışını sunduğumuz Alman mutfak ve gardırop sistemleri ile seçkin tasarım mobilya serileri.",
 
-    mediaEyebrow: "Basında Dorya Dizayn & Tescil",
-    mediaTitle: "Basında Biz & Sertifikalarımız",
-    mediaSubtitle: "Dorya Dizayn'ın 25 yılı aşkın tasarım başarılarını belgeleyen tescil sertifikalarımız ve ulusal/yerel basında yer alan röportajlarımız.",
-    tabPress: "Basında Biz (9 Haber)",
-    tabCerts: "Sertifikalarımız (7 Belge)",
+    mediaEyebrow: "Dergiler & Belgeler",
+    mediaTitle: "Dergilerde Koleksiyonlarımız & Sertifikalar",
+    mediaSubtitle: "Dorya Mimarlık'ın ve üreticinin geçmiş yıllara ait belgeleri ile koleksiyonların yer aldığı dergi sayfaları.",
+    tabPress: "Dergilerden (9)",
+    tabCerts: "Belgeler (7)",
 
     refEyebrow: "İş Ortaklarımız",
     refTitle: "Kurumsal Referanslarımız",
@@ -200,6 +200,7 @@ export const TRANSLATIONS = {
     footerLegalLinks: "Yasal Bilgiler",
     footerBrandIdentity: "Kurumsal Kimlik & Logolar",
     legalKvkk: "KVKK Aydınlatma Metni",
+    formPrivacyNote: "Bilgileriniz talebinizi yanıtlamak için işlenir; gönderince WhatsApp açılır.",
     legalPrivacy: "Gizlilik Politikası",
     legalNotice: "Yasal Bildirimler",
     footerContact: "İletişim",
@@ -298,6 +299,7 @@ export const TRANSLATIONS = {
     studioToWizardBtn: "Keşif Sihirbazına Aktar",
     studioWebglFallback: "Tarayıcınızda 3D WebGL desteği başlatılamadı. Lütfen güncel bir tarayıcı ile deneyin.",
     inquirySentToast: "Talebiniz stüdyomuza kaydedildi, WhatsApp üzerinden devam ediliyor.",
+    inquiryNotSavedToast: "Talebiniz kaydedilemedi. Lütfen açılan WhatsApp mesajını gönderin.",
     footerAdminLink: "Yönetim Paneli"
   },
 
@@ -313,7 +315,7 @@ export const TRANSLATIONS = {
     navProjects: "Projects",
     navBeforeAfter: "Before / After",
     navCollections: "Collections",
-    navPress: "Press & Awards",
+    navPress: "Magazines & Certificates",
     navReferences: "References",
     navContact: "Contact",
     sub3dHome: "Design Your 3D Home",
@@ -330,7 +332,7 @@ export const TRANSLATIONS = {
     subCollTrend: "Trend Küchen",
     subCollTable: "Tables & Seating",
     subAboutManifesto: "Studio & Manifesto",
-    subAboutPress: "Press & Certificates",
+    subAboutPress: "Magazines & Certificates",
     subAboutRefs: "Corporate Partners (28+)",
     subContactWizard: "Consultation Wizard",
     subContactShowroom: "Meram Showroom & Map",
@@ -427,11 +429,11 @@ export const TRANSLATIONS = {
     collTitle: "Kitchen & Living Space Collections",
     collSubtitle: "German kitchen and wardrobe systems and curated designer furniture lines available directly through our Meram showroom.",
 
-    mediaEyebrow: "Press Features & Official Certifications",
-    mediaTitle: "In The Press & Official Certifications",
-    mediaSubtitle: "Official certificates of excellence and national/international press features documenting over 25 years of design distinction.",
-    tabPress: "In The Press (9 Features)",
-    tabCerts: "Certificates (7 Documents)",
+    mediaEyebrow: "Magazines & Certifications",
+    mediaTitle: "Our Collections in Magazines & Certificates",
+    mediaSubtitle: "Past certificates of Dorya Mimarlık and the manufacturer, with magazine pages featuring the collections we offer.",
+    tabPress: "From Magazines (9)",
+    tabCerts: "Documents (7)",
 
     refEyebrow: "Corporate Partners",
     refTitle: "Our Corporate References",
@@ -492,6 +494,7 @@ export const TRANSLATIONS = {
     footerLegalLinks: "Legal & Compliance",
     footerBrandIdentity: "Brand Identity & Logos",
     legalKvkk: "KVKK Privacy Notice",
+    formPrivacyNote: "Your details are used to answer your request; WhatsApp opens when you send.",
     legalPrivacy: "Privacy Policy",
     legalNotice: "Legal Disclosures",
     footerContact: "Contact",
@@ -590,6 +593,7 @@ export const TRANSLATIONS = {
     studioToWizardBtn: "Transfer to Consultation Wizard",
     studioWebglFallback: "WebGL 3D rendering could not be initialized on this browser.",
     inquirySentToast: "Your request was recorded by our studio, opening WhatsApp now.",
+    inquiryNotSavedToast: "Your request could not be saved. Please send the WhatsApp message that opened.",
     footerAdminLink: "Admin Panel"
   }
 };
@@ -637,14 +641,13 @@ export async function detectGeoCountryAsync(timeoutMs = 1200) {
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
     
-    const res = await fetch('https://get.geojs.io/v1/ip/country.json', {
+    const res = await fetch('/cdn-cgi/trace', {
       signal: controller ? controller.signal : undefined
     });
     if (timeoutId) clearTimeout(timeoutId);
     
     if (res.ok) {
-      const data = await res.json();
-      return data.country || null;
+      return (await res.text()).match(/^loc=([A-Z]{2})$/m)?.[1] || null;
     }
   } catch (_) {
   }

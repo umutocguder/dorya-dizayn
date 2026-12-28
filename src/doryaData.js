@@ -463,25 +463,25 @@ export const PRODUCT_COLLECTIONS = [
 ];
 
 export const CERTIFICATES = [
-  { id: 1, title: "Yetkili Bayilik Sertifikası", image: "assets/images/sertifikalar/1.webp" },
-  { id: 2, title: "TSE ve Kalite Standartları Tescili", image: "assets/images/sertifikalar/2.webp" },
-  { id: 3, title: "İç Mimari Mesleki Yeterlilik Belgesi", image: "assets/images/sertifikalar/3.webp" },
-  { id: 4, title: "Uluslararası Tasarım ve Ürün Sertifikası", image: "assets/images/sertifikalar/4.webp" },
-  { id: 5, title: "Eurodecor Bayilik ve Başarı Belgesi", image: "assets/images/sertifikalar/5.webp" },
-  { id: 6, title: "Mimari Proje Uygulama Başarı Ödülü", image: "assets/images/sertifikalar/6.webp" },
-  { id: 7, title: "Yetkili Servis ve Montaj Güvence Belgesi", image: "assets/images/sertifikalar/7.webp" }
+  { id: 1, title: "ISO 14001:2015 Çevre Yönetimi, 2017–2018", image: "assets/images/sertifikalar/1.webp" },
+  { id: 2, title: "OHSAS 18001:2007 İş Sağlığı ve Güvenliği, 2017–2018", image: "assets/images/sertifikalar/2.webp" },
+  { id: 3, title: "EBRD İş Dünyasında Kadın Programı, Aralık 2017", image: "assets/images/sertifikalar/3.webp" },
+  { id: 4, title: "Üreticinin Çevre Taahhüdü (FSC ve PEFC)", image: "assets/images/sertifikalar/4.webp" },
+  { id: 5, title: "Üreticinin LGA Ürün Güvenliği Belgesi, 1992", image: "assets/images/sertifikalar/5.webp" },
+  { id: 6, title: "Üreticinin PEFC Orman Belgesi, 2015–2018", image: "assets/images/sertifikalar/6.webp" },
+  { id: 7, title: "Üreticinin FSC Orman Belgesi, 2015–2018", image: "assets/images/sertifikalar/7.webp" }
 ];
 
 export const PRESS_FEATURES = [
-  { id: 1, title: "Dorya Dizayn ile Mekanlara Sanatsal Dokunuş", source: "Yerel & Ulusal Basın", image: "assets/images/basinda-biz/1.webp" },
-  { id: 2, title: "Mimar Aysun Özçelik: Başarı ve Cesaret Dolu Bir Kariyer", source: "İş Dünyası Dergisi", image: "assets/images/basinda-biz/2.webp" },
+  { id: 1, title: "Tasarım +İçmimarlık, Nisan 2013", source: "Tasarım +İçmimarlık", image: "assets/images/basinda-biz/1.webp" },
+  { id: 2, title: "Alem Dekor Dergisi İlanı", source: "Alem Dekor", image: "assets/images/basinda-biz/2.webp" },
   { id: 3, title: "Banyo Mutfak Dergisi, Aralık 2013 – Ocak 2014", source: "Banyo Mutfak", image: "assets/images/basinda-biz/3.webp" },
-  { id: 4, title: "Lüks Konutlarda Fonksiyonel Mutfak Çözümleri", source: "Yaşam Dergisi", image: "assets/images/basinda-biz/4.webp" },
-  { id: 5, title: "Dorya Dizayn Meram Showroom Açılışı", source: "Haber Bülteni", image: "assets/images/basinda-biz/5.webp" },
-  { id: 6, title: "Yenilikçi İç Mimari Akımlar ve Villa Uygulamaları", source: "Tasarım Vizyonu", image: "assets/images/basinda-biz/6.webp" },
-  { id: 7, title: "Geleceğin Yaşam Alanları ve Estetik Yaklaşımlar", source: "Basın Yansımaları", image: "assets/images/basinda-biz/7.webp" },
-  { id: 8, title: "Konutlarda Malzeme Seçimi ve Akıllı Depolama", source: "Tasarım Dergisi", image: "assets/images/basinda-biz/8.webp" },
-  { id: 9, title: "Dorya Dizayn Sektörde 15. Yılını Kutluyor", source: "Ekonomi & Sektör", image: "assets/images/basinda-biz/9.webp" }
+  { id: 4, title: "Evim Dergisi Dekorasyon Sayfaları", source: "Evim", image: "assets/images/basinda-biz/4.webp" },
+  { id: 5, title: "Mutfak Koleksiyonu İlanı", source: "Dergi ilanı", image: "assets/images/basinda-biz/5.webp" },
+  { id: 6, title: "Dekorasyon Sayfaları, Ocak 2017", source: "Dergi tanıtımı", image: "assets/images/basinda-biz/6.webp" },
+  { id: 7, title: "Ada Mutfak İlanı", source: "Dergi ilanı", image: "assets/images/basinda-biz/7.webp" },
+  { id: 8, title: "Quality of Magazine, Aralık 2017", source: "Quality of Magazine", image: "assets/images/basinda-biz/8.webp" },
+  { id: 9, title: "Exclusive Homes and Decor Stil Notu", source: "Exclusive Homes and Decor", image: "assets/images/basinda-biz/9.webp" }
 ];
 
 export const REFERENCES = [

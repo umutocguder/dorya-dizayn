@@ -3870,3 +3870,6 @@ a.about-badge:hover {
   .header-inner .brand-wrap { gap: 8px; min-width: 0; }
   .header-inner .brand-title { font-size: 0.92rem; letter-spacing: 0.8px; }
 }
+
+.form-privacy { margin: 0 0 14px; color: var(--text-muted); font-size: 0.82rem; line-height: 1.6; }
+.form-privacy a { color: var(--gold-primary); text-decoration: underline; }

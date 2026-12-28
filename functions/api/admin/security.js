@@ -74,7 +74,7 @@ export async function onRequestPost(context) {
 
     if (!curValid) {
       context.waitUntil(logCloudAudit('security_audit_logs', 'admin_password_change_denied', {}));
-      return jsonResponse({ ok: false, error: 'Mevcut parola hatalı.' }, 401);
+      return jsonResponse({ ok: false, error: 'Mevcut parola hatalı.' }, 400);
     }
 
     const { hash, salt } = await hashPasswordPbkdf2(newPassword);

@@ -369,7 +369,7 @@ function renderInquiries() {
   }
 
   const statusLabels = { new: 'Yeni', contacted: 'Görüşüldü', quoted: 'Teklif Verildi', archived: 'Arşiv' };
-  const sourceLabels = { wizard: 'Keşif Sihirbazı', contact_form: 'İletişim Formu', '3d_studio': '3D Oda Stüdyosu' };
+  const sourceLabels = { wizard: 'Keşif Sihirbazı', contact: 'İletişim Formu', studio3d: '3D Oda Stüdyosu' };
 
   listEl.innerHTML = items.map(item => `
     <div class="cms-card" data-inq-id="${esc(item.id)}">

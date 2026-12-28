@@ -21,6 +21,7 @@ import {
 import { onRequestGet as getChallenge } from '../functions/api/admin/challenge.js';
 import { onRequestPost as login } from '../functions/api/admin/login.js';
 import { onRequestGet as getSession } from '../functions/api/admin/session.js';
+import { onRequestPost as sendInquiry } from '../functions/api/inquiries.js';
 import { solveLoginChallenge } from '../yonetim/loginChallenge.js';
 
 const ORIGIN = 'https://panel.test';
@@ -43,10 +44,10 @@ async function solve(env) {
   return { challenge, nonce: await solveLoginChallenge(challenge, difficulty) };
 }
 
-function postLogin(env, body) {
+function postLogin(env, body, ip = '192.0.2.1') {
   const request = new Request(`${ORIGIN}/api/admin/login`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Origin: ORIGIN },
+    headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'CF-Connecting-IP': ip },
     body: JSON.stringify(body)
   });
   return login({ request, env, waitUntil: () => {} });
@@ -95,12 +96,36 @@ test('a challenge token is not accepted as an admin session', async () => {
   assert.equal((await requireAdmin({ request: withCookie(challenge), env })).ok, false);
 });
 
-test('five wrong passwords lock the login', async () => {
+test('five wrong passwords lock the account for every address, for 15 minutes', async (t) => {
   const env = createEnv();
   const statuses = [];
-  for (let i = 0; i < 5; i += 1) statuses.push((await postLogin(env, { password: 'wrong', ...(await solve(env)) })).status);
+  for (let i = 1; i <= 5; i += 1) {
+    statuses.push((await postLogin(env, { password: 'wrong', ...(await solve(env)) }, `192.0.2.${i}`)).status);
+  }
   assert.deepEqual(statuses, [401, 401, 401, 401, 429]);
-  assert.equal((await postLogin(env, { password: env.ADMIN_PASSWORD, ...(await solve(env)) })).status, 429);
+  assert.equal((await postLogin(env, { password: env.ADMIN_PASSWORD, ...(await solve(env)) }, '192.0.2.99')).status, 429);
+
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 16 * 60 * 1000 });
+  assert.equal((await postLogin(env, { password: 'wrong', ...(await solve(env)) })).status, 401);
+  assert.equal((await postLogin(env, { password: env.ADMIN_PASSWORD, ...(await solve(env)) })).status, 200);
+});
+
+test('inquiries are limited per address and refused from other sites', async () => {
+  const env = createEnv();
+  const send = (ip, origin = ORIGIN) => sendInquiry({
+    env,
+    waitUntil: () => {},
+    request: new Request(`${ORIGIN}/api/inquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': ip },
+      body: JSON.stringify({ source: 'contact', clientName: 'Test' })
+    })
+  });
+  const statuses = [];
+  for (let i = 0; i < 6; i += 1) statuses.push((await send('192.0.2.1')).status);
+  assert.deepEqual(statuses, [201, 201, 201, 201, 201, 429]);
+  assert.equal((await send('192.0.2.2')).status, 201);
+  assert.equal((await send('192.0.2.3', 'https://other.test')).status, 403);
 });
 
 test('sessions last 30 minutes and are extended while the panel is used', async (t) => {

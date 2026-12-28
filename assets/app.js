@@ -778,8 +778,7 @@ function initConsultationWizard() {
         ...validation.sanitized,
         notes,
         website: hpVal
-      });
-      showSiteToast(t('inquirySentToast', currentLang), 'success');
+      }).then(({ ok }) => showSiteToast(t(ok ? 'inquirySentToast' : 'inquiryNotSavedToast', currentLang), ok ? 'success' : 'error'));
 
       const url = buildWhatsAppConsultationUrl({
         ...validation.sanitized,
@@ -820,12 +819,11 @@ function initContactForm() {
 
       const hpVal = document.getElementById('directWebsite')?.value || '';
       submitInquiryRecord({
-        source: 'contact_form',
+        source: 'contact',
         ...validation.sanitized,
         notes: message,
         website: hpVal
-      });
-      showSiteToast(t('inquirySentToast', currentLang), 'success');
+      }).then(({ ok }) => showSiteToast(t(ok ? 'inquirySentToast' : 'inquiryNotSavedToast', currentLang), ok ? 'success' : 'error'));
 
       const url = buildWhatsAppConsultationUrl({
         ...validation.sanitized,

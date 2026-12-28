@@ -1226,7 +1226,7 @@ export function initRoomStudio() {
         itemCount: summary.itemCount
       });
       submitInquiryRecord({
-        source: '3d_studio',
+        source: 'studio3d',
         clientName: lang === 'en' ? '3D Studio Client' : '3D Stüdyo Müşterisi',
         phone: '',
         city: 'Konya',
