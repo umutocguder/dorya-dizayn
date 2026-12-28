@@ -15,6 +15,7 @@ import {
   ROOM_TYPES_FOR_ADMIN,
   PROJECT_CATEGORIES_FOR_ADMIN
 } from '/yonetim/cmsFields.js';
+import { solveLoginChallenge } from '/yonetim/loginChallenge.js';
 
 const state = {
   session: null,
@@ -79,6 +80,7 @@ async function api(url, opts = {}) {
 }
 
 function showAuthGate(errorMsg = '') {
+  document.getElementById('adminModal').hidden = true;
   document.getElementById('appShell').hidden = true;
   document.getElementById('loginView').hidden = false;
   const errEl = document.getElementById('loginError');
@@ -93,6 +95,23 @@ function showAuthGate(errorMsg = '') {
 function showAppShell() {
   document.getElementById('loginView').hidden = true;
   document.getElementById('appShell').hidden = false;
+  document.getElementById('adminModal').hidden = !document.getElementById('modalBody').innerHTML;
+}
+
+/* ==================== SESSION KEEP-ALIVE ==================== */
+const KEEP_ALIVE_MS = 5 * 60 * 1000;
+let usedSinceRenewal = false;
+
+function startSessionKeepAlive() {
+  for (const type of ['pointerdown', 'keydown']) {
+    document.addEventListener(type, () => { usedSinceRenewal = true; }, { passive: true });
+  }
+  setInterval(async () => {
+    if (!usedSinceRenewal || document.getElementById('appShell').hidden) return;
+    usedSinceRenewal = false;
+    const sess = await api('/api/admin/session').catch(() => null);
+    if (sess?.ok && !sess.authenticated) showAuthGate('Oturum süresi doldu. Tekrar giriş yapın.');
+  }, KEEP_ALIVE_MS);
 }
 
 /* ==================== MODAL & MEDIA PICKER ==================== */
@@ -310,7 +329,7 @@ async function loadAllData() {
   if (studioRes.ok) state.dbStudioItems = studioRes.studioItems || [];
   if (inqRes.ok) state.inquiries = inqRes.inquiries || [];
   if (mediaRes.ok) state.media = mediaRes.assets || [];
-  if (sessRes.ok) state.session = sessRes;
+  if (sessRes.authenticated) state.session = sessRes;
 
   renderAll();
 }
@@ -1332,17 +1351,30 @@ async function init() {
     const errEl = document.getElementById('loginError');
     errEl.hidden = true;
     const btn = document.getElementById('loginBtn');
+    const btnLabel = btn.textContent;
     btn.disabled = true;
+    btn.textContent = 'Doğrulanıyor…';
 
-    const res = await api('/api/admin/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        password: document.getElementById('loginPassword').value,
-        website: document.getElementById('loginWebsite').value
-      })
-    });
+    let res;
+    try {
+      const gate = await api('/api/admin/challenge');
+      res = gate.ok
+        ? await api('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            password: document.getElementById('loginPassword').value,
+            website: document.getElementById('loginWebsite').value,
+            challenge: gate.challenge,
+            nonce: await solveLoginChallenge(gate.challenge, gate.difficulty)
+          })
+        })
+        : gate;
+    } catch {
+      res = { ok: false, error: 'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.' };
+    }
     btn.disabled = false;
+    btn.textContent = btnLabel;
 
     if (!res.ok) {
       errEl.textContent = res.error || 'Giriş başarısız.';
@@ -1352,11 +1384,13 @@ async function init() {
 
     document.getElementById('loginPassword').value = '';
     showAppShell();
-    loadAllData();
+    if (!state.session) loadAllData();
   });
 
   document.getElementById('logoutBtn').addEventListener('click', async () => {
     await api('/api/admin/logout', { method: 'POST' });
+    closeModal();
+    state.session = null;
     showAuthGate();
   });
 
@@ -1555,6 +1589,7 @@ async function init() {
     loadAllData();
   });
 
+  startSessionKeepAlive();
   const sess = await api('/api/admin/session');
   if (sess.ok && sess.authenticated) {
     showAppShell();

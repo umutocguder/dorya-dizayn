@@ -107,6 +107,10 @@ export async function ensureDoryaCmsSchema(db) {
       failed_count INTEGER NOT NULL DEFAULT 0,
       locked_until TEXT NOT NULL DEFAULT '',
       last_attempt_at TEXT NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS login_challenges (
+      id TEXT PRIMARY KEY,
+      expires_at INTEGER NOT NULL
     )`
   ];
   for (const sql of statements) {

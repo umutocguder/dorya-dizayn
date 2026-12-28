@@ -19,6 +19,7 @@ import {
   verifySameOrigin
 } from '../../_lib/doryaAdminUtils.js';
 import { ensureDoryaCmsSchema } from '../../_lib/doryaCmsUtils.js';
+import { consumeLoginChallenge } from '../../_lib/loginChallenge.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -81,6 +82,10 @@ export async function onRequestPost(context) {
         }
       }
     } catch {}
+  }
+
+  if (!(await consumeLoginChallenge(env, body?.challenge, body?.nonce))) {
+    return jsonResponse({ ok: false, error: 'Güvenlik doğrulaması geçersiz. Tekrar deneyin.' }, 400);
   }
 
   const candidate = String(body?.password || '');
