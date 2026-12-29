@@ -7,7 +7,8 @@
 const FIREBASE_PROJECT_ID = 'hopem-software-cloud';
 const FIRESTORE_BASE_URL = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 export const COOKIE_NAME = 'dorya_admin';
-export const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
+export const SESSION_TTL_SECONDS = 30 * 60;
+export const SESSION_MAX_AGE_SECONDS = 12 * 60 * 60;
 export const MAX_FAILED_ATTEMPTS = 5;
 export const LOCKOUT_MINUTES = 15;
 
@@ -133,12 +134,9 @@ async function importHmacKey(secret) {
   );
 }
 
-export async function signSessionToken(payload, secret) {
-  const body = {
-    ...payload,
-    iat: Math.floor(Date.now() / 1000),
-    exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS
-  };
+export async function signSessionToken(payload, secret, ttlSeconds = SESSION_TTL_SECONDS) {
+  const now = Math.floor(Date.now() / 1000);
+  const body = { ...payload, iat: now, exp: now + ttlSeconds };
   const data = toBase64Url(new TextEncoder().encode(JSON.stringify(body)));
   const key = await importHmacKey(secret);
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data));
@@ -175,6 +173,18 @@ export function buildSessionCookie(token, request, maxAge = SESSION_TTL_SECONDS)
   ];
   if (isHttps) parts.push('Secure');
   return parts.join('; ');
+}
+
+/**
+ * Extends an active session, never past SESSION_MAX_AGE_SECONDS after the original sign-in.
+ */
+export async function renewSessionCookie(session, request, secret) {
+  const startedAt = Number(session.startedAt || session.iat);
+  const remaining = startedAt + SESSION_MAX_AGE_SECONDS - Math.floor(Date.now() / 1000);
+  const ttl = Math.min(SESSION_TTL_SECONDS, remaining);
+  if (!(ttl > 0)) return null;
+  const token = await signSessionToken({ role: 'admin', sv: Number(session.sv || 1), startedAt }, secret, ttl);
+  return buildSessionCookie(token, request, ttl);
 }
 
 export function getSessionSecret(env) {

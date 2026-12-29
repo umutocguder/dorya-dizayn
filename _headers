@@ -4,6 +4,8 @@
   X-XSS-Protection: 1; mode=block
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
   Cache-Control: no-cache, must-revalidate
 
 /yonetim/*
@@ -19,3 +21,8 @@
 /kurumsal-kimlik/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache, must-revalidate
+
+/assets/images/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+

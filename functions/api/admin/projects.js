@@ -35,6 +35,8 @@ export async function onRequestPost(context) {
   const now = new Date().toISOString();
 
   if (body?.action === 'restore' && body?.id) {
+    await env.DB.prepare("DELETE FROM cms_projects WHERE id = ? AND is_deleted = 1 AND title = id AND summary = '' AND cover_image = ''")
+      .bind(String(body.id)).run();
     await env.DB.prepare('UPDATE cms_projects SET is_deleted = 0, updated_at = ? WHERE id = ?')
       .bind(now, String(body.id)).run();
     context.waitUntil(logCloudAudit('telemetry_logs', 'admin_project_restored', { id: body.id }));

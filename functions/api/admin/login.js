@@ -12,13 +12,16 @@ import {
   getSessionSecret,
   jsonResponse,
   logCloudAudit,
-  sha256Hex,
   signSessionToken,
   timingSafeEqual,
   verifyPbkdf2Password,
   verifySameOrigin
 } from '../../_lib/doryaAdminUtils.js';
 import { ensureDoryaCmsSchema } from '../../_lib/doryaCmsUtils.js';
+import { consumeLoginChallenge } from '../../_lib/loginChallenge.js';
+import { getLockSeconds, hashClientIp, registerAttempt } from '../../_lib/rateLimit.js';
+
+const ACCOUNT_KEY = 'account:admin';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -54,33 +57,24 @@ export async function onRequestPost(context) {
     await ensureDoryaCmsSchema(db);
   }
 
-  const rawIp = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'local';
-  const ipHash = await sha256Hex(`${rawIp}:${secret}`);
-  const now = new Date();
-  const nowIso = now.toISOString();
+  const lockKeys = [await hashClientIp(request, env), ACCOUNT_KEY];
+  const retrySec = db ? Math.max(...await Promise.all(lockKeys.map((key) => getLockSeconds(db, key)))) : 0;
+  if (retrySec > 0) {
+    context.waitUntil(
+      logCloudAudit('security_audit_logs', 'admin_login_locked_attempt', {
+        retrySec,
+        country: request.cf?.country || 'unknown'
+      })
+    );
+    return jsonResponse(
+      { ok: false, error: `Çok fazla hatalı deneme. ${Math.ceil(retrySec / 60)} dakika sonra tekrar deneyin.` },
+      429,
+      { 'Retry-After': String(retrySec) }
+    );
+  }
 
-  // Check rate-limit lockout in D1
-  if (db) {
-    try {
-      const attempt = await db.prepare('SELECT failed_count, locked_until FROM login_attempts WHERE ip_hash = ?').bind(ipHash).first();
-      if (attempt?.locked_until) {
-        const lockDate = new Date(attempt.locked_until);
-        if (lockDate.getTime() > now.getTime()) {
-          const retrySec = Math.ceil((lockDate.getTime() - now.getTime()) / 1000);
-          context.waitUntil(
-            logCloudAudit('security_audit_logs', 'admin_login_locked_attempt', {
-              retrySec,
-              country: request.cf?.country || 'unknown'
-            })
-          );
-          return jsonResponse(
-            { ok: false, error: `Çok fazla hatalı deneme. ${Math.ceil(retrySec / 60)} dakika sonra tekrar deneyin.` },
-            429,
-            { 'Retry-After': String(retrySec) }
-          );
-        }
-      }
-    } catch {}
+  if (!(await consumeLoginChallenge(env, body?.challenge, body?.nonce))) {
+    return jsonResponse({ ok: false, error: 'Güvenlik doğrulaması geçersiz. Tekrar deneyin.' }, 400);
   }
 
   const candidate = String(body?.password || '');
@@ -95,23 +89,8 @@ export async function onRequestPost(context) {
 
   if (!authenticated) {
     let locked = false;
-    if (db) {
-      try {
-        const cur = await db.prepare('SELECT failed_count FROM login_attempts WHERE ip_hash = ?').bind(ipHash).first();
-        const nextCount = Number(cur?.failed_count || 0) + 1;
-        const lockUntil = nextCount >= MAX_FAILED_ATTEMPTS
-          ? new Date(now.getTime() + LOCKOUT_MINUTES * 60 * 1000).toISOString()
-          : '';
-        locked = Boolean(lockUntil);
-        await db.prepare(`
-          INSERT INTO login_attempts (ip_hash, failed_count, locked_until, last_attempt_at)
-          VALUES (?, ?, ?, ?)
-          ON CONFLICT(ip_hash) DO UPDATE SET
-            failed_count = excluded.failed_count,
-            locked_until = excluded.locked_until,
-            last_attempt_at = excluded.last_attempt_at
-        `).bind(ipHash, nextCount, lockUntil, nowIso).run();
-      } catch {}
+    for (const key of db ? lockKeys : []) {
+      locked = await registerAttempt(db, key, MAX_FAILED_ATTEMPTS, LOCKOUT_MINUTES) || locked;
     }
 
     context.waitUntil(
@@ -130,7 +109,7 @@ export async function onRequestPost(context) {
   // Clear failed attempt counter on success
   if (db) {
     try {
-      await db.prepare('DELETE FROM login_attempts WHERE ip_hash = ?').bind(ipHash).run();
+      await db.prepare('DELETE FROM login_attempts WHERE ip_hash IN (?, ?)').bind(...lockKeys).run();
     } catch {}
   }
 

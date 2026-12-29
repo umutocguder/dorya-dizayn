@@ -24,25 +24,28 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/assets/style.css?v=4.1.1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/style.css?v=4.2.0">
   <script type="importmap">
   {
     "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-      "/src/doryaData.js": "/src/doryaData.js?v=4.1.0",
-      "/src/portfolioData.js": "/src/portfolioData.js?v=4.1.0",
-      "/src/siteCms.js": "/src/siteCms.js?v=4.1.0",
-      "/src/i18n.js": "/src/i18n.js?v=4.1.0",
-      "/src/portfolioModal.js": "/src/portfolioModal.js?v=4.1.0",
-      "/src/projectEstimator.js": "/src/projectEstimator.js?v=4.1.0",
-      "/src/whatsappConsultant.js": "/src/whatsappConsultant.js?v=4.1.0",
-      "/src/roomPlannerEngine.js": "/src/roomPlannerEngine.js?v=4.1.0",
-      "/src/roomStudioUi.js": "/src/roomStudioUi.js?v=4.1.0",
-      "/src/room2dBlueprint.js": "/src/room2dBlueprint.js?v=4.1.0",
-      "/src/room3dViewport.js": "/src/room3dViewport.js?v=4.1.0",
-      "/src/telemetry/firebaseConfig.js": "/src/telemetry/firebaseConfig.js?v=4.1.0",
-      "/src/telemetry/logger.js": "/src/telemetry/logger.js?v=4.1.0"
+      "/src/doryaData.js": "/src/doryaData.js?v=4.2.0",
+      "/src/portfolioData.js": "/src/portfolioData.js?v=4.2.0",
+      "/src/siteCms.js": "/src/siteCms.js?v=4.2.0",
+      "/src/i18n.js": "/src/i18n.js?v=4.2.0",
+      "/src/portfolioModal.js": "/src/portfolioModal.js?v=4.2.0",
+      "/src/projectEstimator.js": "/src/projectEstimator.js?v=4.2.0",
+      "/src/whatsappConsultant.js": "/src/whatsappConsultant.js?v=4.2.0",
+      "/src/roomPlannerEngine.js": "/src/roomPlannerEngine.js?v=4.2.0",
+      "/src/roomStudioUi.js": "/src/roomStudioUi.js?v=4.2.0",
+      "/src/room2dBlueprint.js": "/src/room2dBlueprint.js?v=4.2.0",
+      "/src/room3dViewport.js": "/src/room3dViewport.js?v=4.2.0",
+      "/src/telemetry/firebaseConfig.js": "/src/telemetry/firebaseConfig.js?v=4.2.0",
+      "/src/telemetry/logger.js": "/src/telemetry/logger.js?v=4.2.0"
     }
   }
   </script>
@@ -60,7 +63,7 @@
           <div class="nav-submenu">
             <a href="/3d-studyo/" class="nav-sub-link" data-i18n="sub3dHome">3D Evinizi Düzenleyin</a>
             <a href="/3d-studyo/?room=open-plan" class="nav-sub-link" data-i18n="sub3dOpenPlan">Açık Plan Ev & Yaşam</a>
-            <a href="/3d-studyo/?room=kitchen" class="nav-sub-link" data-i18n="sub3dKitchen">Nolte Mutfak Planla</a>
+            <a href="/3d-studyo/?room=kitchen" class="nav-sub-link" data-i18n="sub3dKitchen">Mutfak Planla</a>
             <a href="/3d-studyo/?room=villa-floor" class="nav-sub-link" data-i18n="sub3dVilla">Villa Tam Kat Tasarımı</a>
             <a href="/3d-studyo/?auto=1" class="nav-sub-link" data-i18n="sub3dAuto">Otomatik Oda Dizaynı</a>
           </div>
@@ -77,8 +80,8 @@
         <div class="nav-item">
           <a href="/koleksiyonlar/" class="nav-link nav-link--has-sub"><span data-i18n="navCollections">Koleksiyonlar</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
           <div class="nav-submenu">
-            <a href="/koleksiyonlar/?brand=nolte-kuchen" class="nav-sub-link" data-i18n="subCollKuechen">Nolte Küchen</a>
-            <a href="/koleksiyonlar/?brand=nolte-mobel" class="nav-sub-link" data-i18n="subCollMobel">Nolte Möbel</a>
+            <a href="/koleksiyonlar/?brand=nolte-kuchen" class="nav-sub-link" data-i18n="subCollKuechen">Mutfak Sistemleri</a>
+            <a href="/koleksiyonlar/?brand=nolte-mobel" class="nav-sub-link" data-i18n="subCollMobel">Gardırop Sistemleri</a>
             <a href="/koleksiyonlar/?brand=trend-kuchen" class="nav-sub-link" data-i18n="subCollTrend">Trend Küchen</a>
             <a href="/koleksiyonlar/?brand=masa-sandalye" class="nav-sub-link" data-i18n="subCollTable">Masa & Sandalye Grubu</a>
           </div>
@@ -87,7 +90,7 @@
           <a href="/hakkimizda/" class="nav-link nav-link--has-sub"><span data-i18n="navAbout">Hakkımızda</span><svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
           <div class="nav-submenu">
             <a href="/hakkimizda/" class="nav-sub-link" data-i18n="subAboutManifesto">Stüdyo & Manifesto</a>
-            <a href="/hakkimizda/#basin-sertifika" class="nav-sub-link" data-i18n="subAboutPress">Basında Biz & Sertifikalar</a>
+            <a href="/hakkimizda/#basin-sertifika" class="nav-sub-link" data-i18n="subAboutPress">Dergiler & Sertifikalar</a>
             <a href="/hakkimizda/#referanslar" class="nav-sub-link" data-i18n="subAboutRefs">Kurumsal Referanslar (28+)</a>
             <a href="/kurumsal-kimlik/" class="nav-sub-link" data-i18n="footerBrandIdentity">Kurumsal Kimlik & Logolar</a>
             <a href="/yonetim/" class="nav-sub-link" data-i18n="footerAdminLink">Yönetim Paneli</a>
@@ -171,7 +174,7 @@
               </div>
               <div class="studio-sidebar-pane" data-tab-panel="catalog">
                 <div class="studio-catalog-header">
-                  <h4 data-i18n="studioCatalogHeading">Nolte Mutfak & Dorya Mobilya Kataloğu</h4>
+                  <h4 data-i18n="studioCatalogHeading">Mutfak & Dorya Mobilya Kataloğu</h4>
                   <p data-i18n="studioCatalogHint">Eklemek için tıklayın veya 3D sahneye sürükleyip bırakın.</p>
                   <div class="studio-cat-filters" id="studioCatalogFilters"></div>
                 </div>
@@ -191,7 +194,7 @@
                 <div class="studio-pane-block studio-selects-stack">
                   <div class="studio-select-field"><label for="studioFloorSelect" class="studio-label" data-i18n="studioFloorLabel">Zemin Kaplaması</label><select id="studioFloorSelect" class="studio-select"></select></div>
                   <div class="studio-select-field"><label for="studioWallSelect" class="studio-label" data-i18n="studioWallLabel">Duvar Dokusu</label><select id="studioWallSelect" class="studio-select"></select></div>
-                  <div class="studio-select-field"><label for="studioCabinetSelect" class="studio-label" data-i18n="studioCabinetLabel">Nolte Dolap Rengi</label><select id="studioCabinetSelect" class="studio-select"></select></div>
+                  <div class="studio-select-field"><label for="studioCabinetSelect" class="studio-label" data-i18n="studioCabinetLabel">Dolap Rengi</label><select id="studioCabinetSelect" class="studio-select"></select></div>
                   <div class="studio-select-field"><label for="studioCounterSelect" class="studio-label" data-i18n="studioCounterLabel">Tezgah Mermeri</label><select id="studioCounterSelect" class="studio-select"></select></div>
                 </div>
                 <div class="studio-pane-block"><span class="studio-label" data-i18n="studioLightingLabel">Aydınlatma Modu</span><div class="studio-mood-group" id="studioLightingMoods"></div></div>
@@ -248,7 +251,7 @@
 
           <div class="studio-footer-bar">
             <div class="studio-placed-wrap">
-              <div class="studio-bom-head"><span class="studio-label" data-i18n="studioPlacedTitle">Yerleştirilen Parçalar</span><div class="studio-bom-badges tnum"><span id="studioBomNolte">Nolte: 0 mtül</span><span id="studioBomDorya">Dorya Mobilya: 0</span><span id="studioBomTimeline">Termin: ~6 Hafta</span></div></div>
+              <div class="studio-bom-head"><span class="studio-label" data-i18n="studioPlacedTitle">Yerleştirilen Parçalar</span><div class="studio-bom-badges tnum"><span id="studioBomNolte">Dolap: 0 mtül</span><span id="studioBomDorya">Dorya Mobilya: 0</span><span id="studioBomTimeline">Termin: ~6 Hafta</span></div></div>
               <div class="studio-placed-summary" id="studioPlacedSummary"></div>
             </div>
             <div class="studio-footer-cta">
@@ -266,13 +269,13 @@
       <div class="footer-bottom">
         <p data-i18n="footerCopyright">© 2026 DORYA MİMARLIK MAKİNA İNŞAAT MOBİLYA GIDA SAN.TİC.LTD.ŞTİ. — Tüm Hakları Saklıdır.</p>
         <p><a href="/kurumsal-kimlik/" data-i18n="footerBrandIdentity" style="color: var(--gold-primary); font-weight: 600;">Kurumsal Kimlik & Logolar</a> · <a href="/yonetim/" data-i18n="footerAdminLink" style="color: var(--text-muted); text-decoration: none;">Yönetim Paneli</a></p>
-        <p>Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;"><img data-signature src="../assets/11hopem-on-dark.svg" alt="11Hopem" width="116" height="24" class="hopem-on-dark"><img data-signature src="../assets/11hopem-on-light.svg" alt="11Hopem" width="116" height="24" class="hopem-on-light"></a></p>
+        <p>Created by <a href="https://11hopem.com" aria-label="11Hopem" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;"><img data-signature src="../assets/11hopem-on-dark.svg" alt="11Hopem" width="116" height="24" class="hopem-on-dark"><img data-signature src="../assets/11hopem-on-light.svg" alt="11Hopem" width="116" height="24" class="hopem-on-light"></a></p>
       </div>
     </div>
   </footer>
 
   <div id="siteToast" class="site-toast" role="status" aria-live="polite" hidden></div>
-  <script type="module" src="/assets/app.js?v=4.1.0"></script>
+  <script type="module" src="/assets/app.js?v=4.2.0"></script>
   <script type="module" src="../assets/signature.js"></script>
 </body>
 </html>

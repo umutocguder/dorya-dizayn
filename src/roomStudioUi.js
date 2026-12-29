@@ -508,7 +508,7 @@ export function initRoomStudio() {
     }
 
     catalogGridEl.innerHTML = items.map(cat => {
-      const brandLabel = cat.brandLine === 'nolte' ? 'NOLTE' : 'DORYA';
+      const brandLabel = cat.brandLine === 'nolte' ? (isEn ? 'MODULAR' : 'MODÜLER') : 'DORYA';
       const title = isEn ? cat.nameEn : cat.nameTr;
       const spec = isEn ? cat.specEn : cat.specTr;
       return `
@@ -599,8 +599,8 @@ export function initRoomStudio() {
     }
     if (bomNolteEl) {
       bomNolteEl.textContent = isEn
-        ? `Nolte: ${specs.nolteLinearMeters} lm (${specs.nolteCount})`
-        : `Nolte: ${specs.nolteLinearMeters} mtül (${specs.nolteCount})`;
+        ? `Cabinetry: ${specs.nolteLinearMeters} lm (${specs.nolteCount})`
+        : `Dolap: ${specs.nolteLinearMeters} mtül (${specs.nolteCount})`;
     }
     if (bomDoryaEl) {
       bomDoryaEl.textContent = isEn ? `Dorya Bespoke: ${specs.doryaCount}` : `Dorya Mobilya: ${specs.doryaCount}`;
@@ -1226,7 +1226,7 @@ export function initRoomStudio() {
         itemCount: summary.itemCount
       });
       submitInquiryRecord({
-        source: '3d_studio',
+        source: 'studio3d',
         clientName: lang === 'en' ? '3D Studio Client' : '3D Stüdyo Müşterisi',
         phone: '',
         city: 'Konya',
@@ -1275,7 +1275,7 @@ export function initRoomStudio() {
         notesEl.value = summary.summaryText;
       }
       if (typeEl && state.roomType === 'kitchen') {
-        typeEl.value = 'Nolte Mutfak Renovasyonu';
+        typeEl.value = 'Mutfak Renovasyonu';
       }
 
       wizardTarget.scrollIntoView({ behavior: 'smooth' });

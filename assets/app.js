@@ -42,7 +42,6 @@ import {
   STORAGE_KEY
 } from '../src/i18n.js';
 
-import { FURNITURE_CATALOG } from '../src/roomPlannerEngine.js';
 import {
   fetchSiteConfig,
   applyCmsLayout,
@@ -52,7 +51,10 @@ import {
   mergeCmsProjects,
   mergeCmsCollections,
   mergeCmsReferences,
-  submitInquiryRecord
+  submitInquiryRecord,
+  escapeHtml as esc,
+  normalizeProduct,
+  thumbnailUrl
 } from '../src/siteCms.js';
 
 const modalController = new PortfolioModalController();
@@ -61,7 +63,7 @@ let loadedSiteConfig = null;
 
 function resolveAssetUrl(url) {
   const s = String(url || '').trim();
-  if (!s) return '/favicon.svg?v=4.1.0';
+  if (!s) return '/favicon.svg?v=4.2.0';
   if (/^(https?:|data:|\/)/i.test(s)) return s;
   return `/${s.replace(/^\.?\//, '')}`;
 }
@@ -106,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initConsultationWizard();
   initContactForm();
   initPhoneHotlines();
+  if (document.getElementById('heroDust')) import('../src/heroDust.js');
 
   const ctx = {
     get studioCtrl() { return studioCtrl; },
@@ -124,6 +127,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   hydrateSiteCms(ctx);
+  window.addEventListener('languageChanged', () => {
+    if (loadedSiteConfig?.layout && document.getElementById('hero')) applyCmsLayout(loadedSiteConfig.layout);
+  });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) hydrateSiteCms(ctx);
   });
@@ -156,14 +162,11 @@ async function hydrateSiteCms(ctx) {
   if (Array.isArray(cfg.references) && cfg.references.length > 0) {
     referencesCtrl?.refresh?.(cfg.references);
   }
-  if (Array.isArray(cfg.studioItems) && cfg.studioItems.length > 0) {
+  if (document.getElementById('tasarim-studyosu') && Array.isArray(cfg.studioItems) && cfg.studioItems.length > 0) {
+    const { FURNITURE_CATALOG } = await import('../src/roomPlannerEngine.js');
     mergeCatalogItems(FURNITURE_CATALOG, cfg.studioItems);
     ctx.studioCtrl?.refreshCatalog?.();
   }
-
-  window.addEventListener('languageChanged', () => {
-    if (loadedSiteConfig?.layout) applyCmsLayout(loadedSiteConfig.layout);
-  });
 }
 
 function initThemeSupport() {
@@ -176,8 +179,8 @@ function initThemeSupport() {
 
   function applyBrandLogoVariant(theme) {
     const src = theme === 'light'
-      ? '/assets/icons/logo-alt-pylon-light.svg?v=4.1.0'
-      : '/favicon.svg?v=4.1.0';
+      ? '/assets/icons/logo-alt-pylon-light.svg?v=4.2.0'
+      : '/favicon.svg?v=4.2.0';
     document.querySelectorAll('.brand-logo, .mobile-drawer-logo, .site-footer .footer-top img').forEach(img => {
       img.src = src;
     });
@@ -362,22 +365,22 @@ function initProjectsSection() {
       const viewText = isEn ? 'View Project' : 'Projeyi İncele';
 
       return `
-        <article class="project-card" data-id="${p.id}">
+        <article class="project-card" data-id="${esc(p.id)}">
           <div class="project-thumbnail">
-            <img src="${resolveAssetUrl(p.coverImage)}" alt="${p.title}" loading="lazy" onerror="this.src='/favicon.svg?v=4.1.0'">
-            <span class="project-category-pill">${catLabel}</span>
+            <img src="${esc(resolveAssetUrl(thumbnailUrl(p.coverImage)))}" alt="${esc(p.title)}" loading="lazy" decoding="async" width="800" height="500" data-full="${esc(resolveAssetUrl(p.coverImage))}" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}else{this.src='/favicon.svg?v=4.2.0'}">
+            <span class="project-category-pill">${esc(catLabel)}</span>
             <span class="project-count-pill">${p.images.length || 1} ${photosText}</span>
           </div>
           <div class="project-info">
             <div class="project-meta-row">
               <span class="project-loc-tag">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                ${p.location}
+                ${esc(p.location)}
               </span>
-              <span>${p.year}</span>
+              <span>${esc(p.year)}</span>
             </div>
-            <h3 class="project-name">${p.title}</h3>
-            <p class="project-desc">${p.summary}</p>
+            <h3 class="project-name">${esc(p.title)}</h3>
+            <p class="project-desc">${esc(p.summary)}</p>
             <div class="project-view-btn">
               ${viewText} <span>→</span>
             </div>
@@ -472,11 +475,13 @@ function initCollectionsSection() {
     }
   } catch (_) {}
 
+  const collectionName = c => (getLanguage() === 'en' && c.brandEn) || c.brand;
+
   function renderTabs() {
     if (!navContainer) return;
     navContainer.innerHTML = PRODUCT_COLLECTIONS.map(c => `
-      <button class="collection-tab-btn ${c.id === activeCollectionId ? 'active' : ''}" data-id="${c.id}">
-        ${c.brand}
+      <button class="collection-tab-btn ${c.id === activeCollectionId ? 'active' : ''}" data-id="${esc(c.id)}">
+        ${esc(collectionName(c))}
       </button>
     `).join('');
   }
@@ -494,25 +499,26 @@ function initCollectionsSection() {
     displayContainer.innerHTML = `
       <div class="collection-detail-card">
         <div class="collection-img-wrap">
-          <img src="${resolveAssetUrl(col.image)}" alt="${col.brand}" loading="lazy" onerror="this.src='/assets/images/logo.png'">
+          <img src="${esc(resolveAssetUrl(col.image))}" alt="${esc(collectionName(col))}" width="1600" height="1000" decoding="async" onerror="this.src='/assets/images/logo.png'">
         </div>
         <div class="collection-info-wrap">
-          <span class="collection-brand-pill">${originPill}</span>
-          <h3 class="collection-name">${col.brand}</h3>
-          <p class="collection-tagline">${col.tagline}</p>
-          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.7;">${col.description}</p>
+          <span class="collection-brand-pill">${esc(originPill)}</span>
+          <h3 class="collection-name">${esc(collectionName(col))}</h3>
+          <p class="collection-tagline">${esc(col.tagline)}</p>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.7;">${esc(col.description)}</p>
           <div class="subcategories-list">
             ${col.subcategories.map(sub => `
               <div class="subcat-item">
-                <h5 class="subcat-title">${sub.name}</h5>
+                <h5 class="subcat-title">${esc(sub.name)}</h5>
                 <div class="model-chips">
-                  ${sub.models.map(m => `<span class="model-chip">${m}</span>`).join('')}
+                  ${(sub.models || []).map(normalizeProduct).filter(m => !m.image).map(m => `<span class="model-chip"${m.note ? ` title="${esc(m.note)}"` : ''}>${esc(m.name)}</span>`).join('')}
                 </div>
               </div>
             `).join('')}
           </div>
         </div>
       </div>
+      ${renderProductGrid(col, isEn)}
     `;
   }
 
@@ -527,6 +533,7 @@ function initCollectionsSection() {
   });
 
   window.addEventListener('languageChanged', () => {
+    renderTabs();
     renderCollection(activeCollectionId);
   });
 
@@ -541,6 +548,28 @@ function initCollectionsSection() {
   };
 }
 
+function renderProductGrid(collection, isEn) {
+  const products = (collection.subcategories || [])
+    .flatMap(sub => (sub.models || []).map(m => ({ ...normalizeProduct(m), series: sub.name })))
+    .filter(product => product.image);
+  if (!products.length) return '';
+  return `
+    <h3 class="product-grid-title">${isEn ? 'Featured models' : 'Öne çıkan modeller'}</h3>
+    <div class="product-grid">
+      ${products.map(product => `
+        <article class="product-card">
+          <img src="${esc(resolveAssetUrl(thumbnailUrl(product.image)))}" alt="${esc(product.name)}" width="800" height="500" loading="lazy" decoding="async" data-full="${esc(resolveAssetUrl(product.image))}" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}else{this.style.visibility='hidden'}">
+          <div class="product-card-body">
+            <h4>${esc(product.name)}</h4>
+            <p>${esc(product.note || product.series)}</p>
+            <a href="/iletisim/#iletisim">${isEn ? 'Ask about this model' : 'Bu modeli sorun'}</a>
+          </div>
+        </article>
+      `).join('')}
+    </div>
+  `;
+}
+
 function initMediaTabs() {
   const pressGrid = document.getElementById('pressGrid');
   const certsGrid = document.getElementById('certsGrid');
@@ -550,7 +579,7 @@ function initMediaTabs() {
     pressGrid.innerHTML = PRESS_FEATURES.map(item => `
       <div class="media-card" data-img="${resolveAssetUrl(item.image)}" data-title="${item.title}" data-desc="${item.source}">
         <div class="media-thumb media-thumb--press">
-          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/favicon.svg?v=4.1.0'">
+          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/favicon.svg?v=4.2.0'">
         </div>
         <div class="media-caption">
           <span>${item.source}</span>
@@ -568,7 +597,7 @@ function initMediaTabs() {
     certsGrid.innerHTML = CERTIFICATES.map(item => `
       <div class="media-card" data-img="${resolveAssetUrl(item.image)}" data-title="${item.title}" data-desc="${descAttr}">
         <div class="media-thumb media-thumb--cert">
-          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/favicon.svg?v=4.1.0'">
+          <img src="${resolveAssetUrl(item.image)}" alt="${item.title}" loading="lazy" onerror="this.src='/favicon.svg?v=4.2.0'">
         </div>
         <div class="media-caption">
           <span>${subLabel}</span>
@@ -580,8 +609,10 @@ function initMediaTabs() {
   renderCerts();
   window.addEventListener('languageChanged', renderCerts);
 
-  document.querySelectorAll('.media-card').forEach(card => {
-    card.addEventListener('click', () => {
+  [pressGrid, certsGrid].filter(Boolean).forEach(grid => {
+    grid.addEventListener('click', (event) => {
+      const card = event.target.closest('.media-card');
+      if (!card) return;
       const img = card.dataset.img;
       const title = card.dataset.title;
       const desc = card.dataset.desc;
@@ -623,9 +654,9 @@ function initReferences() {
     const items = mergeCmsReferences(REFERENCES, cmsRefs);
     const visible = limit > 0 ? items.slice(0, limit) : items;
     refGrid.innerHTML = visible.map((ref) => `
-      <div class="ref-card" title="${ref.name}">
-        <img src="${resolveAssetUrl(ref.image)}" alt="${ref.name}" loading="lazy" onerror="this.style.display='none'">
-        <span>${ref.name}</span>
+      <div class="ref-card" title="${esc(ref.name)}">
+        <img src="${esc(resolveAssetUrl(ref.image))}" alt="${esc(ref.name)}" loading="lazy" onerror="this.style.display='none'">
+        <span>${esc(ref.name)}</span>
       </div>
     `).join('');
   }
@@ -650,7 +681,7 @@ function initConsultationWizard() {
       const notesEl = document.getElementById('notesInput');
       if (notesEl && pf.notes) notesEl.value = pf.notes;
       const typeEl = document.getElementById('projectTypeSelect');
-      if (typeEl && pf.roomType === 'kitchen') typeEl.value = 'Nolte Mutfak Renovasyonu';
+      if (typeEl && pf.roomType === 'kitchen') typeEl.value = 'Mutfak Renovasyonu';
       window.sessionStorage.removeItem('dorya_wizard_prefill');
     }
   } catch (_) {}
@@ -694,7 +725,7 @@ function initConsultationWizard() {
         <div class="phase-step-item">
           <div class="phase-num">${p.step}</div>
           <div class="phase-content">
-            <h6>${p.title} (~${p.durationDays} ${daysText})</h6>
+            <h6>${esc(p.title)} (~${p.durationDays} ${daysText})</h6>
             <p>${p.detail}</p>
           </div>
         </div>
@@ -747,8 +778,7 @@ function initConsultationWizard() {
         ...validation.sanitized,
         notes,
         website: hpVal
-      });
-      showSiteToast(t('inquirySentToast', currentLang), 'success');
+      }).then(({ ok }) => showSiteToast(t(ok ? 'inquirySentToast' : 'inquiryNotSavedToast', currentLang), ok ? 'success' : 'error'));
 
       const url = buildWhatsAppConsultationUrl({
         ...validation.sanitized,
@@ -789,12 +819,11 @@ function initContactForm() {
 
       const hpVal = document.getElementById('directWebsite')?.value || '';
       submitInquiryRecord({
-        source: 'contact_form',
+        source: 'contact',
         ...validation.sanitized,
         notes: message,
         website: hpVal
-      });
-      showSiteToast(t('inquirySentToast', currentLang), 'success');
+      }).then(({ ok }) => showSiteToast(t(ok ? 'inquirySentToast' : 'inquiryNotSavedToast', currentLang), ok ? 'success' : 'error'));
 
       const url = buildWhatsAppConsultationUrl({
         ...validation.sanitized,

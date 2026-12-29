@@ -4,8 +4,12 @@
  * Licensed under 11Hopem Proprietary License.
  */
 
-import { jsonResponse, logCloudAudit } from '../_lib/doryaAdminUtils.js';
+import { jsonResponse, logCloudAudit, verifySameOrigin } from '../_lib/doryaAdminUtils.js';
 import { ensureDoryaCmsSchema } from '../_lib/doryaCmsUtils.js';
+import { getLockSeconds, hashClientIp, registerAttempt } from '../_lib/rateLimit.js';
+
+const MAX_INQUIRIES = 5;
+const INQUIRY_WINDOW_MINUTES = 15;
 
 function cleanStr(val, max = 500) {
   return String(val ?? '')
@@ -17,6 +21,10 @@ function cleanStr(val, max = 500) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  if (!verifySameOrigin(request)) {
+    return jsonResponse({ ok: false, error: 'Cross-origin request blocked.' }, 403);
+  }
+
   let body = {};
   try {
     body = await request.json();
@@ -53,6 +61,12 @@ export async function onRequestPost(context) {
 
   if (env?.DB) {
     await ensureDoryaCmsSchema(env.DB);
+    const limitKey = await hashClientIp(request, env, 'inquiry:');
+    const retrySec = await getLockSeconds(env.DB, limitKey);
+    if (retrySec > 0) {
+      return jsonResponse({ ok: false, error: 'Too many requests.' }, 429, { 'Retry-After': String(retrySec) });
+    }
+    await registerAttempt(env.DB, limitKey, MAX_INQUIRIES, INQUIRY_WINDOW_MINUTES);
     await env.DB.prepare(`
       INSERT INTO cms_inquiries (
         id, source, client_name, phone, city, project_type, area_m2,

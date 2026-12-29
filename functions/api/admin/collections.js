@@ -5,7 +5,7 @@
  */
 
 import { jsonResponse, logCloudAudit, requireAdmin, slugify } from '../../_lib/doryaAdminUtils.js';
-import { ensureDoryaCmsSchema, rowToCollection, sanitizeImagePath } from '../../_lib/doryaCmsUtils.js';
+import { ensureDoryaCmsSchema, rowToCollection, sanitizeImagePath, sanitizeSubcategories } from '../../_lib/doryaCmsUtils.js';
 
 export async function onRequestGet(context) {
   const auth = await requireAdmin(context);
@@ -35,6 +35,8 @@ export async function onRequestPost(context) {
   const now = new Date().toISOString();
 
   if (body?.action === 'restore' && body?.id) {
+    await env.DB.prepare("DELETE FROM cms_collections WHERE id = ? AND is_deleted = 1 AND brand = id AND description = '' AND image = ''")
+      .bind(String(body.id)).run();
     await env.DB.prepare('UPDATE cms_collections SET is_deleted = 0, updated_at = ? WHERE id = ?')
       .bind(now, String(body.id)).run();
     return jsonResponse({ ok: true }, 200);
@@ -48,7 +50,7 @@ export async function onRequestPost(context) {
   const tagline = String(body?.tagline || '').trim().slice(0, 220);
   const description = String(body?.description || '').trim().slice(0, 1500);
   const image = sanitizeImagePath(body?.image);
-  const subcategories = Array.isArray(body?.subcategories) ? body.subcategories : [];
+  const subcategories = sanitizeSubcategories(body?.subcategories);
   const sortOrder = Number.isFinite(Number(body?.sortOrder)) ? Number(body.sortOrder) : 0;
   const isHidden = body?.isHidden ? 1 : 0;
 

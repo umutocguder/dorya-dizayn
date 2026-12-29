@@ -9,14 +9,17 @@
   <script type="importmap">
   {
     "imports": {
-      "/src/doryaData.js": "/src/doryaData.js?v=4.1.0",
-      "/src/roomPlannerEngine.js": "/src/roomPlannerEngine.js?v=4.1.0",
-      "/src/i18n.js": "/src/i18n.js?v=4.1.0",
-      "/yonetim/cmsFields.js": "/yonetim/cmsFields.js?v=4.1.0"
+      "/src/doryaData.js": "/src/doryaData.js?v=4.2.0",
+      "/src/roomPlannerEngine.js": "/src/roomPlannerEngine.js?v=4.2.0",
+      "/src/i18n.js": "/src/i18n.js?v=4.2.0",
+      "/src/siteCms.js": "/src/siteCms.js?v=4.2.0",
+      "/src/portfolioData.js": "/src/portfolioData.js?v=4.2.0",
+      "/yonetim/cmsFields.js": "/yonetim/cmsFields.js?v=4.2.0",
+      "/yonetim/loginChallenge.js": "/yonetim/loginChallenge.js?v=4.2.0"
     }
   }
   </script>
-  <link rel="stylesheet" href="/yonetim/admin.css?v=4.1.0">
+  <link rel="stylesheet" href="/yonetim/admin.css?v=4.2.0">
 </head>
 <body>
   <div id="loginView" class="auth-shell">
@@ -37,7 +40,7 @@
           <label for="loginPassword">Yönetici Parolası</label>
           <input type="password" id="loginPassword" required placeholder="••••••••••••" autofocus>
         </div>
-        <div id="loginError" class="alert alert-error" hidden></div>
+        <div id="loginError" class="alert alert-error" role="alert" hidden></div>
         <button type="submit" id="loginBtn" class="btn btn-primary btn-full">Güvenli Giriş Yap</button>
       </form>
       <div class="auth-footer">
@@ -66,7 +69,7 @@
     <nav class="admin-tabs" id="adminTabs" role="tablist">
       <button type="button" class="tab-btn active" data-tab="inquiries">Talepler & 3D Planlar <span id="badgeNewLeads" class="tab-badge" hidden>0</span></button>
       <button type="button" class="tab-btn" data-tab="projects">Projeler</button>
-      <button type="button" class="tab-btn" data-tab="collections">Koleksiyonlar (Nolte)</button>
+      <button type="button" class="tab-btn" data-tab="collections">Koleksiyonlar</button>
       <button type="button" class="tab-btn" data-tab="studio">3D Stüdyo Modülleri</button>
       <button type="button" class="tab-btn" data-tab="layout">Sayfa Düzeni & Bölümler</button>
       <button type="button" class="tab-btn" data-tab="textsTheme">Site Yazıları & Tema</button>
@@ -110,7 +113,7 @@
       <section class="tab-panel" data-panel="collections" hidden>
         <div class="panel-head">
           <div>
-            <h2>Nolte & Dorya Koleksiyonları</h2>
+            <h2>Mutfak & Mobilya Koleksiyonları</h2>
             <p>Anasayfadaki ürün sekmelerini, alt kategorileri ve kapak görsellerini dinamik olarak yönetin.</p>
           </div>
           <button type="button" id="addCollectionBtn" class="btn btn-primary">+ Yeni Koleksiyon</button>
@@ -123,7 +126,7 @@
         <div class="panel-head">
           <div>
             <h2>3D Oda & Mutfak Stüdyosu Modülleri</h2>
-            <p>Kullanıcıların 3D & 2D CAD sahnesine sürüklediği mobilya ve Nolte mutfak modüllerini özelleştirin veya yeni ölçü/ürün ekleyin.</p>
+            <p>Kullanıcıların 3D & 2D CAD sahnesine sürüklediği mobilya ve mutfak modüllerini özelleştirin veya yeni ölçü/ürün ekleyin.</p>
           </div>
           <button type="button" id="addStudioItemBtn" class="btn btn-primary">+ Yeni 3D Modül Ekle</button>
         </div>
@@ -273,6 +276,6 @@
 
   <div id="adminToast" class="admin-toast" hidden></div>
 
-  <script type="module" src="/yonetim/admin.js?v=4.1.0"></script>
+  <script type="module" src="/yonetim/admin.js?v=4.2.0"></script>
 </body>
 </html>

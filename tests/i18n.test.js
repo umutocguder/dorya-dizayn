@@ -150,10 +150,10 @@ test('buildWhatsAppConsultationUrl formats consultation request in English when 
   assert.ok(decoded.includes('*Location / City:* London / Meram Project'));
   assert.ok(decoded.includes('*Space Type & Area:* Private Villa (~350 m²)'));
   assert.ok(decoded.includes('*Preferred Design Style:* Minimalist Modern & Monolithic'));
-  assert.ok(decoded.includes('*Requested Service Scope:* Turnkey Contracting, Execution & Nolte Assembly'));
+  assert.ok(decoded.includes('*Requested Service Scope:* Turnkey Contracting, Execution & Kitchen Assembly'));
   assert.ok(decoded.includes('Specific Requests / Notes:'));
   assert.ok(decoded.includes('Looking for Nolte kitchen and interior turnkey execution.'));
-  assert.ok(decoded.includes('German Nolte kitchen & living space integration'));
+  assert.ok(decoded.includes('German kitchen & living space integration'));
 });
 
 test('calculateProjectTimeline generates localized project phases', () => {
@@ -165,5 +165,5 @@ test('calculateProjectTimeline generates localized project phases', () => {
   const enTimeline = calculateProjectTimeline(200, 'turnkey', 'en');
   assert.equal(enTimeline.estimatedWeeks, 12);
   assert.equal(enTimeline.phases[0].title, 'Laser Survey & Needs Analysis');
-  assert.ok(enTimeline.phases[3].title.includes('Construction & Nolte Assembly'));
+  assert.ok(enTimeline.phases[3].title.includes('Construction & Kitchen Assembly'));
 });

@@ -90,14 +90,14 @@ export function calculateProjectTimeline(areaM2, scopeId = 'concept-3d', lang = 
       step: 3,
       title: "3D Photorealistic Visualization",
       durationDays: area > 200 ? 14 : 10,
-      detail: "Official Nolte kitchen modules, lighting scenarios, and 4K architectural rendering."
+      detail: "Kitchen modules, lighting scenarios, and 4K architectural rendering."
     },
     {
       step: 4,
-      title: scopeId === 'turnkey' ? "Construction & Nolte Assembly" : "Detail Working Drawings & Delivery",
+      title: scopeId === 'turnkey' ? "Construction & Kitchen Assembly" : "Detail Working Drawings & Delivery",
       durationDays: scopeId === 'turnkey' ? baseWeeks * 5 : 7,
       detail: scopeId === 'turnkey'
-        ? "Demolition, electrical, plaster, stonework, and factory Nolte installation."
+        ? "Demolition, electrical, plaster, stonework, and factory kitchen installation."
         : "Bill of quantities, millwork drawings, and contractor specifications."
     }
   ] : [
@@ -117,14 +117,14 @@ export function calculateProjectTimeline(areaM2, scopeId = 'concept-3d', lang = 
       step: 3,
       title: "3D Fotogerçekçi Modelleme",
       durationDays: area > 200 ? 14 : 10,
-      detail: "Nolte mutfak modülleri, aydınlatma senaryoları ve 4K mimari görselleştirme."
+      detail: "Mutfak modülleri, aydınlatma senaryoları ve 4K mimari görselleştirme."
     },
     {
       step: 4,
-      title: scopeId === 'turnkey' ? "Şantiye & Nolte Montajı" : "Detay Paftaları & Teslim",
+      title: scopeId === 'turnkey' ? "Şantiye & Mutfak Montajı" : "Detay Paftaları & Teslim",
       durationDays: scopeId === 'turnkey' ? baseWeeks * 5 : 7,
       detail: scopeId === 'turnkey' 
-        ? "Kırım, sıva, elektrik, mermer işleri ve Alman Nolte fabrika montaj süreci."
+        ? "Kırım, sıva, elektrik, mermer işleri ve mutfak montaj süreci."
         : "Metraj listesi, imalat çizimleri ve müteahhit teslim dosyası."
     }
   ];

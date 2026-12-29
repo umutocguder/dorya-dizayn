@@ -20,8 +20,8 @@ export const ROOM_TYPES = [
     isMultiRoom: true,
     nameTr: 'Villa Katı (Çoklu Oda)',
     nameEn: 'Villa Floor Suite (Multi-Room)',
-    descTr: 'Nolte mutfak kanadı, yemek bölümü, salon ve ebeveyn yatak süiti bir arada.',
-    descEn: 'Full villa floor with Nolte kitchen wing, dining bay, lounge, and master suite.',
+    descTr: 'Mutfak kanadı, yemek bölümü, salon ve ebeveyn yatak süiti bir arada.',
+    descEn: 'Full villa floor with kitchen wing, dining bay, lounge, and master suite.',
     defaultDims: { width: 11.4, depth: 7.6, height: 3.1 },
     defaultOpenings: [
       { id: 'op-villa-win', wall: 'west', type: 'window', offset: 0.0, width: 2.4 },
@@ -34,8 +34,8 @@ export const ROOM_TYPES = [
     isMultiRoom: true,
     nameTr: '1+1 Lüks Rezidans',
     nameEn: '1+1 Luxury Residence',
-    descTr: 'Açık Nolte mutfaklı salon ile ayrı yatak & giyinme odası planı.',
-    descEn: 'Open-plan Nolte kitchen & lounge paired with a partitioned master bedroom.',
+    descTr: 'Açık mutfaklı salon ile ayrı yatak & giyinme odası planı.',
+    descEn: 'Open-plan kitchen & lounge paired with a partitioned master bedroom.',
     defaultDims: { width: 8.8, depth: 5.8, height: 2.9 },
     defaultOpenings: [
       { id: 'op-res-win', wall: 'west', type: 'window', offset: 0.0, width: 2.2 },
@@ -48,8 +48,8 @@ export const ROOM_TYPES = [
     isMultiRoom: false,
     nameTr: 'Açık Konsept (Mutfak + Salon)',
     nameEn: 'Open-Plan (Kitchen + Living)',
-    descTr: 'Nolte ada mutfak ve Dorya özel üretim salon mobilyaları tek mekanda.',
-    descEn: 'German Nolte island kitchen combined with Dorya bespoke lounge furniture.',
+    descTr: 'Ada mutfak ve Dorya özel üretim salon mobilyaları tek mekanda.',
+    descEn: 'German island kitchen combined with Dorya bespoke lounge furniture.',
     defaultDims: { width: 8.2, depth: 5.4, height: 3.0 },
     defaultOpenings: [
       { id: 'op-open-win', wall: 'west', type: 'window', offset: 0.0, width: 2.2 },
@@ -59,10 +59,10 @@ export const ROOM_TYPES = [
   {
     id: 'kitchen',
     isMultiRoom: false,
-    nameTr: 'Nolte Mutfak Stüdyo',
-    nameEn: 'Nolte Kitchen Studio',
-    descTr: 'Alman Nolte Küchen modülleri, ada tezgah ve yemek alanı kurgusu.',
-    descEn: 'German Nolte Küchen modules, island counter, and dining setup.',
+    nameTr: 'Mutfak Stüdyo',
+    nameEn: 'Kitchen Studio',
+    descTr: 'Alman mutfak modülleri, ada tezgah ve yemek alanı kurgusu.',
+    descEn: 'German kitchen modules, island counter, and dining setup.',
     defaultDims: { width: 5.0, depth: 4.4, height: 2.9 },
     defaultOpenings: [
       { id: 'op-kit-win', wall: 'west', type: 'window', offset: 0.0, width: 1.8 },
@@ -87,8 +87,8 @@ export const ROOM_TYPES = [
     isMultiRoom: false,
     nameTr: 'Yatak & Giyinme Odası',
     nameEn: 'Bedroom & Dressing Suite',
-    descTr: 'Özel tasarım karyola ve Nolte Möbel cam kapaklı gardırop sistemleri.',
-    descEn: 'Bespoke bed frame with Nolte Möbel illuminated glass wardrobe systems.',
+    descTr: 'Özel tasarım karyola ve cam kapaklı gardırop sistemleri.',
+    descEn: 'Bespoke bed frame with illuminated glass wardrobe systems.',
     defaultDims: { width: 4.8, depth: 4.2, height: 2.8 },
     defaultOpenings: [
       { id: 'op-bed-win', wall: 'west', type: 'window', offset: -0.3, width: 1.8 },
@@ -109,16 +109,16 @@ export const WALL_MATERIALS = [
   { id: 'obsidian-plaster', nameTr: 'Obsidyen Kireç Sıva', nameEn: 'Obsidian Lime Plaster', color: '#1f2229', trimColor: '#c5a880' },
   { id: 'warm-alabaster', nameTr: 'Sıcak Alabaster', nameEn: 'Warm Alabaster', color: '#e6e0d5', trimColor: '#8c7352' },
   { id: 'greige-stone', nameTr: 'Kaşmir Taş Gri', nameEn: 'Cashmere Greige', color: '#8f897f', trimColor: '#c5a880' },
-  { id: 'espresso-charcoal', nameTr: 'Nolte Antrasit Mat', nameEn: 'Nolte Matte Anthracite', color: '#2b2f38', trimColor: '#dfcaa7' }
+  { id: 'espresso-charcoal', nameTr: 'Antrasit Mat', nameEn: 'Matte Anthracite', color: '#2b2f38', trimColor: '#dfcaa7' }
 ];
 
 export const CABINET_FINISHES = [
-  { id: 'nolte-anthracite', nameTr: 'Nolte Mat Antrasit', nameEn: 'Nolte Matte Anthracite', hex: '#23262e' },
-  { id: 'nolte-cashmere', nameTr: 'Nolte İpek Kaşmir', nameEn: 'Nolte Silk Cashmere', hex: '#d3cabd' },
-  { id: 'nolte-walnut', nameTr: 'Nolte Doğal Ceviz', nameEn: 'Nolte Natural Walnut', hex: '#5c3d28' },
-  { id: 'nolte-oak', nameTr: 'Nolte İskandinav Meşe', nameEn: 'Nolte Nordic Oak', hex: '#9e7d56' },
-  { id: 'nolte-sage', nameTr: 'Nolte Adaçayı Mat', nameEn: 'Nolte Matte Sage', hex: '#576453' },
-  { id: 'nolte-obsidian', nameTr: 'Nolte Siyah Lake', nameEn: 'Nolte Obsidian Lacquer', hex: '#14161b' }
+  { id: 'nolte-anthracite', nameTr: 'Mat Antrasit', nameEn: 'Matte Anthracite', hex: '#23262e' },
+  { id: 'nolte-cashmere', nameTr: 'İpek Kaşmir', nameEn: 'Silk Cashmere', hex: '#d3cabd' },
+  { id: 'nolte-walnut', nameTr: 'Doğal Ceviz', nameEn: 'Natural Walnut', hex: '#5c3d28' },
+  { id: 'nolte-oak', nameTr: 'İskandinav Meşe', nameEn: 'Nordic Oak', hex: '#9e7d56' },
+  { id: 'nolte-sage', nameTr: 'Adaçayı Mat', nameEn: 'Matte Sage', hex: '#576453' },
+  { id: 'nolte-obsidian', nameTr: 'Siyah Lake', nameEn: 'Obsidian Lacquer', hex: '#14161b' }
 ];
 
 export const COUNTER_FINISHES = [
@@ -181,8 +181,8 @@ export const ROOM_THEMES = [
   },
   {
     id: 'nolte-anthracite',
-    nameTr: 'Nolte Antrasit & Bronz',
-    nameEn: 'Nolte Anthracite & Bronze',
+    nameTr: 'Antrasit & Bronz',
+    nameEn: 'Anthracite & Bronze',
     floorId: 'travertine-stone',
     wallId: 'espresso-charcoal',
     cabinetFinishId: 'nolte-obsidian',
@@ -221,8 +221,8 @@ export const FURNITURE_CATALOG = [
     brandLine: 'nolte',
     category: 'kitchen',
     modelType: 'kitchen-straight',
-    nameTr: 'Nolte Düz Mutfak Modülü',
-    nameEn: 'Nolte Linear Kitchen Run',
+    nameTr: 'Düz Mutfak Modülü',
+    nameEn: 'Linear Kitchen Run',
     specTr: '240 × 65 cm • Mat Lake & Kuvars Tezgah',
     specEn: '240 × 65 cm • Matte Lacquer & Quartz',
     width: 2.4,
@@ -237,8 +237,8 @@ export const FURNITURE_CATALOG = [
     brandLine: 'nolte',
     category: 'kitchen',
     modelType: 'kitchen-l',
-    nameTr: 'Nolte L-Köşe Mutfak',
-    nameEn: 'Nolte L-Shaped Kitchen',
+    nameTr: 'L-Köşe Mutfak',
+    nameEn: 'L-Shaped Kitchen',
     specTr: '280 × 190 cm • Ankastre & Köşe Sistem',
     specEn: '280 × 190 cm • Built-in Corner System',
     width: 2.8,
@@ -253,8 +253,8 @@ export const FURNITURE_CATALOG = [
     brandLine: 'nolte',
     category: 'kitchen',
     modelType: 'kitchen-u',
-    nameTr: 'Nolte U-Tipi Şef Mutfağı',
-    nameEn: 'Nolte U-Shaped Chef Kitchen',
+    nameTr: 'U-Tipi Şef Mutfağı',
+    nameEn: 'U-Shaped Chef Kitchen',
     specTr: '320 × 210 cm • Çift Kanat & Davlumbaz',
     specEn: '320 × 210 cm • Dual Wing & Extractor',
     width: 3.2,
@@ -269,8 +269,8 @@ export const FURNITURE_CATALOG = [
     brandLine: 'nolte',
     category: 'kitchen',
     modelType: 'kitchen-island',
-    nameTr: 'Nolte Mutfak Adası & Tabure',
-    nameEn: 'Nolte Kitchen Island & Stools',
+    nameTr: 'Mutfak Adası & Tabure',
+    nameEn: 'Kitchen Island & Stools',
     specTr: '220 × 105 cm • Şelale Mermer & 3 Tabure',
     specEn: '220 × 105 cm • Waterfall Top & 3 Stools',
     width: 2.2,
@@ -285,8 +285,8 @@ export const FURNITURE_CATALOG = [
     brandLine: 'nolte',
     category: 'kitchen',
     modelType: 'kitchen-tower',
-    nameTr: 'Nolte Ankastre Boy Dolap',
-    nameEn: 'Nolte Tall Appliance Tower',
+    nameTr: 'Ankastre Boy Dolap',
+    nameEn: 'Tall Appliance Tower',
     specTr: '180 × 65 cm • Fırın, Mikrodalga & Buzdolabı',
     specEn: '180 × 65 cm • Oven, Microwave & Fridge',
     width: 1.8,
@@ -301,8 +301,8 @@ export const FURNITURE_CATALOG = [
     brandLine: 'nolte',
     category: 'bedroom',
     modelType: 'wardrobe-glass',
-    nameTr: 'Nolte Möbel Cam Gardırop',
-    nameEn: 'Nolte Möbel Glass Wardrobe',
+    nameTr: 'Cam Kapaklı Gardırop',
+    nameEn: 'Glass Wardrobe',
     specTr: '240 × 65 cm • Füme Cam & LED Aydınlatma',
     specEn: '240 × 65 cm • Smoked Glass & LED Strip',
     width: 2.4,
@@ -772,7 +772,7 @@ export function getRoomPartitions(roomType, roomDims) {
       partitions: segments,
       doorways: [{ x: splitX, z: splitZ, width: doorWidth, axis: 'z' }],
       zones: [
-        { id: 'kitchen-wing', labelTr: 'Nolte Mutfak Kanadı', labelEn: 'Nolte Kitchen Wing', xMin: -w / 2, xMax: stubX, zMin: -d / 2, zMax: d / 2 },
+        { id: 'kitchen-wing', labelTr: 'Mutfak Kanadı', labelEn: 'Kitchen Wing', xMin: -w / 2, xMax: stubX, zMin: -d / 2, zMax: d / 2 },
         { id: 'salon-wing', labelTr: 'Villa Salon & Yemek', labelEn: 'Villa Salon & Dining', xMin: stubX, xMax: splitX, zMin: -d / 2, zMax: d / 2 },
         { id: 'master-wing', labelTr: 'Ebeveyn Süiti', labelEn: 'Master Suite', xMin: splitX, xMax: w / 2, zMin: -d / 2, zMax: d / 2 }
       ]
@@ -1302,7 +1302,7 @@ export function createHistoryStack(maxDepth = 30) {
 }
 
 /**
- * Computes Nolte cabinetry linear meters, Dorya bespoke furniture counts, and estimated production weeks.
+ * Computes modular cabinetry linear meters, Dorya bespoke furniture counts, and estimated production weeks.
  */
 export function computeProductionSpecs(state = {}) {
   const dims = clampDimensions(state.dimensions);
@@ -1480,7 +1480,7 @@ export function buildRoomDesignSummary(state = {}, lang = 'tr') {
         `3D Studio Plan: ${roomName}`,
         `Dimensions: ${dims.width}m × ${dims.depth}m × ${dims.height}m (~${specs.areaM2} m²)`,
         `Architecture: Floor: ${floorName} | Wall: ${wallName}`,
-        cabName ? `Nolte Spec: ${cabName} / ${counterName} (~${specs.nolteLinearMeters} lm)` : '',
+        cabName ? `Cabinetry: ${cabName} / ${counterName} (~${specs.nolteLinearMeters} lm)` : '',
         `Lighting Mood: ${moodName}`,
         itemLines.length > 0 ? `Selected Items (${items.length}):\n${itemLines.join('\n')}` : 'No items placed yet.'
       ].filter(Boolean).join('\n')
@@ -1488,7 +1488,7 @@ export function buildRoomDesignSummary(state = {}, lang = 'tr') {
         `3D Stüdyo Tasarımı: ${roomName}`,
         `Oda Ölçüleri: ${dims.width}m × ${dims.depth}m × ${dims.height}m (~${specs.areaM2} m²)`,
         `Mimari Kaplama: Zemin: ${floorName} | Duvar: ${wallName}`,
-        cabName ? `Nolte Seçimi: ${cabName} / ${counterName} (~${specs.nolteLinearMeters} mtül)` : '',
+        cabName ? `Dolap Seçimi: ${cabName} / ${counterName} (~${specs.nolteLinearMeters} mtül)` : '',
         `Aydınlatma: ${moodName}`,
         itemLines.length > 0 ? `Yerleştirilen Parçalar (${items.length} adet):\n${itemLines.join('\n')}` : 'Henüz parça eklenmedi.'
       ].filter(Boolean).join('\n');

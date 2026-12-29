@@ -178,7 +178,7 @@ function createTvArtTexture() {
   ctx.fillText('DORYA DİZAYN', 128, 70);
   ctx.fillStyle = 'rgba(197, 168, 128, 0.92)';
   ctx.font = '10px sans-serif';
-  ctx.fillText('NOLTE KÜCHEN & BESPOKE LIVING', 128, 92);
+  ctx.fillText('KITCHEN & BESPOKE LIVING', 128, 92);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -1358,7 +1358,7 @@ export class Room3DViewport {
 
     ctx.fillStyle = '#fcfbf9';
     ctx.font = 'bold 20px Georgia, serif';
-    ctx.fillText('DORYA DİZAYN • NOLTE KÜCHEN & BESPOKE LIVING', 24, srcCanvas.height + 30);
+    ctx.fillText('DORYA DİZAYN • KITCHEN & BESPOKE LIVING', 24, srcCanvas.height + 30);
 
     ctx.fillStyle = '#c5a880';
     ctx.font = '14px sans-serif';
