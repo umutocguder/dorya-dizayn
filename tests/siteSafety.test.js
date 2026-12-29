@@ -19,6 +19,14 @@ test('security headers cover every page', () => {
   }
 });
 
+test('visitor analytics runs on public pages, not in the admin panel, and is disclosed', () => {
+  const [siteRules, adminRules] = read('_headers').split('/yonetim/*');
+  const scriptSources = (rules) => rules.match(/script-src ([^;]*)/)[1];
+  assert.match(scriptSources(siteRules), /https:\/\/static\.cloudflareinsights\.com/);
+  assert.doesNotMatch(scriptSources(adminRules), /cloudflareinsights/);
+  for (const page of ['legal/gizlilik.html', 'legal/kvkk.html']) assert.match(read(page), /Cloudflare Web Analytics/);
+});
+
 test('each contact form links to the privacy notice', () => {
   const forms = read('iletisim/index.html').match(/<form[\s\S]*?<\/form>/g);
   assert.equal(forms.length, 2);
